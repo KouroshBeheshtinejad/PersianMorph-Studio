@@ -33,6 +33,9 @@ def main() -> int:
     args = parser.parse_args()
     bundle = load_dataset(ROOT / "data" / "raw")
     words, gold = labeled_sequences(bundle.splits[args.split])
+    train_words, train_gold = labeled_sequences(bundle.splits["train"])
+    del train_words
+    upos_inventory = sorted({label for sentence in train_gold for label in sentence})
     known_words = {normalize_token(token.form) for sentence in bundle.splits["train"] for token in sentence.words}
     model_dir = ROOT / "checkpoints" / "models"
     metric_dir = ROOT / "outputs" / "metrics"
@@ -62,16 +65,20 @@ def main() -> int:
         predicted = model.predict(words)
         inference_seconds = time.perf_counter() - started
         metrics = evaluate_sequences(
-            gold, predicted, training_seconds=metadata.get("training_seconds"), inference_seconds=inference_seconds
+            gold,
+            predicted,
+            training_seconds=metadata.get("training_seconds"),
+            inference_seconds=inference_seconds,
+            labels=upos_inventory,
         )
         metrics.update(
             {"model_id": model_id, "status": "EVALUATED", "split": f"official {args.split}", "target": "UPOS"}
         )
         errors = analyze_errors(words, gold, predicted, model_id=model_id, known_words=known_words)
-        (metric_dir / f"{model_id}_test.json").write_text(
+        (metric_dir / f"{model_id}_{args.split}.json").write_text(
             json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8"
         )
-        (report_dir / f"{model_id}_errors.json").write_text(
+        (report_dir / f"{model_id}_{args.split}_errors.json").write_text(
             json.dumps(errors, ensure_ascii=False, indent=2), encoding="utf-8"
         )
         print(

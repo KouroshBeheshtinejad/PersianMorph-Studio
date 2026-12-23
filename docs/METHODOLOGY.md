@@ -20,7 +20,7 @@ The majority class is estimated from all training UPOS labels. Every input token
 
 ### CRF
 
-The primary trainable model uses `sklearn-crfsuite` with L-BFGS. Features include normalized current/neighbor words, character prefixes/suffixes, word length, digit status, and sentence boundary indicators. Parameters and training time are recorded with each checkpoint. The committed local run used 15 iterations for CPU economy; higher iteration counts are configurable.
+The primary trainable model uses `sklearn-crfsuite` with L-BFGS. Features include normalized current/neighbor words, character prefixes/suffixes, word length, digit status, and sentence boundary indicators. Parameters and training time are recorded with each checkpoint. The audited local CRF checkpoint uses 50 iterations. Historical 15-iteration claims are not trusted. A separate DEV-only improved-feature grid was tested; no claim of improvement is made because the current 50-iteration baseline had DEV accuracy/macro-F1 0.9594/0.8814, above the improved grid winner 0.9494/0.8719.
 
 ### Optional Transformer
 
@@ -32,4 +32,4 @@ Token accuracy and macro/per-class precision, recall, and F1 use the gold UPOS i
 
 ## Results and Reproducibility
 
-Saved results and model metadata in `outputs/metrics/` and `outputs/reports/` are the source for the HTML. The current CRF checkpoint was fit once on official train with 15 iterations. The official test set was used once for final metrics and not for hyperparameter tuning. Exact metrics and limitations are in the model card and JSON artifacts.
+Saved results and model metadata in `outputs/metrics/` and `outputs/reports/` are the source for the HTML. The audited CRF checkpoint was fit on official train with 50 iterations and evaluated separately on DEV and Test. DEV only was used for configuration comparison; official Test was not used for feature or hyperparameter selection.

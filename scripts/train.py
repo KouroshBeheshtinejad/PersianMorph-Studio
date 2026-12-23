@@ -26,6 +26,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Train Persian POS models on the official PerDT training split.")
     parser.add_argument("--model", choices=("baseline", "majority", "crf", "all"), default="majority")
     parser.add_argument("--max-iterations", type=int, default=50, help="CRF L-BFGS iterations (default: 50)")
+    parser.add_argument("--feature-profile", choices=("baseline", "improved"), default="baseline")
     args = parser.parse_args()
     bundle = load_dataset(ROOT / "data" / "raw")
     train_words, train_tags = labeled_sequences(bundle.splits["train"])
@@ -41,7 +42,10 @@ def main() -> int:
             model = MajorityBaseline().fit(train_words, train_tags)
             artifact = target_dir / "majority.json"
         else:
-            model = CRFTagger(max_iterations=args.max_iterations).fit(train_words, train_tags)
+            model = CRFTagger(
+                max_iterations=args.max_iterations,
+                feature_profile=args.feature_profile,
+            ).fit(train_words, train_tags)
             artifact = target_dir / "crf.joblib"
         model.save(artifact)
         duration = time.perf_counter() - started
@@ -54,7 +58,11 @@ def main() -> int:
             "training_words": sum(map(len, train_words)),
             "training_seconds": duration,
             "artifact": str(artifact.relative_to(ROOT)).replace("\\", "/"),
-            "parameters": {"max_iterations": args.max_iterations} if model_id == "crf" else {},
+            "parameters": (
+                {"max_iterations": args.max_iterations, "feature_profile": args.feature_profile}
+                if model_id == "crf"
+                else {}
+            ),
         }
         (target_dir / f"{model_id}.metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
         registry[model_id] = metadata

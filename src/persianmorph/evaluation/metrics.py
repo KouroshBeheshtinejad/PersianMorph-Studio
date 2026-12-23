@@ -7,7 +7,13 @@ from collections.abc import Sequence
 def classification_metrics(gold: Sequence[str], predicted: Sequence[str], labels: Sequence[str] | None = None) -> dict:
     if len(gold) != len(predicted):
         raise ValueError("Gold and predicted labels must have equal length")
-    label_set = sorted(set(labels or ()) | set(gold) | set(predicted))
+    if labels is None:
+        label_set = sorted(set(gold) | set(predicted))
+    else:
+        label_set = sorted(set(labels))
+        missing_labels = (set(gold) | set(predicted)) - set(label_set)
+        if missing_labels:
+            raise ValueError(f"Predictions or gold labels outside fixed inventory: {sorted(missing_labels)}")
     confusion = {actual: {guess: 0 for guess in label_set} for actual in label_set}
     support: Counter[str] = Counter(gold)
     predicted_count: Counter[str] = Counter(predicted)
@@ -45,6 +51,7 @@ def evaluate_sequences(
     *,
     training_seconds: float | None = None,
     inference_seconds: float | None = None,
+    labels: Sequence[str] | None = None,
 ) -> dict:
     if len(gold_sequences) != len(predicted_sequences):
         raise ValueError("Gold and prediction sentence counts must match")
@@ -54,7 +61,7 @@ def evaluate_sequences(
     flat_gold = [tag for sequence in gold_sequences for tag in sequence]
     flat_predicted = [tag for sequence in predicted_sequences for tag in sequence]
     sentence_count = len(gold_sequences)
-    result = classification_metrics(flat_gold, flat_predicted)
+    result = classification_metrics(flat_gold, flat_predicted, labels=labels)
     result["sentence_exact_match"] = (
         sum(list(gold) == list(predicted) for gold, predicted in zip(gold_sequences, predicted_sequences))
         / sentence_count

@@ -24,9 +24,11 @@ def build_payload() -> dict:
         metadata_path = ROOT / "checkpoints" / "models" / f"{model_id}.metadata.json"
         metadata = read_json(metadata_path, registry.get(model_id, {}))
         metrics_path = ROOT / "outputs" / "metrics" / f"{model_id}_test.json"
-        errors_path = ROOT / "outputs" / "reports" / f"{model_id}_errors.json"
+        errors_path = ROOT / "outputs" / "reports" / f"{model_id}_test_errors.json"
         metrics = read_json(metrics_path, None)
         errors = read_json(errors_path, None)
+        if metrics is not None:
+            metrics.setdefault("training_seconds", metadata.get("training_seconds"))
         models.append(
             {
                 "model_id": model_id,

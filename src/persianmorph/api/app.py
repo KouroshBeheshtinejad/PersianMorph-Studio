@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import importlib.util
 import json
 import time
 from pathlib import Path
@@ -13,7 +14,7 @@ from pydantic import BaseModel, Field
 from persianmorph.models.baseline import MajorityBaseline
 from persianmorph.models.crf import CRFTagger
 from persianmorph.models.transformer import TransformerTagger
-from persianmorph.preprocessing.persian import tokenize
+from persianmorph.preprocessing.persian import normalize_text, normalize_token, tokenize
 
 ROOT = Path(__file__).resolve().parents[3]
 MODEL_DIR = ROOT / "checkpoints" / "models"
@@ -54,14 +55,22 @@ def model_status(model_id: str) -> dict:
         status = "NOT TRAINED"
         reason = "No trained checkpoint is available."
     metrics = json.loads(metric_path.read_text(encoding="utf-8")) if metric_path.is_file() else None
-    error_path = ROOT / "outputs" / "reports" / f"{model_id}_errors.json"
+    if metrics is not None:
+        metrics.setdefault("training_seconds", metadata.get("training_seconds"))
+    error_path = ROOT / "outputs" / "reports" / f"{model_id}_test_errors.json"
     errors = json.loads(error_path.read_text(encoding="utf-8")) if error_path.is_file() else None
     if model_id == "transformer" and status != "TRAINED":
         reason = "Optional Transformer weights are not installed or trained."
+    runtime_available = model_id != "transformer" or all(
+        importlib.util.find_spec(package) is not None for package in ("torch", "transformers", "safetensors")
+    )
+    if model_id == "transformer" and status == "TRAINED" and not runtime_available:
+        reason = "Checkpoint is imported, but optional CPU inference dependencies are not installed."
     return {
         "model_id": model_id,
         "status": "EVALUATED" if metrics else status,
         "trained": status == "TRAINED",
+        "inference_available": status == "TRAINED" and runtime_available,
         "metadata": metadata,
         "metrics": metrics,
         "errors": errors,
@@ -81,6 +90,15 @@ def load_model(model_id: str):
                     "code": "model_unavailable",
                     "model_id": model_id,
                     "status": status["status"],
+                    "message": status["reason"],
+                },
+            )
+        if not status["inference_available"]:
+            raise HTTPException(
+                status_code=503,
+                detail={
+                    "code": "inference_runtime_missing",
+                    "model_id": model_id,
                     "message": status["reason"],
                 },
             )
@@ -115,17 +133,45 @@ def tag(request: TagRequest):
         )
     model = load_model(request.model_id)
     started = time.perf_counter()
-    predictions = model.predict_one([token.normalized for token in tokens])
+    normalized_tokens = [token.normalized for token in tokens]
+    if request.model_id == "crf":
+        model_trace = model.explain_one(normalized_tokens)
+        predictions = model_trace["predicted"]
+    elif request.model_id == "transformer":
+        model_trace = model.predict_one_with_trace(normalized_tokens)
+        predictions = model_trace["predictions"]
+    else:
+        predictions = model.predict_one(normalized_tokens)
+        model_trace = {
+            "model_id": "majority",
+            "predicted": predictions,
+            "features": None,
+            "marginal_distributions": None,
+            "active_state_weights": None,
+            "transition_weights": None,
+            "score_type": "No model score is available.",
+        }
     latency_ms = (time.perf_counter() - started) * 1000
     if len(predictions) != len(tokens):
         raise HTTPException(
             status_code=500,
             detail={"code": "alignment_error", "message": "Model output did not align with input tokens."},
         )
+    normalized_text = normalize_text(request.text)
     return {
         "model_id": request.model_id,
         "source": "live_prediction",
         "latency_ms": latency_ms,
+        "trace": {
+            "original_text": request.text,
+            "normalized_text": normalized_text,
+            "normalization_changes": {
+                "unicode_normalization": normalized_text != request.text,
+                "arabic_persian_character_mapping": any(normalize_token(ch) != ch for ch in request.text),
+                "zwnj_preserved": "\u200c" in request.text,
+            },
+            "model": model_trace,
+        },
         "tokens": [
             {
                 "index": token.index,
@@ -134,7 +180,11 @@ def tag(request: TagRequest):
                 "start": token.start,
                 "end": token.end,
                 "predicted_upos": prediction,
-                "score": None,
+                "score": (
+                    max(model_trace["per_word_distributions"][token.index].values())
+                    if request.model_id == "transformer"
+                    else None
+                ),
             }
             for token, prediction in zip(tokens, predictions)
         ],

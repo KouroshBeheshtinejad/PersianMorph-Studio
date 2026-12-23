@@ -1,74 +1,44 @@
-# Python
+# Python environments and bytecode
 .venv/
 venv/
+.cache/
 __pycache__/
 *.py[cod]
+*.egg-info/
 
 # Testing and linting
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
+.coverage
+htmlcov/
 .ipynb_checkpoints/
 
-# Secrets
+# Secrets and local environment files
 .env
 .env.*
 !.env.example
 
-# Datasets and generated models
+# Datasets and local model artifacts
 data/raw/
 data/processed/
 checkpoints/
+artifacts/*.zip
+artifacts/PersianMorph-Transformer/
+artifacts/PersianMorph-Transformer.backup-*/
 runs/
 *.pt
 *.pth
-*.safetensors
 *.onnx
+*.safetensors
 
-# Temporary files
+# Build and temporary outputs
+build/
+dist/*.tmp
 *.log
+*.tmp
 .DS_Store
 Thumbs.db
 
-@'
-
-# Python environments and caches
-.venv/
-.cache/
-__pycache__/
-*.py[cod]
-*.egg-info/
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
-.coverage
-htmlcov/
-build/
-
-# Local data and model artifacts
-data/raw/
-data/processed/
-checkpoints/
-.env
-.env.*
-!.env.example
-'@ | Add-Content -Path .gitignore -Encoding utf8
-@'
-
-# Cache and generated Python files
-.cache/
-.venv/
-*.egg-info/
-__pycache__/
-*.pyc
-.pytest_cache/
-.ruff_cache/
-
-# Local data and models
-data/raw/
-data/processed/
-checkpoints/
-.env
-.env.*
-!.env.example
-'@ | Add-Content -Path .gitignore -Encoding utf8
+# Temporary Colab transfer bundle
+outputs/PersianMorph-Colab-Bundle.zip

@@ -34,7 +34,7 @@ Initial dependencies include NumPy, pandas, scikit-learn, sklearn-crfsuite, conl
 ```powershell
 & .\.venv\Scripts\python.exe scripts\download_data.py
 & .\.venv\Scripts\python.exe scripts\prepare_data.py
-& .\.venv\Scripts\python.exe scripts\train.py --model all --max-iterations 15
+& .\.venv\Scripts\python.exe scripts\train.py --model all --max-iterations 50
 & .\.venv\Scripts\python.exe scripts\evaluate.py --model all
 & .\.venv\Scripts\python.exe scripts\export_site_data.py
 ```
@@ -48,8 +48,10 @@ Official test split: 24,133 words and 1,455 sentences.
 | Model | Accuracy | Macro-F1 |
 |---|---:|---:|
 | Majority baseline | 0.340571 | 0.031756 |
-| CRF (15 iterations) | 0.828243 | 0.613757 |
-| Transformer | NOT TRAINED | NOT TRAINED |
+| CRF (50 iterations; trusted checkpoint) | 0.960220 | 0.890081 |
+| ParsBERT (Colab artifact; official test) | 0.977458 | 0.906450 |
+
+The Transformer row is taken from the imported artifact's recorded test evaluation. Its weights are local and Git-ignored; install `.[transformer]` for local CPU inference. The current `.venv` may not have those optional dependencies installed.
 
 ## Run locally
 
@@ -65,16 +67,21 @@ Open `http://127.0.0.1:8000`. Stop with `Ctrl+C`. The API binds only to `127.0.0
 
 For offline use, open `dist/PersianMorph-Studio.html` directly. Live tagging requires the local server; offline mode does not fabricate predictions.
 
-## Optional Transformer
+## ParsBERT Runtime
+
+The trained ParsBERT artifact is imported locally and is not retrained by this project workflow. Install the optional CPU inference dependencies with `python -m pip install -e '.[transformer]'`, then follow the import steps below. The separate `scripts/train_transformer.py` is for explicitly configured experiments only; it is not part of local integration.
+
+### Import a Colab-trained checkpoint
+
+Copy the exported ZIP into `artifacts/`, then validate and import it locally:
 
 ```powershell
-& .\.venv\Scripts\python.exe -m pip install -e '.[transformer]'
-& .\.venv\Scripts\python.exe scripts\train_transformer.py --epochs 3 --batch-size 2 --max-length 256
-& .\.venv\Scripts\python.exe scripts\evaluate.py --model transformer
+& .\.venv\Scripts\python.exe scripts\import_transformer_artifact.py artifacts\PersianMorph-Transformer-Colab-20261223T121548Z.zip
 & .\.venv\Scripts\python.exe scripts\export_site_data.py
+.\run_local.ps1
 ```
 
-Verify the current ParsBERT model card, Apache-2.0 license, and local resource budget before explicitly downloading or training weights.
+The importer validates ZIP CRC, the official dataset revision and label mappings, tokenizer files, Safetensors tensor names/shapes/offsets, and saved Test metrics. It installs the model under `artifacts/PersianMorph-Transformer/`; weights and transfer ZIPs are Git-ignored. Local inference uses CPU and local files only. The optional `.[transformer]` runtime dependencies must be installed first. If the server is already open during import, stop it with `Ctrl+C` and restart it so the newly imported model is loaded.
 
 ## Tests
 
@@ -95,5 +102,5 @@ Verify the current ParsBERT model card, Apache-2.0 license, and local resource b
 
 - The interactive tokenizer is lightweight and may differ from expert corpus segmentation.
 - Normalization is conservative and does not perform morphological segmentation.
-- No Transformer weights or illustrative test metrics are bundled.
+- The imported Transformer weights are local artifacts, ignored by Git, and are not embedded into the standalone HTML.
 - CRF inference currently has no calibrated per-token probability score.

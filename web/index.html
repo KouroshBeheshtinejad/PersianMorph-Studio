@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="theme-color" content="#10131c">
-	<title>PersianMorph Studio | Persian POS laboratory</title>
+	<title>استودیو فارسی‌مورف | آزمایشگاه نقش دستوری فارسی</title>
 	<style>
 		:root {
 			color-scheme: dark;
@@ -157,6 +157,19 @@
 		.callout { padding: 11px 13px; border-left: 2px solid var(--amber); color: #d8c8a9; background: #282318; font-size: 11px; }
 		.footer-note { margin-top: 18px; color: var(--faint); font-size: 10px; }
 		.mobile-menu { display: none; }
+		.stage-controls { display: flex; flex-wrap: wrap; gap: 6px; }
+		.stage-list { display: grid; grid-template-columns: repeat(7, minmax(86px, 1fr)); gap: 6px; }
+		.stage-step { min-height: 58px; padding: 8px; border: 1px solid var(--line); border-radius: 5px; color: var(--muted); background: #141822; text-align: right; }
+		.stage-step.active { border-color: #7466b4; color: #f1eff8; background: #252238; }
+		.stage-step.done { border-color: #3f6864; color: #bfe8e3; }
+		.stage-number { display: block; color: var(--cyan); font-size: 9px; direction: ltr; }
+		.stage-detail { min-height: 120px; margin-top: 10px; padding: 14px; border: 1px dashed #373d4d; border-radius: 5px; background: #121620; }
+		.stage-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; }
+		.stage-kv { min-width: 0; }
+		.stage-kv b { display: block; color: var(--muted); font-size: 9px; }
+		.stage-kv span { display: block; margin-top: 3px; overflow-wrap: anywhere; }
+		.ltr { direction: ltr; text-align: left; }
+		@media (max-width: 760px) { .stage-list { grid-template-columns: repeat(2, minmax(100px, 1fr)); } }
 		@media (max-width: 1050px) {
 			.shell { grid-template-columns: 195px minmax(0,1fr); }
 			.content { padding: 23px 20px 45px; }
@@ -196,12 +209,12 @@
 			<div class="brand"><div class="brand-mark" aria-hidden="true">م</div><div><div class="brand-name">PersianMorph</div><div class="brand-sub">POS tagging laboratory</div></div></div>
 			<div class="rail-label">Research workspace</div>
 			<nav class="nav" aria-label="Main navigation">
-				<button class="nav-item active" data-page="studio"><span class="nav-icon">⌁</span>Tagging studio</button>
-				<button class="nav-item" data-page="upos"><span class="nav-icon">Aa</span>UPOS explorer</button>
-				<button class="nav-item" data-page="dataset"><span class="nav-icon">▤</span>Dataset explorer</button>
-				<button class="nav-item" data-page="evaluation"><span class="nav-icon">◫</span>Model evaluation</button>
-				<button class="nav-item" data-page="errors"><span class="nav-icon">⌕</span>Error analysis</button>
-				<button class="nav-item" data-page="method"><span class="nav-icon">∑</span>Methodology</button>
+				<button class="nav-item active" data-page="studio"><span class="nav-icon">⌁</span>آزمایشگاه برچسب‌گذاری</button>
+				<button class="nav-item" data-page="upos"><span class="nav-icon">نقش</span>کاوشگر نقش‌های دستوری</button>
+				<button class="nav-item" data-page="dataset"><span class="nav-icon">▤</span>کاوشگر پیکره</button>
+				<button class="nav-item" data-page="evaluation"><span class="nav-icon">◫</span>ارزیابی مدل‌ها</button>
+				<button class="nav-item" data-page="errors"><span class="nav-icon">⌕</span>تحلیل خطاها</button>
+				<button class="nav-item" data-page="method"><span class="nav-icon">∑</span>روش‌شناسی</button>
 			</nav>
 			<div class="rail-bottom"><div class="local-state"><span class="dot"></span><span id="local-state">Offline research data</span></div><div class="rail-footnote">UD Persian-PerDT · UPOS · local-first</div></div>
 		</aside>
@@ -212,7 +225,11 @@
 			</header>
 			<main class="content">
 				<section class="page active" id="page-studio">
-					<div class="page-heading"><div><div class="eyebrow">Interactive annotation</div><h1>Tagging studio</h1><p class="subtitle">Inspect Persian word forms, UPOS labels, and model output in sentence context.</p></div><div class="annotation-meta" id="annotation-badges"></div></div>
+					<div class="page-heading"><div><div class="eyebrow">برچسب‌گذاری تعاملی</div><h1>آزمایشگاه برچسب‌گذاری</h1><p class="subtitle">روند کامل دریافت جمله تا انتخاب نقش دستوری را در هر مرحله بررسی کنید.</p></div><div class="annotation-meta" id="annotation-badges"></div></div>
+					<section class="panel laboratory-timeline" id="laboratory-timeline">
+						<div class="panel-head"><h2 class="panel-title">آزمایشگاه گام‌به‌گام NLP</h2><div class="stage-controls"><button class="btn secondary" id="stage-prev">مرحله قبل</button><button class="btn" id="stage-next">مرحله بعد</button><button class="btn secondary" id="stage-auto">اجرای خودکار</button><button class="btn secondary btn-icon" id="stage-stop" title="توقف">■</button><button class="btn secondary btn-icon" id="stage-reset" title="شروع مجدد">↺</button></div></div>
+						<div class="panel-body"><div class="stage-list" id="stage-list"></div><div class="stage-detail" id="stage-detail"></div></div>
+					</section>
 					<div class="studio-layout">
 						<div class="studio-main">
 							<section class="panel">
@@ -297,17 +314,21 @@
 			const tagCounts = dataset.tag_counts || {};
 			const modelData = data.models || [];
 			const UPOS = {
-				ADJ: "Adjective", ADP: "Adposition", ADV: "Adverb", AUX: "Auxiliary verb", CCONJ: "Coordinating conjunction",
-				DET: "Determiner", INTJ: "Interjection", NOUN: "Noun", NUM: "Numeral", PART: "Particle", PRON: "Pronoun",
-				PROPN: "Proper noun", PUNCT: "Punctuation", SCONJ: "Subordinating conjunction", SYM: "Symbol", VERB: "Verb", X: "Other"
+				ADJ: "صفت", ADP: "حرف اضافه / وابسته‌نما", ADV: "قید", AUX: "فعل کمکی", CCONJ: "حرف ربط هم‌پایه",
+				DET: "تعیین‌گر", INTJ: "صوت", NOUN: "اسم", NUM: "عدد", PART: "جزئی‌نما", PRON: "ضمیر",
+				PROPN: "اسم خاص", PUNCT: "نشانه نگارشی", SCONJ: "حرف ربط وابسته‌ساز", SYM: "نماد", VERB: "فعل", X: "سایر"
 			};
-			const pages = { studio: "Tagging studio", upos: "UPOS explorer", dataset: "Dataset explorer", evaluation: "Model evaluation", errors: "Error analysis", method: "Methodology" };
+			const pages = { studio: "آزمایشگاه برچسب‌گذاری", upos: "کاوشگر نقش‌های دستوری", dataset: "کاوشگر پیکره", evaluation: "ارزیابی مدل‌ها", errors: "تحلیل خطاها", method: "روش‌شناسی" };
 			const $ = (selector) => document.querySelector(selector);
 			let activeExample = null;
 			let currentTokens = [];
 			let selectedToken = -1;
 			let lastAnalysis = null;
 			let activeError = null;
+			let stageIndex = 0;
+			let stageTimer = null;
+			let traceData = null;
+			const stageNames = ["دریافت جمله", "نرمال‌سازی فارسی", "توکن‌سازی", "استخراج ویژگی‌ها", "محاسبات مدل", "انتخاب برچسب نهایی", "تحلیل نهایی"];
 			const number = (value) => Number(value || 0).toLocaleString("en-US");
 			const escapeCsv = (value) => `"${String(value ?? "").replaceAll('"', '""')}"`;
 			const download = (name, content, type) => {
@@ -324,7 +345,7 @@
 			document.querySelectorAll(".nav-item").forEach((item) => item.addEventListener("click", () => setPage(item.dataset.page)));
 			$("#menu-button").addEventListener("click", () => $("#rail").classList.toggle("open"));
 
-			const availableModels = () => modelData.map((item) => ({ id: item.model_id, status: item.status || "NOT TRAINED", trained: ["TRAINED", "EVALUATED"].includes(item.status) || Boolean(item.metadata?.status === "TRAINED") }));
+			const availableModels = () => modelData.map((item) => ({ id: item.model_id, status: item.status || "NOT TRAINED", inferenceAvailable: item.inference_available !== false, trained: ["TRAINED", "EVALUATED"].includes(item.status) || Boolean(item.metadata?.status === "TRAINED") }));
 			const updateModelSelects = async () => {
 				try {
 					if (location.protocol !== "file:") {
@@ -341,7 +362,7 @@
 				document.querySelectorAll("#model-select").forEach((select) => {
 					const current = select.value;
 					select.replaceChildren(...availableModels().map((model) => {
-						const option = document.createElement("option"); option.value = model.id; option.textContent = `${labels[model.id] || model.id} · ${model.status}`; return option;
+							const option = document.createElement("option"); option.value = model.id; option.textContent = `${labels[model.id] || model.id} · ${model.status}${model.inferenceAvailable ? "" : " · runtime missing"}`; return option;
 					}));
 					if ([...select.options].some((option) => option.value === current)) select.value = current;
 				});
@@ -403,6 +424,9 @@
 				$("#studio-message").textContent = "Gold annotation loaded from the local PerDT corpus.";
 				const tokens = activeExample.tokens.map((token, tokenIndex) => ({ ...token, surface: token.form, normalized: token.form, index: tokenIndex, gold_upos: token.upos, source: "gold" }));
 				lastAnalysis = { model_id: "UD PerDT gold", source: "gold_annotation", tokens };
+				traceData = { model_id: "UD PerDT gold", source: "gold_annotation", trace: { original_text: activeExample.text, normalized_text: activeExample.text, model: null } };
+				stageIndex = 0;
+				renderStages();
 				renderTokens(tokens, "gold_annotation");
 			};
 
@@ -424,8 +448,9 @@
 					const response = await fetch("/api/tag", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, model_id: modelId }) });
 					const payload = await response.json();
 					if (!response.ok) throw new Error(payload.detail?.message || payload.error?.message || "The selected model is unavailable.");
-					lastAnalysis = payload; activeExample = null;
+					lastAnalysis = payload; traceData = payload; activeExample = null; stageIndex = 0;
 					const tokens = payload.tokens.map((token) => ({ ...token, model_id: payload.model_id }));
+					renderStages();
 					renderTokens(tokens, payload.source, payload.model_id);
 					$("#input-source").textContent = "User input · live result";
 					$("#studio-message").textContent = `${payload.tokens.length} aligned tokens · ${payload.latency_ms.toFixed(2)} ms · no confidence score available.`;
@@ -521,9 +546,42 @@
 			$("#error-model-select").addEventListener("change", () => { activeError = null; renderErrors($("#error-search").value); });
 			$("#error-search").addEventListener("input", (event) => renderErrors(event.target.value));
 
+			const stageDetailContent = () => {
+				const model = traceData?.trace?.model;
+				const trace = traceData?.trace;
+				const addGrid = (items) => `<div class="stage-detail-grid">${items.map(([k,v]) => `<div class="stage-kv"><b>${k}</b><span>${String(v ?? "در دسترس نیست")}</span></div>`).join("")}</div>`;
+				if (stageIndex === 0) return addGrid([["متن اصلی", $("#sentence-input")?.value || ""], ["منبع", activeExample ? "مثال واقعی پیکره" : "ورودی کاربر"]]);
+				if (stageIndex === 1) return addGrid([["متن نرمال‌شده", trace?.normalized_text || $("#sentence-input")?.value || ""], ["تغییر یونیکد", trace?.normalization_changes?.unicode_normalization ? "رخ داده" : "رخ نداده"], ["نگاشت ی/ک", trace?.normalization_changes?.arabic_persian_character_mapping ? "رخ داده" : "مشاهد نشده"], ["نیم‌فاصله", trace?.normalization_changes?.zwnj_preserved ? "حفظ شده" : "وجود ندارد"]]);
+				if (stageIndex === 2) return `<div class="token-flow" dir="rtl">${currentTokens.map((t,i) => `<button class="token-unit" data-stage-token="${i}"><span class="token-word">${t.surface || t.form}</span><span class="tiny-note ltr">${i+1} · ${t.start ?? "-"}:${t.end ?? "-"}</span></button>`).join("")}</div>`;
+				if (stageIndex === 3) {
+					if (model?.features) return addGrid(model.features.flatMap((row,i) => [[`توکن ${i+1} ویژگی`, Object.entries(row).slice(0,12).map(([k,v]) => `${k}=${v}`).join(" | ")]]));
+					if (model?.word_to_subword_alignment) return model.word_to_subword_alignment.map((row)=>`<div><b>${row.word_index+1}. ${row.word}</b><div class="ltr">${row.subword_tokens.join(" · ")}</div></div>`).join("");
+					return "ویژگی یا قطعه‌بندی زیرواژه برای این مدل در دسترس نیست.";
+				}
+				if (stageIndex === 4) {
+					const distributions = model?.marginal_distributions || model?.per_word_distributions;
+					if (distributions) return distributions.map((row,i) => `<div style="margin:6px 0"><b>توکن ${i+1}</b><div class="ltr">${Object.entries(row).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([tag,score])=>`${tag}:${Number(score).toFixed(4)}`).join(" · ")}</div></div>`).join("");
+					return "توزیع واقعی مدل در این مدل یا این نسخه موجود نیست. امتیاز ساختگی نمایش داده نمی‌شود.";
+				}
+				if (stageIndex === 5) return addGrid([["مدل", traceData?.model_id || model?.model_id || ""], ["برچسب‌های نهایی", currentTokens.map(t=>t.predicted_upos||t.upos||"-").join(" · ")], ["ملاحظات", "CRF یک تصمیم‌گیری دنباله‌ای انجام می‌دهد؛ marginalها احتمال‌های کالیبره‌شده نیستند."]]);
+				return addGrid([["مدل استفاده‌شده", traceData?.model_id || model?.model_id || ""], ["برچسب نهایی", currentTokens.map(t=>t.predicted_upos||t.upos||"-").join(" · ")], ["Latency", traceData?.latency_ms == null ? "در دسترس نیست" : `${traceData.latency_ms.toFixed(3)} ms`], ["منبع", traceData?.source || "gold_annotation"]]);
+			};
+			const renderStages = () => {
+				const list = $("#stage-list"); if (!list) return;
+				list.innerHTML = stageNames.map((name,i)=>`<button class="stage-step ${i===stageIndex?"active":i<stageIndex?"done":""}" data-stage="${i}"><span class="stage-number">مرحله ${i+1}</span>${name}</button>`).join("");
+				list.querySelectorAll(".stage-step").forEach(button=>button.addEventListener("click",()=>{stageIndex=Number(button.dataset.stage); renderStages();}));
+				$("#stage-detail").innerHTML = stageDetailContent();
+				$("#stage-detail").querySelectorAll("[data-stage-token]").forEach(button=>button.addEventListener("click",()=>renderInspector(Number(button.dataset.stageToken))));
+			};
+			$("#stage-prev")?.addEventListener("click",()=>{stageIndex=Math.max(0,stageIndex-1);renderStages();});
+			$("#stage-next")?.addEventListener("click",()=>{stageIndex=Math.min(stageNames.length-1,stageIndex+1);renderStages();});
+			$("#stage-reset")?.addEventListener("click",()=>{clearInterval(stageTimer);stageIndex=0;renderStages();});
+			$("#stage-stop")?.addEventListener("click",()=>clearInterval(stageTimer));
+			$("#stage-auto")?.addEventListener("click",()=>{clearInterval(stageTimer);stageIndex=0;renderStages();stageTimer=setInterval(()=>{if(stageIndex>=stageNames.length-1){clearInterval(stageTimer);return;}stageIndex++;renderStages();},700);});
+
 			const initialize = async () => {
 				if (!data.schema_version) { $("#studio-message").textContent = "No embedded research data. Prepare the corpus and export the standalone application."; }
-				populateExamples(); await updateModelSelects(); renderUpos(); renderDataset(); renderEvaluation();
+				populateExamples(); await updateModelSelects(); renderUpos(); renderDataset(); renderEvaluation(); renderStages();
 			};
 			initialize();
 		})();
