@@ -1,0 +1,7681 @@
+{
+  "model_id": "crf",
+  "confusions": [
+    {
+      "gold": "ADJ",
+      "predicted": "NOUN",
+      "count": 177
+    },
+    {
+      "gold": "PROPN",
+      "predicted": "NOUN",
+      "count": 167
+    },
+    {
+      "gold": "NOUN",
+      "predicted": "PROPN",
+      "count": 147
+    },
+    {
+      "gold": "NOUN",
+      "predicted": "ADJ",
+      "count": 128
+    },
+    {
+      "gold": "PROPN",
+      "predicted": "ADJ",
+      "count": 30
+    },
+    {
+      "gold": "ADJ",
+      "predicted": "PROPN",
+      "count": 24
+    },
+    {
+      "gold": "NOUN",
+      "predicted": "ADP",
+      "count": 23
+    },
+    {
+      "gold": "ADP",
+      "predicted": "NOUN",
+      "count": 20
+    },
+    {
+      "gold": "DET",
+      "predicted": "PRON",
+      "count": 18
+    },
+    {
+      "gold": "NOUN",
+      "predicted": "VERB",
+      "count": 16
+    },
+    {
+      "gold": "PRON",
+      "predicted": "DET",
+      "count": 16
+    },
+    {
+      "gold": "AUX",
+      "predicted": "VERB",
+      "count": 15
+    },
+    {
+      "gold": "ADV",
+      "predicted": "NOUN",
+      "count": 14
+    },
+    {
+      "gold": "ADV",
+      "predicted": "ADJ",
+      "count": 14
+    },
+    {
+      "gold": "NOUN",
+      "predicted": "NUM",
+      "count": 13
+    },
+    {
+      "gold": "VERB",
+      "predicted": "NOUN",
+      "count": 11
+    },
+    {
+      "gold": "ADJ",
+      "predicted": "ADV",
+      "count": 9
+    },
+    {
+      "gold": "VERB",
+      "predicted": "AUX",
+      "count": 8
+    },
+    {
+      "gold": "SCONJ",
+      "predicted": "ADP",
+      "count": 8
+    },
+    {
+      "gold": "ADJ",
+      "predicted": "VERB",
+      "count": 7
+    },
+    {
+      "gold": "NUM",
+      "predicted": "NOUN",
+      "count": 6
+    },
+    {
+      "gold": "VERB",
+      "predicted": "PRON",
+      "count": 6
+    },
+    {
+      "gold": "DET",
+      "predicted": "NOUN",
+      "count": 5
+    },
+    {
+      "gold": "ADV",
+      "predicted": "ADP",
+      "count": 5
+    },
+    {
+      "gold": "NOUN",
+      "predicted": "ADV",
+      "count": 5
+    },
+    {
+      "gold": "PRON",
+      "predicted": "NOUN",
+      "count": 5
+    },
+    {
+      "gold": "ADV",
+      "predicted": "DET",
+      "count": 4
+    },
+    {
+      "gold": "ADJ",
+      "predicted": "ADP",
+      "count": 4
+    },
+    {
+      "gold": "NOUN",
+      "predicted": "DET",
+      "count": 4
+    },
+    {
+      "gold": "PROPN",
+      "predicted": "VERB",
+      "count": 4
+    },
+    {
+      "gold": "ADP",
+      "predicted": "ADJ",
+      "count": 3
+    },
+    {
+      "gold": "PRON",
+      "predicted": "VERB",
+      "count": 3
+    },
+    {
+      "gold": "SCONJ",
+      "predicted": "NOUN",
+      "count": 3
+    },
+    {
+      "gold": "PART",
+      "predicted": "SCONJ",
+      "count": 3
+    },
+    {
+      "gold": "VERB",
+      "predicted": "PROPN",
+      "count": 3
+    },
+    {
+      "gold": "SCONJ",
+      "predicted": "INTJ",
+      "count": 3
+    },
+    {
+      "gold": "DET",
+      "predicted": "ADV",
+      "count": 2
+    },
+    {
+      "gold": "NOUN",
+      "predicted": "PRON",
+      "count": 2
+    },
+    {
+      "gold": "ADV",
+      "predicted": "CCONJ",
+      "count": 2
+    },
+    {
+      "gold": "ADP",
+      "predicted": "PRON",
+      "count": 2
+    },
+    {
+      "gold": "ADP",
+      "predicted": "SCONJ",
+      "count": 2
+    },
+    {
+      "gold": "INTJ",
+      "predicted": "ADJ",
+      "count": 1
+    },
+    {
+      "gold": "X",
+      "predicted": "NOUN",
+      "count": 1
+    },
+    {
+      "gold": "ADV",
+      "predicted": "PRON",
+      "count": 1
+    },
+    {
+      "gold": "NOUN",
+      "predicted": "CCONJ",
+      "count": 1
+    },
+    {
+      "gold": "INTJ",
+      "predicted": "AUX",
+      "count": 1
+    },
+    {
+      "gold": "CCONJ",
+      "predicted": "ADV",
+      "count": 1
+    },
+    {
+      "gold": "DET",
+      "predicted": "ADJ",
+      "count": 1
+    },
+    {
+      "gold": "ADP",
+      "predicted": "NUM",
+      "count": 1
+    },
+    {
+      "gold": "INTJ",
+      "predicted": "ADV",
+      "count": 1
+    },
+    {
+      "gold": "ADJ",
+      "predicted": "SCONJ",
+      "count": 1
+    },
+    {
+      "gold": "VERB",
+      "predicted": "ADJ",
+      "count": 1
+    },
+    {
+      "gold": "AUX",
+      "predicted": "NOUN",
+      "count": 1
+    },
+    {
+      "gold": "SCONJ",
+      "predicted": "ADV",
+      "count": 1
+    },
+    {
+      "gold": "ADP",
+      "predicted": "PROPN",
+      "count": 1
+    },
+    {
+      "gold": "PROPN",
+      "predicted": "PRON",
+      "count": 1
+    },
+    {
+      "gold": "ADV",
+      "predicted": "VERB",
+      "count": 1
+    },
+    {
+      "gold": "PRON",
+      "predicted": "SCONJ",
+      "count": 1
+    },
+    {
+      "gold": "NUM",
+      "predicted": "PROPN",
+      "count": 1
+    },
+    {
+      "gold": "PROPN",
+      "predicted": "NUM",
+      "count": 1
+    }
+  ],
+  "examples": [
+    {
+      "model_id": "crf",
+      "sentence_index": 4,
+      "sentence": "ابن سینا هم برای شیخ اشراق و هم صدرالمتألهین پیشوایی کرده است .",
+      "token_index": 8,
+      "token": "صدرالمتألهین",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 5,
+      "sentence": "سبزیجات را قبلاً باید شست ، پوست کرد و تمیز و آماده ، فریز نمود .",
+      "token_index": 4,
+      "token": "شست",
+      "gold": "VERB",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 9,
+      "sentence": "چه خوب است که به جای پوشش‌های مبتذل غرب ، مردم کشور مان پوشش‌های سنتی و اصیل ترکمن را پسند کرده‌اند .",
+      "token_index": 0,
+      "token": "چه",
+      "gold": "DET",
+      "predicted": "ADV"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 9,
+      "sentence": "چه خوب است که به جای پوشش‌های مبتذل غرب ، مردم کشور مان پوشش‌های سنتی و اصیل ترکمن را پسند کرده‌اند .",
+      "token_index": 17,
+      "token": "ترکمن",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 10,
+      "sentence": "جریان موسوم به انحرافی از مدت‌ها قبل برای راه یافتن به مجلس و کسب بیشتر کرسی‌های خانهٔ ملت تلاش زیادی را آغاز کرده و هم‌اکنون نیز با تشکیل ستادهایی در تهران و شهرستان اهداف انتخاباتی خود را پی می‌گیرد .",
+      "token_index": 3,
+      "token": "انحرافی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 10,
+      "sentence": "جریان موسوم به انحرافی از مدت‌ها قبل برای راه یافتن به مجلس و کسب بیشتر کرسی‌های خانهٔ ملت تلاش زیادی را آغاز کرده و هم‌اکنون نیز با تشکیل ستادهایی در تهران و شهرستان اهداف انتخاباتی خود را پی می‌گیرد .",
+      "token_index": 14,
+      "token": "بیشتر",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 10,
+      "sentence": "جریان موسوم به انحرافی از مدت‌ها قبل برای راه یافتن به مجلس و کسب بیشتر کرسی‌های خانهٔ ملت تلاش زیادی را آغاز کرده و هم‌اکنون نیز با تشکیل ستادهایی در تهران و شهرستان اهداف انتخاباتی خود را پی می‌گیرد .",
+      "token_index": 24,
+      "token": "هم‌اکنون",
+      "gold": "ADV",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 12,
+      "sentence": "یکپارچه و متحد شوید و سازمان سیاسی نیرومندی را پی گذارید .",
+      "token_index": 5,
+      "token": "سازمان",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 12,
+      "sentence": "یکپارچه و متحد شوید و سازمان سیاسی نیرومندی را پی گذارید .",
+      "token_index": 6,
+      "token": "سیاسی",
+      "gold": "PROPN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 12,
+      "sentence": "یکپارچه و متحد شوید و سازمان سیاسی نیرومندی را پی گذارید .",
+      "token_index": 7,
+      "token": "نیرومندی",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 15,
+      "sentence": "همین جا بدون آنکه پیش‌داوری کرده باشم ، می‌گویم که آثار عابدینی در این وانفسای سوختن‌ها و ساختن‌ها ، که بیش از هر چیزی نیاز به نوجویی و نوگویی هست ، ارزش زیبایی‌شناختی خاصی پیدا کرده‌اند .",
+      "token_index": 11,
+      "token": "عابدینی",
+      "gold": "PROPN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 16,
+      "sentence": "دستورات دارویی که قطع می‌گردند با خودکار قرمز خط خورده و تاریخ زده می‌شود و روی آن حرف DC نوشته می‌شود .",
+      "token_index": 1,
+      "token": "دارویی",
+      "gold": "ADJ",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 19,
+      "sentence": "حرف شما در مورد نظر dsm4 صحیح است و اتفاقاً در همان مقالهٔ انگلیسی ویکی‌پدیا که من پیوند داده بودم هم آمده است .",
+      "token_index": 5,
+      "token": "dsm4",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 19,
+      "sentence": "حرف شما در مورد نظر dsm4 صحیح است و اتفاقاً در همان مقالهٔ انگلیسی ویکی‌پدیا که من پیوند داده بودم هم آمده است .",
+      "token_index": 13,
+      "token": "انگلیسی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 19,
+      "sentence": "حرف شما در مورد نظر dsm4 صحیح است و اتفاقاً در همان مقالهٔ انگلیسی ویکی‌پدیا که من پیوند داده بودم هم آمده است .",
+      "token_index": 14,
+      "token": "ویکی‌پدیا",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 24,
+      "sentence": "اسکندر در سه جنگ بزرگ داردانل ایسوس و گوگامل سپاه ایران را تار و مار می‌کند .",
+      "token_index": 8,
+      "token": "گوگامل",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 25,
+      "sentence": "برخی از نقوشی که در این بنا به کار رفته ، به احتمال زیاد الهام‌گرفته از نقوش بنای قبلی و پراهمیتی بوده است که به خاطر آن در زمان ساسانیان اطراف را به وسیلهٔ برج و باروهایی ایمن‌سازی کرده بودند .",
+      "token_index": 14,
+      "token": "الهام‌گرفته",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 34,
+      "sentence": "دین پایه‌های زیباشناسی مردم را نیز پی‌ریزی می‌کند .",
+      "token_index": 2,
+      "token": "زیباشناسی",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 35,
+      "sentence": "ما خدای تبارک و تعالی را شکر می‌کنیم که با این همه مشکلاتی که برای جمهوری اسلامی پیش آوردند و پیش خواهند آورد ، جز ذات مقدس او پناهی نداریم .",
+      "token_index": 4,
+      "token": "تعالی",
+      "gold": "INTJ",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 35,
+      "sentence": "ما خدای تبارک و تعالی را شکر می‌کنیم که با این همه مشکلاتی که برای جمهوری اسلامی پیش آوردند و پیش خواهند آورد ، جز ذات مقدس او پناهی نداریم .",
+      "token_index": 11,
+      "token": "همه",
+      "gold": "DET",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 37,
+      "sentence": "در جام جهانی 2010 آفریقای جنوبی این موجود دریایی شگفت‌انگیز پیشگویی کرد که آلمان از سد انگلیس می‌گذرد و به یک چهارم نهایی می‌رسد .",
+      "token_index": 22,
+      "token": "نهایی",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 40,
+      "sentence": "معمولاً فروشندگان پول را ابتدا یکجا می‌گیرند و عنوان می‌کنند که 10 روزه پلاک می‌کنند .",
+      "token_index": 5,
+      "token": "یکجا",
+      "gold": "ADV",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 40,
+      "sentence": "معمولاً فروشندگان پول را ابتدا یکجا می‌گیرند و عنوان می‌کنند که 10 روزه پلاک می‌کنند .",
+      "token_index": 12,
+      "token": "روزه",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 45,
+      "sentence": "پرسش بکن هر آنچه که خواهی .",
+      "token_index": 5,
+      "token": "خواهی",
+      "gold": "VERB",
+      "predicted": "AUX"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 47,
+      "sentence": "در مشهد 140 اپراتور با توجه به میزان تماس‌ها در ساعت‌های مختلف به شهروندان پاسخ‌گویی می‌کنند .",
+      "token_index": 2,
+      "token": "140",
+      "gold": "NUM",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 48,
+      "sentence": "با زبان بی‌زبانی به او یاد می‌دهیم که هر وقت عصبانی بودی می‌توانی به دیگران پرخاشگری کنی !",
+      "token_index": 12,
+      "token": "می‌توانی",
+      "gold": "AUX",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 49,
+      "sentence": "تیم کانوپولو بانوان ایران برای عنوان هشتمی پارو خواهد زد .",
+      "token_index": 2,
+      "token": "بانوان",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 54,
+      "sentence": "این روزها که متولی کاهش و کنترل آلودگی صوتی در بین کارشناسان شهرداری و محیط زیست پایتخت ایران « پاس‌کاری » می‌شود همچنان این مشکل ریشه‌ای در جای خویش باقی مانده است !",
+      "token_index": 3,
+      "token": "متولی",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 54,
+      "sentence": "این روزها که متولی کاهش و کنترل آلودگی صوتی در بین کارشناسان شهرداری و محیط زیست پایتخت ایران « پاس‌کاری » می‌شود همچنان این مشکل ریشه‌ای در جای خویش باقی مانده است !",
+      "token_index": 15,
+      "token": "زیست",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 54,
+      "sentence": "این روزها که متولی کاهش و کنترل آلودگی صوتی در بین کارشناسان شهرداری و محیط زیست پایتخت ایران « پاس‌کاری » می‌شود همچنان این مشکل ریشه‌ای در جای خویش باقی مانده است !",
+      "token_index": 25,
+      "token": "ریشه‌ای",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 56,
+      "sentence": "پس هیچ فرقی با درایوی که به روش Fdisk یا هنگام نصب ویندوز پارتیشن‌بندی می‌کنید ندارند .",
+      "token_index": 0,
+      "token": "پس",
+      "gold": "ADV",
+      "predicted": "ADP"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 58,
+      "sentence": "اگر همگان مانند میثم ، سلمان ، ابوذر ، حبیب و رشید هجری و . . . به ساحت قدسی امامان آگاهی داشتند ، کسی به آنها بی‌حرمتی نمی‌کرد .",
+      "token_index": 3,
+      "token": "میثم",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 58,
+      "sentence": "اگر همگان مانند میثم ، سلمان ، ابوذر ، حبیب و رشید هجری و . . . به ساحت قدسی امامان آگاهی داشتند ، کسی به آنها بی‌حرمتی نمی‌کرد .",
+      "token_index": 11,
+      "token": "رشید",
+      "gold": "PROPN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 58,
+      "sentence": "اگر همگان مانند میثم ، سلمان ، ابوذر ، حبیب و رشید هجری و . . . به ساحت قدسی امامان آگاهی داشتند ، کسی به آنها بی‌حرمتی نمی‌کرد .",
+      "token_index": 12,
+      "token": "هجری",
+      "gold": "PROPN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 58,
+      "sentence": "اگر همگان مانند میثم ، سلمان ، ابوذر ، حبیب و رشید هجری و . . . به ساحت قدسی امامان آگاهی داشتند ، کسی به آنها بی‌حرمتی نمی‌کرد .",
+      "token_index": 20,
+      "token": "امامان",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 59,
+      "sentence": "حالا در مقابل دیدگان مایلی‌کهن آمدیم و بی‌آبرویی کردیم !",
+      "token_index": 4,
+      "token": "مایلی‌کهن",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 61,
+      "sentence": "علیرضا استکی مربی تیم ملی بوکس کشور مان در گفتگو با خبرنگار باشگاه خبرنگاران بیان داشت : وضعیت بوکس ایران مناسب نیست .",
+      "token_index": 18,
+      "token": "بوکس",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 61,
+      "sentence": "علیرضا استکی مربی تیم ملی بوکس کشور مان در گفتگو با خبرنگار باشگاه خبرنگاران بیان داشت : وضعیت بوکس ایران مناسب نیست .",
+      "token_index": 21,
+      "token": "نیست",
+      "gold": "AUX",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 66,
+      "sentence": "معلمان انگلیسی تلفن همراه دانش‌آموزان را چک می‌کنند .",
+      "token_index": 1,
+      "token": "انگلیسی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 66,
+      "sentence": "معلمان انگلیسی تلفن همراه دانش‌آموزان را چک می‌کنند .",
+      "token_index": 3,
+      "token": "همراه",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 68,
+      "sentence": "طبیعت اوگاندا در سال‌های اخیر بار دیگر جان گرفته است .",
+      "token_index": 0,
+      "token": "طبیعت",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 68,
+      "sentence": "طبیعت اوگاندا در سال‌های اخیر بار دیگر جان گرفته است .",
+      "token_index": 1,
+      "token": "اوگاندا",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 71,
+      "sentence": "هر چند ساعت یک بار در کنار قهوه‌خانه‌ای توقف می‌کردم تا مسافران استراحت کوتاهی کنند .",
+      "token_index": 13,
+      "token": "کوتاهی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 74,
+      "sentence": "خلفای عباسی عیاران را تکفیر کردند .",
+      "token_index": 1,
+      "token": "عباسی",
+      "gold": "PROPN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 75,
+      "sentence": "جهان اسلام برای نابودی غرب توطئه نکرده است .",
+      "token_index": 0,
+      "token": "جهان",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 79,
+      "sentence": "مدام دور خود م پیچ می‌زنم .",
+      "token_index": 1,
+      "token": "دور",
+      "gold": "ADP",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 82,
+      "sentence": "چون ممکن است طرف مقابل برای به نمایش گذاشتن پاچه‌ اش ، شلوار خود را تا زده باشد .",
+      "token_index": 4,
+      "token": "مقابل",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 84,
+      "sentence": "دختر بچه‌ای دارد تاب‌بازی می‌کند .",
+      "token_index": 1,
+      "token": "بچه‌ای",
+      "gold": "X",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 84,
+      "sentence": "دختر بچه‌ای دارد تاب‌بازی می‌کند .",
+      "token_index": 2,
+      "token": "دارد",
+      "gold": "AUX",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 85,
+      "sentence": "این جمله را در ذهن خود تابلو کنید .",
+      "token_index": 6,
+      "token": "تابلو",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 89,
+      "sentence": "نجیب محفوظ نویسندهٔ معروف مصری تاکنون بیش از سی کتاب تألیف کرده است .",
+      "token_index": 0,
+      "token": "نجیب",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 89,
+      "sentence": "نجیب محفوظ نویسندهٔ معروف مصری تاکنون بیش از سی کتاب تألیف کرده است .",
+      "token_index": 1,
+      "token": "محفوظ",
+      "gold": "PROPN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 90,
+      "sentence": "خود بزرگ‌بینی یک فرد یا گروهی از افراد بی‌شک بر کل سازمان اجتماعی تأثیرگذاری کرده و می‌تواند تا جایی پیش رود که سرنوشت یک پهنهٔ انسانی را در طول زمان تغییر دهد .",
+      "token_index": 1,
+      "token": "بزرگ‌بینی",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 90,
+      "sentence": "خود بزرگ‌بینی یک فرد یا گروهی از افراد بی‌شک بر کل سازمان اجتماعی تأثیرگذاری کرده و می‌تواند تا جایی پیش رود که سرنوشت یک پهنهٔ انسانی را در طول زمان تغییر دهد .",
+      "token_index": 8,
+      "token": "بی‌شک",
+      "gold": "ADV",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 90,
+      "sentence": "خود بزرگ‌بینی یک فرد یا گروهی از افراد بی‌شک بر کل سازمان اجتماعی تأثیرگذاری کرده و می‌تواند تا جایی پیش رود که سرنوشت یک پهنهٔ انسانی را در طول زمان تغییر دهد .",
+      "token_index": 11,
+      "token": "سازمان",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 90,
+      "sentence": "خود بزرگ‌بینی یک فرد یا گروهی از افراد بی‌شک بر کل سازمان اجتماعی تأثیرگذاری کرده و می‌تواند تا جایی پیش رود که سرنوشت یک پهنهٔ انسانی را در طول زمان تغییر دهد .",
+      "token_index": 12,
+      "token": "اجتماعی",
+      "gold": "ADJ",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 93,
+      "sentence": "نمی‌دانی چقدر پاهای م تاول زده‌اند .",
+      "token_index": 1,
+      "token": "چقدر",
+      "gold": "NOUN",
+      "predicted": "ADV"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 94,
+      "sentence": "برای سودجویی ، این دو توله‌پلنگ را به طرز ناشیانه‌ای تاکسیدرمی کرده بود تا آن را به فروش برساند .",
+      "token_index": 13,
+      "token": "تا",
+      "gold": "SCONJ",
+      "predicted": "ADP"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 95,
+      "sentence": "ان‌شاءالله وزیر علوم آینده‌ مان هم تأسی به شما خواهد کرد .",
+      "token_index": 3,
+      "token": "آینده‌",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 96,
+      "sentence": "با دستان خود آن را تباه کنید .",
+      "token_index": 5,
+      "token": "تباه",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 100,
+      "sentence": "بر حسب ضرورت این قروض یا باید از محل فروش املاک یا از عایدات آنها به طور استهلاک تأدیه شود .",
+      "token_index": 17,
+      "token": "استهلاک",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 103,
+      "sentence": "یک عده افراد زورگو در بنادر تجاری هیچ توجه به قانون نداشته و به بهانه‌های مختلف از تاجران ملی ، باج‌گیری می‌کنند .",
+      "token_index": 7,
+      "token": "هیچ",
+      "gold": "ADV",
+      "predicted": "DET"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 107,
+      "sentence": "این درخشش شدیدی که در عکس‌های من دیده می‌شود از نور داخل بدن آنها است که بر روی بخش‌های خارجی بازتاب کرده است .",
+      "token_index": 2,
+      "token": "شدیدی",
+      "gold": "ADJ",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 109,
+      "sentence": "حالا داریم دقیقاً از آن یکی سمت پس می‌افتیم .",
+      "token_index": 4,
+      "token": "آن",
+      "gold": "DET",
+      "predicted": "PRON"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 111,
+      "sentence": "شرکت LG در نمایشگاه CES ماه آینده از سری جدید مانیتورهای خود پرده‌برداری خواهد کرد .",
+      "token_index": 3,
+      "token": "نمایشگاه",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 111,
+      "sentence": "شرکت LG در نمایشگاه CES ماه آینده از سری جدید مانیتورهای خود پرده‌برداری خواهد کرد .",
+      "token_index": 5,
+      "token": "ماه",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 111,
+      "sentence": "شرکت LG در نمایشگاه CES ماه آینده از سری جدید مانیتورهای خود پرده‌برداری خواهد کرد .",
+      "token_index": 6,
+      "token": "آینده",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 112,
+      "sentence": "ما وقتی موضوعی را پژوهش می‌کنیم باید بدانیم محصول و خروجی آن چی ست .",
+      "token_index": 10,
+      "token": "خروجی",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 115,
+      "sentence": "اگر پرهیزگاری می‌کنید پس ملایمت نکنید .",
+      "token_index": 3,
+      "token": "پس",
+      "gold": "ADV",
+      "predicted": "ADP"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 116,
+      "sentence": "من به سوی تو پر و بال خواهم زد .",
+      "token_index": 4,
+      "token": "پر",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 121,
+      "sentence": "حداکثر به مدت 24 ماه هیچ گونه پروندهٔ جدیدی را تحت این برنامه پذیرش نخواهند کرد .",
+      "token_index": 0,
+      "token": "حداکثر",
+      "gold": "ADV",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 122,
+      "sentence": "کمونیست‌ها بعد از جنگ جهانی دوم در روسیه ، شوم‌ترین حکومت استبدادی را در تاریخ پدیدار کردند .",
+      "token_index": 15,
+      "token": "پدیدار",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 127,
+      "sentence": "گفت یا به دلخواه بیعت کنید یا با نادلخواه بیعت می‌کنید و آنها بیعت کردند .",
+      "token_index": 8,
+      "token": "نادلخواه",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 129,
+      "sentence": "روزی آن مرد شرور از روی غرور وارد منزل شد و بهانه‌ای جست و با سنگی ، زن خود را به قتل رساند .",
+      "token_index": 12,
+      "token": "جست",
+      "gold": "VERB",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 130,
+      "sentence": "ما بسته‌بندی تمام گوشی‌های خود را بهینه‌سازی کردیم تا آنها را بیشتر هوشمند محیطی کنیم .",
+      "token_index": 13,
+      "token": "محیطی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 137,
+      "sentence": "پالایشگاه ماتانزاس نفت خام حاصل از عملیات حفاری را پالایش خواهد کرد .",
+      "token_index": 4,
+      "token": "حاصل",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 139,
+      "sentence": "آیا از تصمیم نهایی این شورا جهت حضور کاندیداتوری در انتخابات آتی تبعیت خواهید کرد ؟",
+      "token_index": 6,
+      "token": "جهت",
+      "gold": "NOUN",
+      "predicted": "ADP"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 145,
+      "sentence": "رییس جمهور از صادرکنندگان نمونه تجلیل می‌کند .",
+      "token_index": 4,
+      "token": "نمونه",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 148,
+      "sentence": "چه والا بوده است ، و والا هست این همه عشق و شوری که نسبت به ماندگاری نوروز ، این روح ایران ، جان همیشه جوان میهن ، در دریای مواج دل ایرانیان در همیشهٔ تاریخ موج زده است .",
+      "token_index": 1,
+      "token": "والا",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 148,
+      "sentence": "چه والا بوده است ، و والا هست این همه عشق و شوری که نسبت به ماندگاری نوروز ، این روح ایران ، جان همیشه جوان میهن ، در دریای مواج دل ایرانیان در همیشهٔ تاریخ موج زده است .",
+      "token_index": 9,
+      "token": "همه",
+      "gold": "DET",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 148,
+      "sentence": "چه والا بوده است ، و والا هست این همه عشق و شوری که نسبت به ماندگاری نوروز ، این روح ایران ، جان همیشه جوان میهن ، در دریای مواج دل ایرانیان در همیشهٔ تاریخ موج زده است .",
+      "token_index": 17,
+      "token": "نوروز",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 153,
+      "sentence": "وزیر دفاع فرانسه از افغانستان دیدن می‌کند .",
+      "token_index": 1,
+      "token": "دفاع",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 158,
+      "sentence": "هر گاه شاه می‌خواهد پاداشی بدهد نخست به کسانی که در جنگ دلیری کرده‌اند یا در کشاورزی و آبادانی کشور کوشیده‌اند می‌دهد .",
+      "token_index": 6,
+      "token": "نخست",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 162,
+      "sentence": "گارت مک نامارا که اهل هاوایی است ، روی موج بلندی در آب‌های ساحلی پرتغال در صد و پنجاه کیلومتری شمال لیسبون موج‌سواری کرده است که ارتفاع آن به سی متر می‌رسد .",
+      "token_index": 5,
+      "token": "هاوایی",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 162,
+      "sentence": "گارت مک نامارا که اهل هاوایی است ، روی موج بلندی در آب‌های ساحلی پرتغال در صد و پنجاه کیلومتری شمال لیسبون موج‌سواری کرده است که ارتفاع آن به سی متر می‌رسد .",
+      "token_index": 20,
+      "token": "شمال",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 167,
+      "sentence": "شبکهٔ نمایش سیما از شنبه 24 دی‌ماه 90 هر شب ساعت 21 فیلم‌های استاد بزرگ هنرهای رزمی بروسلی را مرور خواهد کرد .",
+      "token_index": 17,
+      "token": "بروسلی",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 169,
+      "sentence": "دولت طی نامه‌ای ، لایحهٔ چگونگی محاسبهٔ مالیات حساب ذخیرهٔ ارزی و تسعیر دارایی‌ها و بدهی‌های ارزی را مسترد کرده بود که اعلام وصول شد .",
+      "token_index": 16,
+      "token": "ارزی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 169,
+      "sentence": "دولت طی نامه‌ای ، لایحهٔ چگونگی محاسبهٔ مالیات حساب ذخیرهٔ ارزی و تسعیر دارایی‌ها و بدهی‌های ارزی را مسترد کرده بود که اعلام وصول شد .",
+      "token_index": 18,
+      "token": "مسترد",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 172,
+      "sentence": "آب و هوای آنجا به عیال ما نساخت و مریض شد و روز به روز مرض ش شدت گرفت و هر چه معالجه کردیم سودمند واقع نشد .",
+      "token_index": 7,
+      "token": "نساخت",
+      "gold": "VERB",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 172,
+      "sentence": "آب و هوای آنجا به عیال ما نساخت و مریض شد و روز به روز مرض ش شدت گرفت و هر چه معالجه کردیم سودمند واقع نشد .",
+      "token_index": 25,
+      "token": "واقع",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 174,
+      "sentence": "یک شیر خراب که چکه می‌کند می‌تواند در سال 7600 لیتر آب را هدر دهد .",
+      "token_index": 9,
+      "token": "7600",
+      "gold": "NUM",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 177,
+      "sentence": "کودک ساعت‌ها برای ساخت یک خانهٔ گلی یا نقاشی وقت می‌گذارد .",
+      "token_index": 6,
+      "token": "گلی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 180,
+      "sentence": "رازی در ابتدای کتاب طب روحانی عقل را می‌ستاید و همهٔ سودها و بهره‌هایی که در این دنیا و عالم دیگر از آن می‌توان برخوردار شد را به عقل نسبت می‌دهد .",
+      "token_index": 3,
+      "token": "کتاب",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 180,
+      "sentence": "رازی در ابتدای کتاب طب روحانی عقل را می‌ستاید و همهٔ سودها و بهره‌هایی که در این دنیا و عالم دیگر از آن می‌توان برخوردار شد را به عقل نسبت می‌دهد .",
+      "token_index": 4,
+      "token": "طب",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 180,
+      "sentence": "رازی در ابتدای کتاب طب روحانی عقل را می‌ستاید و همهٔ سودها و بهره‌هایی که در این دنیا و عالم دیگر از آن می‌توان برخوردار شد را به عقل نسبت می‌دهد .",
+      "token_index": 5,
+      "token": "روحانی",
+      "gold": "PROPN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 180,
+      "sentence": "رازی در ابتدای کتاب طب روحانی عقل را می‌ستاید و همهٔ سودها و بهره‌هایی که در این دنیا و عالم دیگر از آن می‌توان برخوردار شد را به عقل نسبت می‌دهد .",
+      "token_index": 22,
+      "token": "آن",
+      "gold": "DET",
+      "predicted": "PRON"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 181,
+      "sentence": "پس از سخنرانی حجت‌الاسلام شوشتری ، حاج صادق آهنگران مداح سال‌های انقلاب اسلامی و دفاع مقدس نوحه‌سرایی کرد .",
+      "token_index": 8,
+      "token": "آهنگران",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 185,
+      "sentence": "دهخدا با طنز استادانهٔ خود ، استبداد حکومتی و تحجر اجتماعی را یکجا نشانه می‌گرفت .",
+      "token_index": 3,
+      "token": "استادانهٔ",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 186,
+      "sentence": "آنها هنگام آخرین سرشماری برای اولین بار در دنیا ، از ژن‌های تمام مردم هم نمونه‌برداری کرده بودند تا ملت را شبیه‌سازی کنند .",
+      "token_index": 8,
+      "token": "دنیا",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 188,
+      "sentence": "او آشفته‌ای بود تنها و فیلسوفی غریب که بی هیچ دلیلی و به اشتباه از این زمانه سر درآورده بود .",
+      "token_index": 1,
+      "token": "آشفته‌ای",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 188,
+      "sentence": "او آشفته‌ای بود تنها و فیلسوفی غریب که بی هیچ دلیلی و به اشتباه از این زمانه سر درآورده بود .",
+      "token_index": 3,
+      "token": "تنها",
+      "gold": "ADJ",
+      "predicted": "ADV"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 190,
+      "sentence": "خدیوهای مصری مردانی اسراف‌کار بودند و سرمایهٔ کشور را در راه کامرانی و کارهای بیهوده بر باد می‌دادند .",
+      "token_index": 11,
+      "token": "کامرانی",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 193,
+      "sentence": "جشنوارهٔ شعر فجر نباید مسیر ش را گم کند .",
+      "token_index": 0,
+      "token": "جشنوارهٔ",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 193,
+      "sentence": "جشنوارهٔ شعر فجر نباید مسیر ش را گم کند .",
+      "token_index": 1,
+      "token": "شعر",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 193,
+      "sentence": "جشنوارهٔ شعر فجر نباید مسیر ش را گم کند .",
+      "token_index": 2,
+      "token": "فجر",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 199,
+      "sentence": "او سفارش کرده بود اسب ش را که کامل نام داشت از کوفه برای ش بیاورند .",
+      "token_index": 8,
+      "token": "کامل",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 200,
+      "sentence": "نمایندگان ایران و گروه 1+5 در اکتبر مذاکره خواهند کرد .",
+      "token_index": 6,
+      "token": "اکتبر",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 207,
+      "sentence": "سریع‌ترین دوربین دنیا حرکت نور را ضبط می‌کند .",
+      "token_index": 2,
+      "token": "دنیا",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 208,
+      "sentence": "فرعون هم در زمین فساد می‌کرد و پسران را می‌کشت .",
+      "token_index": 0,
+      "token": "فرعون",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 211,
+      "sentence": "در حین خواندن کتاب با جایگاه روان درمانگر همذات‌پنداری می‌کردم .",
+      "token_index": 6,
+      "token": "روان",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 212,
+      "sentence": "حسین پسر علی هنگام زمامداری پدر ش او را در جنگ‌های جمل و صفین و نهروان همراهی کرده بود .",
+      "token_index": 11,
+      "token": "جمل",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 212,
+      "sentence": "حسین پسر علی هنگام زمامداری پدر ش او را در جنگ‌های جمل و صفین و نهروان همراهی کرده بود .",
+      "token_index": 13,
+      "token": "صفین",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 212,
+      "sentence": "حسین پسر علی هنگام زمامداری پدر ش او را در جنگ‌های جمل و صفین و نهروان همراهی کرده بود .",
+      "token_index": 15,
+      "token": "نهروان",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 213,
+      "sentence": "کیوان علی‌محمدی و امید بنکدار پیش‌تر فیلم سینمایی \" شبانه \" را کارگردانی کرده بودند .",
+      "token_index": 3,
+      "token": "امید",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 213,
+      "sentence": "کیوان علی‌محمدی و امید بنکدار پیش‌تر فیلم سینمایی \" شبانه \" را کارگردانی کرده بودند .",
+      "token_index": 4,
+      "token": "بنکدار",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 213,
+      "sentence": "کیوان علی‌محمدی و امید بنکدار پیش‌تر فیلم سینمایی \" شبانه \" را کارگردانی کرده بودند .",
+      "token_index": 9,
+      "token": "شبانه",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 215,
+      "sentence": "ایکسیون پس از قتل پدرزن ش در دسیسه‌ای ، از جمع آدمیان و خدایان طرد شد اما عفو زئوس را که بر او رحم آورده بود ، به دست آورد .",
+      "token_index": 14,
+      "token": "طرد",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 215,
+      "sentence": "ایکسیون پس از قتل پدرزن ش در دسیسه‌ای ، از جمع آدمیان و خدایان طرد شد اما عفو زئوس را که بر او رحم آورده بود ، به دست آورد .",
+      "token_index": 17,
+      "token": "عفو",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 216,
+      "sentence": "با ایجاد چند شرکت ارزیابی شرکت‌های بیمه را رتبه‌بندی خواهیم کرد .",
+      "token_index": 4,
+      "token": "ارزیابی",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 217,
+      "sentence": "چگونه vcd را با کیفیت عالی رایت کنیم ؟",
+      "token_index": 1,
+      "token": "vcd",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 219,
+      "sentence": "« بررسی کوتاه » به درازا کشید و نه چندان کوتاه شد که گمان رفته بود .",
+      "token_index": 9,
+      "token": "چندان",
+      "gold": "DET",
+      "predicted": "ADV"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 220,
+      "sentence": "بعضی از مردم چه عابر باشند ، چه نشسته و چه سواره ، همیشه منتظر ند تا دیگران به آنها سلام بدهند .",
+      "token_index": 3,
+      "token": "چه",
+      "gold": "ADV",
+      "predicted": "DET"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 220,
+      "sentence": "بعضی از مردم چه عابر باشند ، چه نشسته و چه سواره ، همیشه منتظر ند تا دیگران به آنها سلام بدهند .",
+      "token_index": 4,
+      "token": "عابر",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 220,
+      "sentence": "بعضی از مردم چه عابر باشند ، چه نشسته و چه سواره ، همیشه منتظر ند تا دیگران به آنها سلام بدهند .",
+      "token_index": 7,
+      "token": "چه",
+      "gold": "ADV",
+      "predicted": "PRON"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 220,
+      "sentence": "بعضی از مردم چه عابر باشند ، چه نشسته و چه سواره ، همیشه منتظر ند تا دیگران به آنها سلام بدهند .",
+      "token_index": 8,
+      "token": "نشسته",
+      "gold": "ADJ",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 220,
+      "sentence": "بعضی از مردم چه عابر باشند ، چه نشسته و چه سواره ، همیشه منتظر ند تا دیگران به آنها سلام بدهند .",
+      "token_index": 10,
+      "token": "چه",
+      "gold": "ADV",
+      "predicted": "DET"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 220,
+      "sentence": "بعضی از مردم چه عابر باشند ، چه نشسته و چه سواره ، همیشه منتظر ند تا دیگران به آنها سلام بدهند .",
+      "token_index": 11,
+      "token": "سواره",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 223,
+      "sentence": "احتمال دارد آنها آنقدر در انتقاد سماجت کنند که حوصلهٔ افراد سر برود و همه چیز نیست و نابود شود .",
+      "token_index": 16,
+      "token": "نیست",
+      "gold": "NOUN",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 223,
+      "sentence": "احتمال دارد آنها آنقدر در انتقاد سماجت کنند که حوصلهٔ افراد سر برود و همه چیز نیست و نابود شود .",
+      "token_index": 18,
+      "token": "نابود",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 224,
+      "sentence": "رافق تقی ، نویسنده و پزشک آذربایجانی را چند روز پیش با چاقو در باکو سلاخی کردند .",
+      "token_index": 0,
+      "token": "رافق",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 224,
+      "sentence": "رافق تقی ، نویسنده و پزشک آذربایجانی را چند روز پیش با چاقو در باکو سلاخی کردند .",
+      "token_index": 1,
+      "token": "تقی",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 224,
+      "sentence": "رافق تقی ، نویسنده و پزشک آذربایجانی را چند روز پیش با چاقو در باکو سلاخی کردند .",
+      "token_index": 6,
+      "token": "آذربایجانی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 228,
+      "sentence": "شاید اگر آن توپ‌ها را گل کرده بودید ، با اختلاف گل بهتری پیروز می‌شدید .",
+      "token_index": 2,
+      "token": "آن",
+      "gold": "DET",
+      "predicted": "PRON"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 231,
+      "sentence": "کلاله که از رقص نور سر ش گیج رفته بود پیشنهاد داد که بنشینند .",
+      "token_index": 0,
+      "token": "کلاله",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 235,
+      "sentence": "امام از حق شخصی خویش می‌گذشت و آن مردی را که به وی ظلم نموده و در حق ش جنایت کرده بود ، می‌بخشید .",
+      "token_index": 7,
+      "token": "آن",
+      "gold": "DET",
+      "predicted": "PRON"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 250,
+      "sentence": "من هم با تمام قوا یم و با تکیه بر عقل م ، طبیعت اطراف م را تخریب می‌کنم .",
+      "token_index": 5,
+      "token": "یم",
+      "gold": "PRON",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 251,
+      "sentence": "تکنسین‌های تراشکار قطعات را به اندازهٔ مورد نظر تراشکاری می‌کنند .",
+      "token_index": 1,
+      "token": "تراشکار",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 253,
+      "sentence": "امروز ماهی پرتم تخم‌ریزی کرد .",
+      "token_index": 2,
+      "token": "پرتم",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 257,
+      "sentence": "بهزیستی سال‌های 60 تا 65 بیماران کلیوی را تحت پوشش داشت .",
+      "token_index": 2,
+      "token": "60",
+      "gold": "NOUN",
+      "predicted": "NUM"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 257,
+      "sentence": "بهزیستی سال‌های 60 تا 65 بیماران کلیوی را تحت پوشش داشت .",
+      "token_index": 4,
+      "token": "65",
+      "gold": "NOUN",
+      "predicted": "NUM"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 260,
+      "sentence": "اگر روزگار طبع شعر بر من آمد به مفتون تخلص خواهم کرد .",
+      "token_index": 8,
+      "token": "مفتون",
+      "gold": "ADJ",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 265,
+      "sentence": "عن‌قریب ، قزوین زیر روکشی از آسفالت تدفین خواهد شد .",
+      "token_index": 0,
+      "token": "عن‌قریب",
+      "gold": "ADV",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 267,
+      "sentence": "ایشان تا آن روز هزاران شاگرد در مکتب خود پرورانده بود و ستون‌های ترک‌خوردهٔ اسلام را دوباره ترمیم کرده بود .",
+      "token_index": 13,
+      "token": "ترک‌خوردهٔ",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 268,
+      "sentence": "چرا باید شاهنامه‌خوانی را میان کودکان و نوجوانان ترویج کرد ؟",
+      "token_index": 4,
+      "token": "میان",
+      "gold": "NOUN",
+      "predicted": "ADP"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 276,
+      "sentence": "چه طوری می‌شود یک آی‌سی را تست کرد ؟",
+      "token_index": 2,
+      "token": "می‌شود",
+      "gold": "AUX",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 279,
+      "sentence": "حزب مخالف الجزایر به رغم ممنوعیت ، روز شنبه تظاهرات خواهد کرد .",
+      "token_index": 0,
+      "token": "حزب",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 279,
+      "sentence": "حزب مخالف الجزایر به رغم ممنوعیت ، روز شنبه تظاهرات خواهد کرد .",
+      "token_index": 1,
+      "token": "مخالف",
+      "gold": "ADJ",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 280,
+      "sentence": "بالأخره لوگوی روزنامهٔ « تهران امروز » با ارزش‌های انقلاب تطبیق داده شد !",
+      "token_index": 1,
+      "token": "لوگوی",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 280,
+      "sentence": "بالأخره لوگوی روزنامهٔ « تهران امروز » با ارزش‌های انقلاب تطبیق داده شد !",
+      "token_index": 5,
+      "token": "امروز",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 284,
+      "sentence": "اتاق‌های ضلع جنوبی و شرقی به صورت دو طبقه بوده‌اند که سقف طبقهٔ سوم در اکثر موارد فروریخته است و در چهار گوشهٔ قلعه برج‌های دیدبانی تعبیه شده است .",
+      "token_index": 1,
+      "token": "ضلع",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 284,
+      "sentence": "اتاق‌های ضلع جنوبی و شرقی به صورت دو طبقه بوده‌اند که سقف طبقهٔ سوم در اکثر موارد فروریخته است و در چهار گوشهٔ قلعه برج‌های دیدبانی تعبیه شده است .",
+      "token_index": 2,
+      "token": "جنوبی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 286,
+      "sentence": "آن روز رستاخیز هر کس آنچه را که از نیک و بد ، انجام داده ، نزد خود حاضر خواهد یافت و آرزو خواهد کرد که بین او و اعمال بد ش فرسخ‌ها فاصله باشد .",
+      "token_index": 11,
+      "token": "بد",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 294,
+      "sentence": "ماه گذشته آنها جمعه‌ای را به صالح العلی از رهبران علوی ضد استعمار اختصاص دادند که سال‌ها برای استقلال سوریه رشادت کرد و با فرانسویان جنگید .",
+      "token_index": 10,
+      "token": "علوی",
+      "gold": "ADJ",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 294,
+      "sentence": "ماه گذشته آنها جمعه‌ای را به صالح العلی از رهبران علوی ضد استعمار اختصاص دادند که سال‌ها برای استقلال سوریه رشادت کرد و با فرانسویان جنگید .",
+      "token_index": 18,
+      "token": "استقلال",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 295,
+      "sentence": "من به عنوان تنها ولی دم ، بدون هیچ قید و شرطی رضایت داده‌ام و دیه هم نمی‌خواهم .",
+      "token_index": 4,
+      "token": "ولی",
+      "gold": "NOUN",
+      "predicted": "CCONJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 296,
+      "sentence": "درختان حجم چشم‌گیری از دی‌اکسید کربن را جذب و ذخیره‌سازی می‌کنند .",
+      "token_index": 2,
+      "token": "چشم‌گیری",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 296,
+      "sentence": "درختان حجم چشم‌گیری از دی‌اکسید کربن را جذب و ذخیره‌سازی می‌کنند .",
+      "token_index": 4,
+      "token": "دی‌اکسید",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 296,
+      "sentence": "درختان حجم چشم‌گیری از دی‌اکسید کربن را جذب و ذخیره‌سازی می‌کنند .",
+      "token_index": 5,
+      "token": "کربن",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 297,
+      "sentence": "وقتی آرام و بی‌صدا در قلب م رخنه کرده بودی باز هم ندیدم ت .",
+      "token_index": 10,
+      "token": "باز",
+      "gold": "ADJ",
+      "predicted": "ADV"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 299,
+      "sentence": "آخوند خراسانی عقل را در لباس اصول به حوزه‌ها راه داد .",
+      "token_index": 0,
+      "token": "آخوند",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 299,
+      "sentence": "آخوند خراسانی عقل را در لباس اصول به حوزه‌ها راه داد .",
+      "token_index": 1,
+      "token": "خراسانی",
+      "gold": "PROPN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 300,
+      "sentence": "کاروان شترسوار عشایر با حمل پرچم ایران در خیابان‌های ایرانشهر رژه رفتند .",
+      "token_index": 1,
+      "token": "شترسوار",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 302,
+      "sentence": "زیرکی و کیاست ، از ویژگی‌های مؤمن است که به وسیلهٔ آن ، در تمامی کارهای خویش دوراندیشی می‌کند و امور زندگی را با تدبیر به پیش می‌برد .",
+      "token_index": 6,
+      "token": "مؤمن",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 303,
+      "sentence": "آیا به عنوان یک شیعه تا به حال خطبهٔ غدیر را روخوانی کرده‌اید ؟",
+      "token_index": 8,
+      "token": "خطبهٔ",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 304,
+      "sentence": "رئیس جمهوری آمریکا از فردا برای انتخابات ریاست جمهوری سال 2012 این کشور دورخیز می‌کند .",
+      "token_index": 1,
+      "token": "جمهوری",
+      "gold": "ADJ",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 304,
+      "sentence": "رئیس جمهوری آمریکا از فردا برای انتخابات ریاست جمهوری سال 2012 این کشور دورخیز می‌کند .",
+      "token_index": 8,
+      "token": "جمهوری",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 305,
+      "sentence": "اگر همسر تان به شما خیانت کرد ابتدا دنبال علت آن باشید .",
+      "token_index": 8,
+      "token": "دنبال",
+      "gold": "NOUN",
+      "predicted": "ADP"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 306,
+      "sentence": "من پیش از این ، دو سریال کارتونی معروف را دوبله کرده‌ام .",
+      "token_index": 7,
+      "token": "کارتونی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 308,
+      "sentence": "به همان میزان که تشیع در قرن نهم رواج می‌گرفت سلسله‌های صوفیان شیعی‌مذهب نیز بیشتر می‌شدند .",
+      "token_index": 12,
+      "token": "شیعی‌مذهب",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 309,
+      "sentence": "من بیمار بودم و تمام پزشکان م را جواب کرده بودند .",
+      "token_index": 1,
+      "token": "بیمار",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 310,
+      "sentence": "ای کسانی که ایمان آورده‌اید ، رکوع کنید و سجده نمایید و پروردگار تان را بپرستید و کار خیر انجام دهید باشد که رستگار شوید .",
+      "token_index": 21,
+      "token": "باشد",
+      "gold": "INTJ",
+      "predicted": "AUX"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 311,
+      "sentence": "پیش از تشریفات نوروز بزرگان و نمایندگان کشورها به تخت جمشید می‌آمدند و در دشت وسیع مرودشت و مغرب تخت جمشید قرار گرفته و خیمه می‌زدند .",
+      "token_index": 3,
+      "token": "نوروز",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 311,
+      "sentence": "پیش از تشریفات نوروز بزرگان و نمایندگان کشورها به تخت جمشید می‌آمدند و در دشت وسیع مرودشت و مغرب تخت جمشید قرار گرفته و خیمه می‌زدند .",
+      "token_index": 14,
+      "token": "دشت",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 311,
+      "sentence": "پیش از تشریفات نوروز بزرگان و نمایندگان کشورها به تخت جمشید می‌آمدند و در دشت وسیع مرودشت و مغرب تخت جمشید قرار گرفته و خیمه می‌زدند .",
+      "token_index": 15,
+      "token": "وسیع",
+      "gold": "PROPN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 313,
+      "sentence": "کلر در آب استخر روی مو تأثیر منفی دارد ، بنابراین اگر موی تان را خیلی روشن رنگ کرده‌اید ، کلر استخر رنگ موی تان را زشت و بدرنگ می‌کند .",
+      "token_index": 28,
+      "token": "بدرنگ",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 314,
+      "sentence": "قطب‌نما در واقع یک آهن‌ربای ساده است که متناسب با راستای قطب‌های زمین جهت‌گیری می‌کند .",
+      "token_index": 0,
+      "token": "قطب‌نما",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 316,
+      "sentence": "این قوم ممکن است در طول اعصار با همسایگان شمالی خود داد و ستد کرده باشد .",
+      "token_index": 11,
+      "token": "داد",
+      "gold": "NOUN",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 318,
+      "sentence": "جوان‌ها بیرون خیمه ایستاده بودند ولی آن سید داخل خیمه تشریف آورده بود .",
+      "token_index": 6,
+      "token": "آن",
+      "gold": "DET",
+      "predicted": "PRON"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 319,
+      "sentence": "ایشان هیچ گاه در ربوبیت حضرت حق شک نکرده‌اند که حالا بخواهند به یقین برسند و همچنین هیچ گاه تکذیب نکرده‌اند که بخواهند تصدیق بکنند .",
+      "token_index": 10,
+      "token": "حالا",
+      "gold": "ADV",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 320,
+      "sentence": "کلیهٔ سهام این شرکت هنگام تأسیس متعلق به دولت کویت است و تمامی فعالیت‌ها در زمینهٔ پست و تلگراف و تلفن را تصدی خواهد کرد .",
+      "token_index": 18,
+      "token": "تلگراف",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 324,
+      "sentence": "اگر کسی با علم صد در صدی به چیزی یقین پیدا کرد قطعاً روی آن تعصب خواهد ورزید .",
+      "token_index": 6,
+      "token": "صدی",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 327,
+      "sentence": "به حضرت امام تکلیف می‌کنند که یا باید سکوت کنید و یا عراق را ترک کنید .",
+      "token_index": 6,
+      "token": "یا",
+      "gold": "CCONJ",
+      "predicted": "ADV"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 330,
+      "sentence": "خشکسالی باعث افزایش نابرابری‌ها شده است ، به گونه‌ای که ثروتمندان نیازمندی‌های شان را به آب به بهای بی‌آبی برای فقرا تکافو کرده‌اند .",
+      "token_index": 18,
+      "token": "بی‌آبی",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 334,
+      "sentence": "دل به سنگ تشبیه شده است اما وجه شبه « سختی » در این بیت نیامده است .",
+      "token_index": 8,
+      "token": "شبه",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 336,
+      "sentence": "باید با تمام آنهایی که تساهل می‌ورزند تا آنجا که احکام مذاهبشان تعارضی با انجام وظیفهٔ شهروندان ندارد تساهل کرد .",
+      "token_index": 12,
+      "token": "تعارضی",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 339,
+      "sentence": "قاضی دادگاه مهریه را تقسیط کرده بود .",
+      "token_index": 1,
+      "token": "دادگاه",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 339,
+      "sentence": "قاضی دادگاه مهریه را تقسیط کرده بود .",
+      "token_index": 2,
+      "token": "مهریه",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 342,
+      "sentence": "علاوه بر این رییس‌جمهور گرجستان به طور بیش از حد آشکاری بر سناتور \" جان مکین \" رقیب اوباما در انتخابات سال گذشته تکیه می‌کرد .",
+      "token_index": 2,
+      "token": "این",
+      "gold": "PRON",
+      "predicted": "DET"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 342,
+      "sentence": "علاوه بر این رییس‌جمهور گرجستان به طور بیش از حد آشکاری بر سناتور \" جان مکین \" رقیب اوباما در انتخابات سال گذشته تکیه می‌کرد .",
+      "token_index": 17,
+      "token": "رقیب",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 347,
+      "sentence": "بیماری که متوجه می‌شود با اضطراب و استرس گوش او خارش می‌کند ، پس این خارش ناشی از مسائل روحی و روانی است .",
+      "token_index": 13,
+      "token": "پس",
+      "gold": "SCONJ",
+      "predicted": "ADP"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 348,
+      "sentence": "زنان چابهاری نقاب‌هایی که خود شان چون تابلویی رؤیایی از رنگ‌های زیبا سوزن‌دوزی کرده‌اند را به صورت می‌زنند .",
+      "token_index": 8,
+      "token": "رؤیایی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 349,
+      "sentence": "دشمن از اختلاف شیعه و سنی سوء استفاده می‌کند .",
+      "token_index": 5,
+      "token": "سنی",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 351,
+      "sentence": "جزوه‌ها و حتی گفت و گوهای معمولی او که توسط دانشجویان تندنویسی می‌شد مرتب دست به دست می‌گشت و تکثیر می‌شد .",
+      "token_index": 3,
+      "token": "گفت",
+      "gold": "NOUN",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 354,
+      "sentence": "هر گاه امام ( ع ) حکمرانی معاویه را تنفیذ می‌کرد ، هیچ چیز به نفع حضرت پایان نمی‌پذیرفت .",
+      "token_index": 2,
+      "token": "امام",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 358,
+      "sentence": "چنانچه طرحی علمی ، منطقی و دارای مستندات کارشناسی باشد بانک مرکزی تنگ‌نظری نخواهد کرد .",
+      "token_index": 8,
+      "token": "کارشناسی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 361,
+      "sentence": "در سال 1864 جیمز کلرک ماکسول از قوانین مشابهی پرده برداشت که رفتار نور و پدیده‌های الکترومغناطیس دیگر را توصیف می‌کرد .",
+      "token_index": 16,
+      "token": "الکترومغناطیس",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 365,
+      "sentence": "حدود ساعت 13 در محلی مناسب برای ناهار 1 ساعت توقف خواهیم داشت .",
+      "token_index": 0,
+      "token": "حدود",
+      "gold": "NOUN",
+      "predicted": "ADP"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 371,
+      "sentence": "منبع تغذیه ، کارت گرافیک به خصوص کارت‌های گرافیک جدید و دیگر قطعات الکترونیکی حتی مادربورد را تهویه نکنید .",
+      "token_index": 11,
+      "token": "دیگر",
+      "gold": "DET",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 372,
+      "sentence": "آجرها را یکی یکی برمی‌داشت ، گل‌اندود می‌کرد و اولین ردیف را تیغه کرد .",
+      "token_index": 6,
+      "token": "گل‌اندود",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 373,
+      "sentence": "بمب ساعتی تیک‌تاک می‌کند .",
+      "token_index": 1,
+      "token": "ساعتی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 375,
+      "sentence": "شاید رامیرس هم کمی در آن صحنه بزرگ‌نمایی کرده باشد .",
+      "token_index": 5,
+      "token": "آن",
+      "gold": "DET",
+      "predicted": "PRON"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 379,
+      "sentence": "با هر که دوستی می‌کنید ، در راه خدا دوستی کنید و با هر که دشمنی می‌کنید ، در راه خدا دشمنی کنید .",
+      "token_index": 14,
+      "token": "که",
+      "gold": "SCONJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 380,
+      "sentence": "یعنی امام ( ع ) از جانب خدا به گونه‌ای صحنه‌پردازی کردند که هر کس به طمع دنیا و حکومت کوفه دنبال ایشان راه افتاده بود در قسمتی از راه از ایشان جدا شود .",
+      "token_index": 1,
+      "token": "امام",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 380,
+      "sentence": "یعنی امام ( ع ) از جانب خدا به گونه‌ای صحنه‌پردازی کردند که هر کس به طمع دنیا و حکومت کوفه دنبال ایشان راه افتاده بود در قسمتی از راه از ایشان جدا شود .",
+      "token_index": 21,
+      "token": "دنبال",
+      "gold": "ADP",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 383,
+      "sentence": "وقتی اسب در گروهی از اسب‌ها که با هم بیرون آورده شده‌اند شیهه می‌کشد در واقع دارد به اسب‌های دیگر خبر می‌دهد که متوجهٔ چیزی نامعمول شده است .",
+      "token_index": 16,
+      "token": "دارد",
+      "gold": "AUX",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 383,
+      "sentence": "وقتی اسب در گروهی از اسب‌ها که با هم بیرون آورده شده‌اند شیهه می‌کشد در واقع دارد به اسب‌های دیگر خبر می‌دهد که متوجهٔ چیزی نامعمول شده است .",
+      "token_index": 23,
+      "token": "متوجهٔ",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 387,
+      "sentence": "نیروهای ایرانی ، به رهبری خشایارشا در جنگ ترموپیل ، سپاه اسپارت را در هم می‌کوبند .",
+      "token_index": 8,
+      "token": "ترموپیل",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 388,
+      "sentence": "لاریجانی تعداد سانتریفیوژها را اعلام نکرده و تنها خاطرنشان داشته است که تزریق گاز بد انها آغاز شده است .",
+      "token_index": 8,
+      "token": "خاطرنشان",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 389,
+      "sentence": "به عنوان یک متخصص ارتباطات ، بایستی خاطرنشان سازم که طرز سخن گفتن افراد روی اولین برخورد بسیار مؤثر است .",
+      "token_index": 7,
+      "token": "خاطرنشان",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 389,
+      "sentence": "به عنوان یک متخصص ارتباطات ، بایستی خاطرنشان سازم که طرز سخن گفتن افراد روی اولین برخورد بسیار مؤثر است .",
+      "token_index": 17,
+      "token": "بسیار",
+      "gold": "ADV",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 391,
+      "sentence": "ریچارد تنها تعداد کمی از درباریان را در امور کشور دخالت داده بود .",
+      "token_index": 0,
+      "token": "ریچارد",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 395,
+      "sentence": "چند باری هم دور ایران رکاب زده‌ایم ولی هیچ مسئولی از ما حمایت نکرده است .",
+      "token_index": 3,
+      "token": "دور",
+      "gold": "ADP",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 397,
+      "sentence": "چه کسی شهید ابراهیم همت را خاک کرد ؟",
+      "token_index": 4,
+      "token": "همت",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 400,
+      "sentence": "گمرک قایق‌ها را گرو گرفت !",
+      "token_index": 0,
+      "token": "گمرک",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 404,
+      "sentence": "شیخ شهید برای سازماندهی جنبش انقلابی خود افراد فعال ، توانمند ، و از نظر جسمی و روحی افراد آمادهٔ ایثار و فداکاری را گزینش می‌کرد .",
+      "token_index": 0,
+      "token": "شیخ",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 404,
+      "sentence": "شیخ شهید برای سازماندهی جنبش انقلابی خود افراد فعال ، توانمند ، و از نظر جسمی و روحی افراد آمادهٔ ایثار و فداکاری را گزینش می‌کرد .",
+      "token_index": 1,
+      "token": "شهید",
+      "gold": "ADJ",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 404,
+      "sentence": "شیخ شهید برای سازماندهی جنبش انقلابی خود افراد فعال ، توانمند ، و از نظر جسمی و روحی افراد آمادهٔ ایثار و فداکاری را گزینش می‌کرد .",
+      "token_index": 10,
+      "token": "توانمند",
+      "gold": "ADJ",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 415,
+      "sentence": "فردا دوباره پیرمرد جاروفروش در کوچه‌های بن‌بست شهر با تمام قوا در حلقوم ناتوان خویش متاع ش را جار خواهد کشید .",
+      "token_index": 1,
+      "token": "دوباره",
+      "gold": "ADV",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 415,
+      "sentence": "فردا دوباره پیرمرد جاروفروش در کوچه‌های بن‌بست شهر با تمام قوا در حلقوم ناتوان خویش متاع ش را جار خواهد کشید .",
+      "token_index": 3,
+      "token": "جاروفروش",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 415,
+      "sentence": "فردا دوباره پیرمرد جاروفروش در کوچه‌های بن‌بست شهر با تمام قوا در حلقوم ناتوان خویش متاع ش را جار خواهد کشید .",
+      "token_index": 6,
+      "token": "بن‌بست",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 415,
+      "sentence": "فردا دوباره پیرمرد جاروفروش در کوچه‌های بن‌بست شهر با تمام قوا در حلقوم ناتوان خویش متاع ش را جار خواهد کشید .",
+      "token_index": 15,
+      "token": "متاع",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 422,
+      "sentence": "امیرکبیر فوتبال ایران آدینه روی لبهٔ پرتگاه بندبازی خواهد کرد .",
+      "token_index": 0,
+      "token": "امیرکبیر",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 422,
+      "sentence": "امیرکبیر فوتبال ایران آدینه روی لبهٔ پرتگاه بندبازی خواهد کرد .",
+      "token_index": 1,
+      "token": "فوتبال",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 423,
+      "sentence": "این کتیبه را در زمان کشف آن به دعوت فرماندار خارک بررسی و آوانویسی کرده بودم .",
+      "token_index": 10,
+      "token": "خارک",
+      "gold": "PROPN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 424,
+      "sentence": "برو آرایشگری کن .",
+      "token_index": 1,
+      "token": "آرایشگری",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 425,
+      "sentence": "ترسی جانکاه در دل ش آشیان کرده بود .",
+      "token_index": 1,
+      "token": "جانکاه",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 426,
+      "sentence": "یک هنرمند نیویورکی به نام رابرت کتاب‌های قدیمی و نیز کتاب‌هایی که بدون استفاده در انبار فروشگاه‌ها بوده است را به شکل تفنگ برش داده است .",
+      "token_index": 2,
+      "token": "نیویورکی",
+      "gold": "ADJ",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 426,
+      "sentence": "یک هنرمند نیویورکی به نام رابرت کتاب‌های قدیمی و نیز کتاب‌هایی که بدون استفاده در انبار فروشگاه‌ها بوده است را به شکل تفنگ برش داده است .",
+      "token_index": 5,
+      "token": "رابرت",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 431,
+      "sentence": "رژیم می‌تواند مانور کند اما سؤال این است که آیا این مانورها موفقیت‌آمیز خواهد بود و رهبران مخالفان در داخل و خارج را فریب خواهد داد ؟",
+      "token_index": 21,
+      "token": "خارج",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 432,
+      "sentence": "دو کاری که المعتز کرد این بود که با نوشتن کتاب البدیع به این مطالب متفرقه نظم خاصی داد و آن را به عنوان یک علم ، فصل‌بندی کرد .",
+      "token_index": 11,
+      "token": "البدیع",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 432,
+      "sentence": "دو کاری که المعتز کرد این بود که با نوشتن کتاب البدیع به این مطالب متفرقه نظم خاصی داد و آن را به عنوان یک علم ، فصل‌بندی کرد .",
+      "token_index": 15,
+      "token": "متفرقه",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 433,
+      "sentence": "قیمت مسکن بهار سال 91 فوران خواهد کرد .",
+      "token_index": 2,
+      "token": "بهار",
+      "gold": "NOUN",
+      "predicted": "ADP"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 434,
+      "sentence": "مهندسی و طراحی فضای روان‌شناختی خانواده خیلی حائز اهمیت است ؛ در خانواده سعی کنید فضاسازی کنید .",
+      "token_index": 4,
+      "token": "روان‌شناختی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 437,
+      "sentence": "پنتاگون در زمینهٔ 11 سپتامبر فیلم‌سازی کرده است .",
+      "token_index": 4,
+      "token": "سپتامبر",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 439,
+      "sentence": "در کار مترجمان زبان اسپانیایی فضولی کردم .",
+      "token_index": 4,
+      "token": "اسپانیایی",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 440,
+      "sentence": "دل م نمی‌خواست باز بروم توی اتاق گچ و دکتر بدری آن یکی دست م را هم گچ بگیرد .",
+      "token_index": 3,
+      "token": "باز",
+      "gold": "ADV",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 440,
+      "sentence": "دل م نمی‌خواست باز بروم توی اتاق گچ و دکتر بدری آن یکی دست م را هم گچ بگیرد .",
+      "token_index": 11,
+      "token": "آن",
+      "gold": "DET",
+      "predicted": "PRON"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 441,
+      "sentence": "تا فرصتی هست شیوهٔ خود را دنبال بکنید و در راهی که پیش گرفتید گام بزنید .",
+      "token_index": 0,
+      "token": "تا",
+      "gold": "SCONJ",
+      "predicted": "ADP"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 441,
+      "sentence": "تا فرصتی هست شیوهٔ خود را دنبال بکنید و در راهی که پیش گرفتید گام بزنید .",
+      "token_index": 12,
+      "token": "پیش",
+      "gold": "ADV",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 442,
+      "sentence": "اینها مکانیزم‌های دفاعی نویسنده است در برابر حمله‌های ترسانندهٔ منتقدان خرده‌گیری که نویسنده پیشاپیش و حتی هنگام نگارش در برابر شان گارد می‌گیرد .",
+      "token_index": 8,
+      "token": "ترسانندهٔ",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 442,
+      "sentence": "اینها مکانیزم‌های دفاعی نویسنده است در برابر حمله‌های ترسانندهٔ منتقدان خرده‌گیری که نویسنده پیشاپیش و حتی هنگام نگارش در برابر شان گارد می‌گیرد .",
+      "token_index": 10,
+      "token": "خرده‌گیری",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 442,
+      "sentence": "اینها مکانیزم‌های دفاعی نویسنده است در برابر حمله‌های ترسانندهٔ منتقدان خرده‌گیری که نویسنده پیشاپیش و حتی هنگام نگارش در برابر شان گارد می‌گیرد .",
+      "token_index": 13,
+      "token": "پیشاپیش",
+      "gold": "ADV",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 443,
+      "sentence": "در حکومت جهانی مهدی ، دین رسمی اسلام خواهد بود و برای احقاق حق‌الناس از هیچ تلاشی فروگذاری نخواهد شد و حق مردمان از دندان‌های آز آزمندان هم که شده بیرون کشیده خواهد شد و در این حکومت ، هم عدالت را خواهند یافت و به قوانین حکومت گردن خواهند گذاشت .",
+      "token_index": 3,
+      "token": "مهدی",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 443,
+      "sentence": "در حکومت جهانی مهدی ، دین رسمی اسلام خواهد بود و برای احقاق حق‌الناس از هیچ تلاشی فروگذاری نخواهد شد و حق مردمان از دندان‌های آز آزمندان هم که شده بیرون کشیده خواهد شد و در این حکومت ، هم عدالت را خواهند یافت و به قوانین حکومت گردن خواهند گذاشت .",
+      "token_index": 25,
+      "token": "آز",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 446,
+      "sentence": "در دههٔ فجر 90 شرکت گاز استان فارس به سه شهر و 42 روستا در قالب 12 پروژه ، گازرسانی کرد .",
+      "token_index": 1,
+      "token": "دههٔ",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 446,
+      "sentence": "در دههٔ فجر 90 شرکت گاز استان فارس به سه شهر و 42 روستا در قالب 12 پروژه ، گازرسانی کرد .",
+      "token_index": 2,
+      "token": "فجر",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 446,
+      "sentence": "در دههٔ فجر 90 شرکت گاز استان فارس به سه شهر و 42 روستا در قالب 12 پروژه ، گازرسانی کرد .",
+      "token_index": 12,
+      "token": "42",
+      "gold": "ADP",
+      "predicted": "NUM"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 447,
+      "sentence": "بعد از این که نوک دو دندان پایین پیدا شد ، کودک می‌تواند یک هویج یا یک تکه سیب خنک را گاز بزند .",
+      "token_index": 7,
+      "token": "پایین",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 451,
+      "sentence": "دفاع و جنگ ، دیگر مفهومی هزاره‌ای و قومی ندارد ، بلکه همهٔ این تلاش‌ها برای دفاع از وحدتی است که خلیلی و چند مرید دیگر آن را قبض کرده‌اند .",
+      "token_index": 4,
+      "token": "دیگر",
+      "gold": "ADV",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 451,
+      "sentence": "دفاع و جنگ ، دیگر مفهومی هزاره‌ای و قومی ندارد ، بلکه همهٔ این تلاش‌ها برای دفاع از وحدتی است که خلیلی و چند مرید دیگر آن را قبض کرده‌اند .",
+      "token_index": 8,
+      "token": "قومی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 453,
+      "sentence": "آیا این گیاه دوست‌داشتنی با ریشه وارد شده است و در خاک خودی کاشته شده یا قلمه زده‌اند ؟",
+      "token_index": 12,
+      "token": "خودی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 455,
+      "sentence": "آرام من امروز برای اولین بار به تنهایی غلت زد .",
+      "token_index": 0,
+      "token": "آرام",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 456,
+      "sentence": "قانون اساسی در محدودهٔ کار خود ش این حق را به مجلس خبرگان داده که برای خود ش قانون‌گذاری بکند .",
+      "token_index": 11,
+      "token": "مجلس",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 456,
+      "sentence": "قانون اساسی در محدودهٔ کار خود ش این حق را به مجلس خبرگان داده که برای خود ش قانون‌گذاری بکند .",
+      "token_index": 12,
+      "token": "خبرگان",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 457,
+      "sentence": "آقای دکتر لطف می‌کنید گوشی تان را به من قرض بدهید ؟",
+      "token_index": 1,
+      "token": "دکتر",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 457,
+      "sentence": "آقای دکتر لطف می‌کنید گوشی تان را به من قرض بدهید ؟",
+      "token_index": 2,
+      "token": "لطف",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 458,
+      "sentence": "نیت‌کننده معمولاً در هنگام تفأل از دیوان حافظ ، او را به عزیزترین کسان ش یعنی به خداوند و معشوقه‌ اش ( شاخ نبات ) قسم می‌دهد .",
+      "token_index": 6,
+      "token": "دیوان",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 458,
+      "sentence": "نیت‌کننده معمولاً در هنگام تفأل از دیوان حافظ ، او را به عزیزترین کسان ش یعنی به خداوند و معشوقه‌ اش ( شاخ نبات ) قسم می‌دهد .",
+      "token_index": 7,
+      "token": "حافظ",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 458,
+      "sentence": "نیت‌کننده معمولاً در هنگام تفأل از دیوان حافظ ، او را به عزیزترین کسان ش یعنی به خداوند و معشوقه‌ اش ( شاخ نبات ) قسم می‌دهد .",
+      "token_index": 12,
+      "token": "عزیزترین",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 459,
+      "sentence": "برای صداقت کاری در کار ، اعضای بلندپایهٔ کمیسیون انتخابات نیز در آیندهٔ نزدیک قسم خواهند خورد .",
+      "token_index": 2,
+      "token": "کاری",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 462,
+      "sentence": "علی داشت شربت پرتقال را داخل دهان ش قرقره می‌کرد .",
+      "token_index": 1,
+      "token": "داشت",
+      "gold": "AUX",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 462,
+      "sentence": "علی داشت شربت پرتقال را داخل دهان ش قرقره می‌کرد .",
+      "token_index": 5,
+      "token": "داخل",
+      "gold": "ADP",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 469,
+      "sentence": "ماشین را ان‌شاءالله شنبه قول‌نامه کنید .",
+      "token_index": 2,
+      "token": "ان‌شاءالله",
+      "gold": "INTJ",
+      "predicted": "ADV"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 470,
+      "sentence": "حج و زیارت به رغم دستور رئیس جمهور مبنی بر جلوگیری از سفر عمرهٔ کسانی که بیش از یک بار به مکه مشرف شده‌اند ، می‌خواهد میان ثبت نام کنندگان قرعه‌کشی بکند .",
+      "token_index": 22,
+      "token": "مشرف",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 471,
+      "sentence": "در داستان بنی‌صدر ، در حقیقت شورای نگهبان به دلیل کم‌اطلاعی از افکار او ، در رد صلاحیت وی برای ریاست جمهوری قصور ورزید .",
+      "token_index": 10,
+      "token": "کم‌اطلاعی",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 472,
+      "sentence": "حضرت خدیجه - سلام الله علیها - در دم مرگ دلواپس بود ، دلواپس دختری که باید در گرداب بلا غوطه بخورد .",
+      "token_index": 10,
+      "token": "دلواپس",
+      "gold": "ADJ",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 472,
+      "sentence": "حضرت خدیجه - سلام الله علیها - در دم مرگ دلواپس بود ، دلواپس دختری که باید در گرداب بلا غوطه بخورد .",
+      "token_index": 13,
+      "token": "دلواپس",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 477,
+      "sentence": "تا وقتی بین حکومت ما و جهان غرب اوضاع - به تعبیر تهرانی‌ها - شکرآب است ، هیچ شکی نیست که غربی‌ها نسبت به ما و ادبیات مان کم‌لطفی خواهند کرد .",
+      "token_index": 6,
+      "token": "جهان",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 478,
+      "sentence": "پشت دیوار کمین گرفتم .",
+      "token_index": 0,
+      "token": "پشت",
+      "gold": "NOUN",
+      "predicted": "ADP"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 484,
+      "sentence": "سازمان فرهنگی ورزشی شهرداری گرگان با همکاری انجمن خیریهٔ یاوران امام علی ( ع ) به مناسبت ماه مبارک رمضان اقدام به برپایی سفرهٔ کرامت کرده‌اند .",
+      "token_index": 19,
+      "token": "رمضان",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 485,
+      "sentence": "مدیریت باید صاحبان شامه‌های تیز را که قبلاً شناسایی کرده است به عنوان \" موجود موادیاب \" به فرودگاه‌های بین‌المللی کرایه بدهد .",
+      "token_index": 14,
+      "token": "موجود",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 485,
+      "sentence": "مدیریت باید صاحبان شامه‌های تیز را که قبلاً شناسایی کرده است به عنوان \" موجود موادیاب \" به فرودگاه‌های بین‌المللی کرایه بدهد .",
+      "token_index": 15,
+      "token": "موادیاب",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 488,
+      "sentence": "برای فعال شدن حساب کاربری ، روی لینک ارسال‌شده کلیک کنید .",
+      "token_index": 4,
+      "token": "کاربری",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 489,
+      "sentence": "در سال 2005 هنگامی که دولت خاتمی بر سر کار بود ، قرار بود بخشی از اهالی مناطق عرب‌نشین خوزستان را به زور از مناطق زیست خود کوچ بدهند .",
+      "token_index": 25,
+      "token": "زیست",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 491,
+      "sentence": "هنگامی که ما رحمتی را از خود به انسان می‌چشانیم بر اثر آن خوشحال می‌شود و همین که آثار سوء اعمالش را می‌گیرد کفران می‌کند .",
+      "token_index": 3,
+      "token": "رحمتی",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 491,
+      "sentence": "هنگامی که ما رحمتی را از خود به انسان می‌چشانیم بر اثر آن خوشحال می‌شود و همین که آثار سوء اعمالش را می‌گیرد کفران می‌کند .",
+      "token_index": 19,
+      "token": "سوء",
+      "gold": "ADJ",
+      "predicted": "ADP"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 492,
+      "sentence": "در صبح بهاری جمعه مسئولین و کارکنان دانشگاه علوم پزشکی به همراه خانواده خود از محل آرامگاه شهدای گمنام شروع به کوهنوردی خواهند کرد .",
+      "token_index": 16,
+      "token": "آرامگاه",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 492,
+      "sentence": "در صبح بهاری جمعه مسئولین و کارکنان دانشگاه علوم پزشکی به همراه خانواده خود از محل آرامگاه شهدای گمنام شروع به کوهنوردی خواهند کرد .",
+      "token_index": 17,
+      "token": "شهدای",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 492,
+      "sentence": "در صبح بهاری جمعه مسئولین و کارکنان دانشگاه علوم پزشکی به همراه خانواده خود از محل آرامگاه شهدای گمنام شروع به کوهنوردی خواهند کرد .",
+      "token_index": 18,
+      "token": "گمنام",
+      "gold": "PROPN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 496,
+      "sentence": "شنبه 6 اسفند برابر با 25 فوریه ساعت 11 شب ایران برابر با 8:30 اروپا او در مورد انرژی هسته‌ای در فرانسه کنفرانس خواهد داد .",
+      "token_index": 1,
+      "token": "6",
+      "gold": "NOUN",
+      "predicted": "NUM"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 496,
+      "sentence": "شنبه 6 اسفند برابر با 25 فوریه ساعت 11 شب ایران برابر با 8:30 اروپا او در مورد انرژی هسته‌ای در فرانسه کنفرانس خواهد داد .",
+      "token_index": 2,
+      "token": "اسفند",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 496,
+      "sentence": "شنبه 6 اسفند برابر با 25 فوریه ساعت 11 شب ایران برابر با 8:30 اروپا او در مورد انرژی هسته‌ای در فرانسه کنفرانس خواهد داد .",
+      "token_index": 3,
+      "token": "برابر",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 496,
+      "sentence": "شنبه 6 اسفند برابر با 25 فوریه ساعت 11 شب ایران برابر با 8:30 اروپا او در مورد انرژی هسته‌ای در فرانسه کنفرانس خواهد داد .",
+      "token_index": 5,
+      "token": "25",
+      "gold": "NOUN",
+      "predicted": "NUM"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 496,
+      "sentence": "شنبه 6 اسفند برابر با 25 فوریه ساعت 11 شب ایران برابر با 8:30 اروپا او در مورد انرژی هسته‌ای در فرانسه کنفرانس خواهد داد .",
+      "token_index": 6,
+      "token": "فوریه",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 496,
+      "sentence": "شنبه 6 اسفند برابر با 25 فوریه ساعت 11 شب ایران برابر با 8:30 اروپا او در مورد انرژی هسته‌ای در فرانسه کنفرانس خواهد داد .",
+      "token_index": 11,
+      "token": "برابر",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 496,
+      "sentence": "شنبه 6 اسفند برابر با 25 فوریه ساعت 11 شب ایران برابر با 8:30 اروپا او در مورد انرژی هسته‌ای در فرانسه کنفرانس خواهد داد .",
+      "token_index": 13,
+      "token": "8:30",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 496,
+      "sentence": "شنبه 6 اسفند برابر با 25 فوریه ساعت 11 شب ایران برابر با 8:30 اروپا او در مورد انرژی هسته‌ای در فرانسه کنفرانس خواهد داد .",
+      "token_index": 14,
+      "token": "اروپا",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 499,
+      "sentence": "سرمربی مس کرمان در پایان دیدار این تیم با مقاومت سپاسی رضا رشیدی گزارشگر صدا و سیما را کتک‌کاری کرد .",
+      "token_index": 10,
+      "token": "سپاسی",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 499,
+      "sentence": "سرمربی مس کرمان در پایان دیدار این تیم با مقاومت سپاسی رضا رشیدی گزارشگر صدا و سیما را کتک‌کاری کرد .",
+      "token_index": 14,
+      "token": "صدا",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 500,
+      "sentence": "آیا داستان کشتی نوح می‌تواند حقیقت داشته باشد ؟",
+      "token_index": 3,
+      "token": "نوح",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 502,
+      "sentence": "خانوادهٔ بوتو بی‌گمان برای نسل‌ها در پاکستان حکمروایی خواهد کرد .",
+      "token_index": 1,
+      "token": "بوتو",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 502,
+      "sentence": "خانوادهٔ بوتو بی‌گمان برای نسل‌ها در پاکستان حکمروایی خواهد کرد .",
+      "token_index": 2,
+      "token": "بی‌گمان",
+      "gold": "ADV",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 503,
+      "sentence": "در قدیم ، زمانی که طبیبان سنتی از معالجهٔ بیمار درمانده و مأیوس می‌شدند ، مریض را به دعانویس حواله می‌دادند .",
+      "token_index": 10,
+      "token": "درمانده",
+      "gold": "ADJ",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 504,
+      "sentence": "سازمان پرداخت‌کنندهٔ حقوق می‌تواند از بانک خود بخواهد جمع مبلغ حقوق و دستمزد را از حساب سازمان برداشت و به حساب‌های بانکی کارکنان در بانک‌های مختلف حواله کند .",
+      "token_index": 2,
+      "token": "حقوق",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 504,
+      "sentence": "سازمان پرداخت‌کنندهٔ حقوق می‌تواند از بانک خود بخواهد جمع مبلغ حقوق و دستمزد را از حساب سازمان برداشت و به حساب‌های بانکی کارکنان در بانک‌های مختلف حواله کند .",
+      "token_index": 17,
+      "token": "برداشت",
+      "gold": "NOUN",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 509,
+      "sentence": "امام حسین ( ع ) 300 سال بر روی زمین خلافت خواهد کرد .",
+      "token_index": 8,
+      "token": "روی",
+      "gold": "ADP",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 509,
+      "sentence": "امام حسین ( ع ) 300 سال بر روی زمین خلافت خواهد کرد .",
+      "token_index": 9,
+      "token": "زمین",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 512,
+      "sentence": "استاندار خوزستان در ابتدای جنگ تمام مین‌های لب مرز را خنثی کرده بود .",
+      "token_index": 5,
+      "token": "تمام",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 517,
+      "sentence": "از آن چه در دست داری برای آن چه در پیش داری بهره گیر زیرا مؤمن توشه برمی‌دارد و کافر خوش‌گذرانی می‌کند .",
+      "token_index": 1,
+      "token": "آن",
+      "gold": "PRON",
+      "predicted": "DET"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 517,
+      "sentence": "از آن چه در دست داری برای آن چه در پیش داری بهره گیر زیرا مؤمن توشه برمی‌دارد و کافر خوش‌گذرانی می‌کند .",
+      "token_index": 2,
+      "token": "چه",
+      "gold": "SCONJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 517,
+      "sentence": "از آن چه در دست داری برای آن چه در پیش داری بهره گیر زیرا مؤمن توشه برمی‌دارد و کافر خوش‌گذرانی می‌کند .",
+      "token_index": 5,
+      "token": "داری",
+      "gold": "VERB",
+      "predicted": "AUX"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 517,
+      "sentence": "از آن چه در دست داری برای آن چه در پیش داری بهره گیر زیرا مؤمن توشه برمی‌دارد و کافر خوش‌گذرانی می‌کند .",
+      "token_index": 7,
+      "token": "آن",
+      "gold": "PRON",
+      "predicted": "DET"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 517,
+      "sentence": "از آن چه در دست داری برای آن چه در پیش داری بهره گیر زیرا مؤمن توشه برمی‌دارد و کافر خوش‌گذرانی می‌کند .",
+      "token_index": 8,
+      "token": "چه",
+      "gold": "SCONJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 517,
+      "sentence": "از آن چه در دست داری برای آن چه در پیش داری بهره گیر زیرا مؤمن توشه برمی‌دارد و کافر خوش‌گذرانی می‌کند .",
+      "token_index": 19,
+      "token": "کافر",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 519,
+      "sentence": "هر کس بسم الله الرحمن الرحیم را به طرز زیبا و دلربا خوشنویسی کند وارد بهشت خواهد شد .",
+      "token_index": 11,
+      "token": "دلربا",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 519,
+      "sentence": "هر کس بسم الله الرحمن الرحیم را به طرز زیبا و دلربا خوشنویسی کند وارد بهشت خواهد شد .",
+      "token_index": 14,
+      "token": "وارد",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 521,
+      "sentence": "خود را عادت دهید که اگر سخنی علیه شما و یا دوستان شما بود ، آن را درز نگیرید و حذف نکنید والا تاریخ‌نگار متعهدی نخواهید بود .",
+      "token_index": 22,
+      "token": "والا",
+      "gold": "ADV",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 521,
+      "sentence": "خود را عادت دهید که اگر سخنی علیه شما و یا دوستان شما بود ، آن را درز نگیرید و حذف نکنید والا تاریخ‌نگار متعهدی نخواهید بود .",
+      "token_index": 23,
+      "token": "تاریخ‌نگار",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 521,
+      "sentence": "خود را عادت دهید که اگر سخنی علیه شما و یا دوستان شما بود ، آن را درز نگیرید و حذف نکنید والا تاریخ‌نگار متعهدی نخواهید بود .",
+      "token_index": 24,
+      "token": "متعهدی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 521,
+      "sentence": "خود را عادت دهید که اگر سخنی علیه شما و یا دوستان شما بود ، آن را درز نگیرید و حذف نکنید والا تاریخ‌نگار متعهدی نخواهید بود .",
+      "token_index": 25,
+      "token": "نخواهید",
+      "gold": "AUX",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 521,
+      "sentence": "خود را عادت دهید که اگر سخنی علیه شما و یا دوستان شما بود ، آن را درز نگیرید و حذف نکنید والا تاریخ‌نگار متعهدی نخواهید بود .",
+      "token_index": 26,
+      "token": "بود",
+      "gold": "VERB",
+      "predicted": "AUX"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 522,
+      "sentence": "وقتی متعصبان تندرو نتوانستند به هدف خود یعنی ساختن آبرو برای یزید و بنی‌امیه برسند ، در اقدامی دیگر در حقایق عاشورا دست بردند .",
+      "token_index": 13,
+      "token": "بنی‌امیه",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 523,
+      "sentence": "تمامی صندوق‌های رأی‌دهی در حضور ناظرین انتخابات و همچنین نمایندگان کاندیداها باز می‌شود و در صورتی که صندوق‌ها دست خورده باشد آن صندوق رأی محاسبه نمی‌شود .",
+      "token_index": 5,
+      "token": "ناظرین",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 523,
+      "sentence": "تمامی صندوق‌های رأی‌دهی در حضور ناظرین انتخابات و همچنین نمایندگان کاندیداها باز می‌شود و در صورتی که صندوق‌ها دست خورده باشد آن صندوق رأی محاسبه نمی‌شود .",
+      "token_index": 21,
+      "token": "آن",
+      "gold": "PRON",
+      "predicted": "DET"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 524,
+      "sentence": "هر کس که با او دست می‌دهد خم می‌شود و دست وی را می‌بوسد .",
+      "token_index": 7,
+      "token": "خم",
+      "gold": "ADJ",
+      "predicted": "SCONJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 525,
+      "sentence": "کودک به این علت که به دیدهٔ خود اطمینان ندارد غالباً اشیاء را دستمالی می‌کند .",
+      "token_index": 13,
+      "token": "دستمالی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 526,
+      "sentence": "چرتکوف شخصیت سلطه‌جویی داشت ، از سوفیا متنفر بود و به هر طریق ممکن علیه او دسیسه می‌کرد .",
+      "token_index": 6,
+      "token": "سوفیا",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 527,
+      "sentence": "کشوری که تعامل درست با جهان دارد نباید دشمن‌تراشی کند .",
+      "token_index": 5,
+      "token": "جهان",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 528,
+      "sentence": "طور ماوراء عقل چنان که عین‌القضات هم تصریح دارد ، « طور نبوت » است که بدون عبور از « طور ولایت » بد ان نمی‌توان رسید ؛ با این همه ، قبول آن بد ان گونه که صوفیه دعوی کرده‌اند ، از اشکال خالی نیست .",
+      "token_index": 1,
+      "token": "ماوراء",
+      "gold": "ADP",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 528,
+      "sentence": "طور ماوراء عقل چنان که عین‌القضات هم تصریح دارد ، « طور نبوت » است که بدون عبور از « طور ولایت » بد ان نمی‌توان رسید ؛ با این همه ، قبول آن بد ان گونه که صوفیه دعوی کرده‌اند ، از اشکال خالی نیست .",
+      "token_index": 3,
+      "token": "چنان",
+      "gold": "NOUN",
+      "predicted": "PRON"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 528,
+      "sentence": "طور ماوراء عقل چنان که عین‌القضات هم تصریح دارد ، « طور نبوت » است که بدون عبور از « طور ولایت » بد ان نمی‌توان رسید ؛ با این همه ، قبول آن بد ان گونه که صوفیه دعوی کرده‌اند ، از اشکال خالی نیست .",
+      "token_index": 5,
+      "token": "عین‌القضات",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 532,
+      "sentence": "امیدوار م افکار شجاع‌الدین شفا در فرزندان ایران‌زمین رواج کرده باشد و همچنین به رواج خود ادامه بدهد .",
+      "token_index": 3,
+      "token": "شجاع‌الدین",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 532,
+      "sentence": "امیدوار م افکار شجاع‌الدین شفا در فرزندان ایران‌زمین رواج کرده باشد و همچنین به رواج خود ادامه بدهد .",
+      "token_index": 7,
+      "token": "ایران‌زمین",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 534,
+      "sentence": "اردک و غازها در یک زمان تمام پرهای اصلی خود را از دست می‌دهند بنابراین به مدت چند هفته در فصل تابستان توانایی پرواز را از دست می‌دهند تا اینکه پرهای جدید رویش کنند .",
+      "token_index": 0,
+      "token": "اردک",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 534,
+      "sentence": "اردک و غازها در یک زمان تمام پرهای اصلی خود را از دست می‌دهند بنابراین به مدت چند هفته در فصل تابستان توانایی پرواز را از دست می‌دهند تا اینکه پرهای جدید رویش کنند .",
+      "token_index": 28,
+      "token": "تا",
+      "gold": "SCONJ",
+      "predicted": "ADP"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 535,
+      "sentence": "با وجودی که رادارهای کشتی ، جنگندهٔ عراقی را رهگیری می‌کردند اما ناوچهٔ استارک در اعلام خطر ناشی از نزدیک شدن جنگندهٔ عراقی تعلل نمود .",
+      "token_index": 11,
+      "token": "اما",
+      "gold": "ADV",
+      "predicted": "CCONJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 535,
+      "sentence": "با وجودی که رادارهای کشتی ، جنگندهٔ عراقی را رهگیری می‌کردند اما ناوچهٔ استارک در اعلام خطر ناشی از نزدیک شدن جنگندهٔ عراقی تعلل نمود .",
+      "token_index": 12,
+      "token": "ناوچهٔ",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 535,
+      "sentence": "با وجودی که رادارهای کشتی ، جنگندهٔ عراقی را رهگیری می‌کردند اما ناوچهٔ استارک در اعلام خطر ناشی از نزدیک شدن جنگندهٔ عراقی تعلل نمود .",
+      "token_index": 13,
+      "token": "استارک",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 536,
+      "sentence": "دقیقه‌ها می‌گذرند و تو کلافه با خودکار ت دوباره روی میز ریتم گرفته‌ای .",
+      "token_index": 8,
+      "token": "دوباره",
+      "gold": "ADV",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 537,
+      "sentence": "از قصهٔ کودکی شان که می‌گفت ، گاهی حرص می‌خورد و گاهی ریسه می‌رفت و این دو را چنان ترکیب می‌کرد که میخکوب می‌شدی .",
+      "token_index": 22,
+      "token": "میخکوب",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 540,
+      "sentence": "کلی هتک حرمت کرد و هر چه که نشنیدیم را به جان و دل خریدیم با احتمال این که امکان دارد زبان‌بازی کرده باشد .",
+      "token_index": 14,
+      "token": "خریدیم",
+      "gold": "VERB",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 543,
+      "sentence": "آنها با یک تلنگر ، عصبی می‌شوند و با هم زد و خورد می‌کنند .",
+      "token_index": 10,
+      "token": "زد",
+      "gold": "NOUN",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 547,
+      "sentence": "کلیهٔ آثار اقوامی که تا انتهای دورهٔ زندیه در خاک ایران زندگانی کرده‌اند عتیقه نامیده می‌شود .",
+      "token_index": 2,
+      "token": "اقوامی",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 548,
+      "sentence": "بسیاری از شهروندان در پایتخت چین هدایا و منازل خود در سال نو چینی را با صنایع دستی ایرانی زینت دادند .",
+      "token_index": 6,
+      "token": "هدایا",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 552,
+      "sentence": "یهود پس از شکست از مسلمانان در عرصهٔ نظامی ، تهاجم فرهنگی خود را با اشاعهٔ اخبار منحرف و ساختگی در بین مسلمانان سامان‌دهی کردند .",
+      "token_index": 16,
+      "token": "اخبار",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 552,
+      "sentence": "یهود پس از شکست از مسلمانان در عرصهٔ نظامی ، تهاجم فرهنگی خود را با اشاعهٔ اخبار منحرف و ساختگی در بین مسلمانان سامان‌دهی کردند .",
+      "token_index": 19,
+      "token": "ساختگی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 552,
+      "sentence": "یهود پس از شکست از مسلمانان در عرصهٔ نظامی ، تهاجم فرهنگی خود را با اشاعهٔ اخبار منحرف و ساختگی در بین مسلمانان سامان‌دهی کردند .",
+      "token_index": 21,
+      "token": "بین",
+      "gold": "NOUN",
+      "predicted": "ADP"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 554,
+      "sentence": "بان‌کی‌مون سرمنشی سازمان ملل متحد دیروز انتخاباتی را که به طور عموم ، با آرامی و نظم در مصر برگزار شد ، ستایش کرد .",
+      "token_index": 0,
+      "token": "بان‌کی‌مون",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 554,
+      "sentence": "بان‌کی‌مون سرمنشی سازمان ملل متحد دیروز انتخاباتی را که به طور عموم ، با آرامی و نظم در مصر برگزار شد ، ستایش کرد .",
+      "token_index": 1,
+      "token": "سرمنشی",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 554,
+      "sentence": "بان‌کی‌مون سرمنشی سازمان ملل متحد دیروز انتخاباتی را که به طور عموم ، با آرامی و نظم در مصر برگزار شد ، ستایش کرد .",
+      "token_index": 6,
+      "token": "انتخاباتی",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 556,
+      "sentence": "ما از ساعت 3 تا 6 بعد از ظهر کل جزیره را گشت زدیم .",
+      "token_index": 4,
+      "token": "تا",
+      "gold": "SCONJ",
+      "predicted": "ADP"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 558,
+      "sentence": "به گزارش رسانه‌های ژاپنی مقام‌های ژاپنی امروز پنجشنبه با مقام‌های آمریکایی دربارهٔ جزئیات تحریم‌های نفتی ایران گفت و گو می‌کنند .",
+      "token_index": 16,
+      "token": "گفت",
+      "gold": "NOUN",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 561,
+      "sentence": "نقطه نقطه و حرف به حرف کلمات را با دلبستگی خاصی بر روی پرچم‌ها گلدوزی می‌کنند .",
+      "token_index": 12,
+      "token": "روی",
+      "gold": "ADP",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 562,
+      "sentence": "در بازی‌های فصل اخیر برابر هر تیمی گلزنی کرده‌ایم .",
+      "token_index": 4,
+      "token": "برابر",
+      "gold": "ADP",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 565,
+      "sentence": "معتقدان به این فرضیه شباهت ساختمان‌های هرمی شکل قوم مایا به اهرام مصر یا شباهت خط مایا به هیروگلیف‌های مصری را گواه می‌گیرند .",
+      "token_index": 9,
+      "token": "مایا",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 565,
+      "sentence": "معتقدان به این فرضیه شباهت ساختمان‌های هرمی شکل قوم مایا به اهرام مصر یا شباهت خط مایا به هیروگلیف‌های مصری را گواه می‌گیرند .",
+      "token_index": 11,
+      "token": "اهرام",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 566,
+      "sentence": "دور چشم آنان به علت از دست دادن رطوبت گود می‌افتد .",
+      "token_index": 0,
+      "token": "دور",
+      "gold": "NOUN",
+      "predicted": "ADP"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 570,
+      "sentence": "صدای الطائر توسط یکی از هنرپیشگان آمریکایی به نام فیلیپ شهباز گویندگی شد .",
+      "token_index": 1,
+      "token": "الطائر",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 573,
+      "sentence": "نتیجه‌ای که دکارت از طرح فلسفی خود می‌گیرد ، با آنچه که فرانسیس بیکن به دست می‌آورد تفاوتی ندارد ، او هم قدرت‌طلبی می‌کند .",
+      "token_index": 12,
+      "token": "فرانسیس",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 573,
+      "sentence": "نتیجه‌ای که دکارت از طرح فلسفی خود می‌گیرد ، با آنچه که فرانسیس بیکن به دست می‌آورد تفاوتی ندارد ، او هم قدرت‌طلبی می‌کند .",
+      "token_index": 13,
+      "token": "بیکن",
+      "gold": "PROPN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 574,
+      "sentence": "مادر مرد از بس که جان ندارد ، بیچاره پیر شده از بس مرده .",
+      "token_index": 1,
+      "token": "مرد",
+      "gold": "VERB",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 575,
+      "sentence": "تو حرف نمی‌زنی ، تو داری لاس می‌زنی !",
+      "token_index": 5,
+      "token": "داری",
+      "gold": "AUX",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 578,
+      "sentence": "لبهٔ پایین لباس ش را قلاب‌بافی کرده بود .",
+      "token_index": 1,
+      "token": "پایین",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 580,
+      "sentence": "وقتی که ابراهیم اسحاق را می‌برد که قربان کند ، پیش ساره آمد و ساره گفت : \" ابراهیم صبحگاه اسحاق را کجا می‌برد ؟ \" .",
+      "token_index": 11,
+      "token": "ساره",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 580,
+      "sentence": "وقتی که ابراهیم اسحاق را می‌برد که قربان کند ، پیش ساره آمد و ساره گفت : \" ابراهیم صبحگاه اسحاق را کجا می‌برد ؟ \" .",
+      "token_index": 19,
+      "token": "صبحگاه",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 582,
+      "sentence": "فرکانس صدای جواد یساری با فرکانس صدای کلاغ روی درخت همپوشانی می‌کرد .",
+      "token_index": 0,
+      "token": "فرکانس",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 582,
+      "sentence": "فرکانس صدای جواد یساری با فرکانس صدای کلاغ روی درخت همپوشانی می‌کرد .",
+      "token_index": 1,
+      "token": "صدای",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 587,
+      "sentence": "وقتی شهرداری منطقهٔ 6 تهران ضلع شمالی خیابان انقلاب را کفسازی می‌کرد به جلوی سردر دانشگاه تهران که رسید ، مردد ماند که چه کند ؟",
+      "token_index": 1,
+      "token": "شهرداری",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 587,
+      "sentence": "وقتی شهرداری منطقهٔ 6 تهران ضلع شمالی خیابان انقلاب را کفسازی می‌کرد به جلوی سردر دانشگاه تهران که رسید ، مردد ماند که چه کند ؟",
+      "token_index": 2,
+      "token": "منطقهٔ",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 587,
+      "sentence": "وقتی شهرداری منطقهٔ 6 تهران ضلع شمالی خیابان انقلاب را کفسازی می‌کرد به جلوی سردر دانشگاه تهران که رسید ، مردد ماند که چه کند ؟",
+      "token_index": 3,
+      "token": "6",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 587,
+      "sentence": "وقتی شهرداری منطقهٔ 6 تهران ضلع شمالی خیابان انقلاب را کفسازی می‌کرد به جلوی سردر دانشگاه تهران که رسید ، مردد ماند که چه کند ؟",
+      "token_index": 20,
+      "token": "مردد",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 587,
+      "sentence": "وقتی شهرداری منطقهٔ 6 تهران ضلع شمالی خیابان انقلاب را کفسازی می‌کرد به جلوی سردر دانشگاه تهران که رسید ، مردد ماند که چه کند ؟",
+      "token_index": 23,
+      "token": "چه",
+      "gold": "PRON",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 591,
+      "sentence": "کتری سیاه باز هم قل‌قل کرد و قلب ساعت شماته‌دار تندتند زد .",
+      "token_index": 9,
+      "token": "شماته‌دار",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 592,
+      "sentence": "اگر خجالت ، واقعاً شما را آزار می‌دهد ، روان‌درمانی کنید زیرا یافتن علت احساس بی‌اهمیتی شما و منشأ آن به درمان این حالت کمک فراوانی می‌کند .",
+      "token_index": 15,
+      "token": "بی‌اهمیتی",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 595,
+      "sentence": "راحیل چون دانست که نازا ست ، به خواهر خود حسد برد .",
+      "token_index": 0,
+      "token": "راحیل",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 595,
+      "sentence": "راحیل چون دانست که نازا ست ، به خواهر خود حسد برد .",
+      "token_index": 4,
+      "token": "نازا",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 596,
+      "sentence": "کار با گواش سخت است زیرا اگر قسمتی را که رنگ زده‌اید بخواهید رنگ ش را تعویض کنید گاهی اوقات رنگ بعدی رنگ مرده درمی‌آید .",
+      "token_index": 18,
+      "token": "گاهی",
+      "gold": "NOUN",
+      "predicted": "DET"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 596,
+      "sentence": "کار با گواش سخت است زیرا اگر قسمتی را که رنگ زده‌اید بخواهید رنگ ش را تعویض کنید گاهی اوقات رنگ بعدی رنگ مرده درمی‌آید .",
+      "token_index": 23,
+      "token": "مرده",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 600,
+      "sentence": "دستور داد قبر امام حسین ( ع ) را خراب و به جای آن شخم زده و زراعت کردند .",
+      "token_index": 1,
+      "token": "داد",
+      "gold": "VERB",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 601,
+      "sentence": "شعر ، همچون ملیلهٔ آبی باید که پیراهن دنیا را حاشیه‌دوزی کند .",
+      "token_index": 5,
+      "token": "باید",
+      "gold": "VERB",
+      "predicted": "AUX"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 603,
+      "sentence": "چون ویس در دفاع از خود مطالبی را حاشا کرده بود قرار شد از او و رامین آزمایش « ور » یعنی عبور از آتش به عمل آید تا گناهکار بودن یا بی‌گناهی آنان معلوم شود .",
+      "token_index": 19,
+      "token": "ور",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 603,
+      "sentence": "چون ویس در دفاع از خود مطالبی را حاشا کرده بود قرار شد از او و رامین آزمایش « ور » یعنی عبور از آتش به عمل آید تا گناهکار بودن یا بی‌گناهی آنان معلوم شود .",
+      "token_index": 32,
+      "token": "بی‌گناهی",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 604,
+      "sentence": "پس از زخم خوردن سهراب یل با خنجر رستم ، کاووس خدعه کرد و تمام نوشداروها را از سطح دواخانه‌های سیستان جمع کرد .",
+      "token_index": 8,
+      "token": "رستم",
+      "gold": "PROPN",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 605,
+      "sentence": "سپیده که سر بزند ، دیگر این مهتاب تا ابد خسوف خواهد کرد .",
+      "token_index": 0,
+      "token": "سپیده",
+      "gold": "NOUN",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 607,
+      "sentence": "به سراغ رادیاتور اتاق خود رفتم که به شدت گرگر می‌کرد و من علت را در حرکت توده‌های هوای موجود در پره‌های رادیاتور ریشه‌یابی کرده بودم .",
+      "token_index": 2,
+      "token": "رادیاتور",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 610,
+      "sentence": "یقین دارد سرآخر فکر و خرد هنرمندان از تنگناهای دره‌ای که آنان را محصور ساخته به سوی صحراهای وسیع و پر از ذوق و شوق روی خواهد نهاد .",
+      "token_index": 9,
+      "token": "دره‌ای",
+      "gold": "NOUN",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 610,
+      "sentence": "یقین دارد سرآخر فکر و خرد هنرمندان از تنگناهای دره‌ای که آنان را محصور ساخته به سوی صحراهای وسیع و پر از ذوق و شوق روی خواهد نهاد .",
+      "token_index": 13,
+      "token": "محصور",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 611,
+      "sentence": "ولایت را باید شناخت و بد ان ریسمان محکم چنگ زد .",
+      "token_index": 3,
+      "token": "شناخت",
+      "gold": "VERB",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 611,
+      "sentence": "ولایت را باید شناخت و بد ان ریسمان محکم چنگ زد .",
+      "token_index": 6,
+      "token": "ان",
+      "gold": "DET",
+      "predicted": "PRON"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 613,
+      "sentence": "اول مراسم علی کوچولوی \" میم مثل مادر \" روی صحنه آمد ، از رسول ش اجازه گرفت و 10 دقیقه‌ای را برای حاضران در سالن تک‌گویی کرد .",
+      "token_index": 20,
+      "token": "دقیقه‌ای",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 614,
+      "sentence": "از طرفی هر یک از اعضاء خانوادهٔ مطبوعات از دریچهٔ دید خود به حوادث و رویدادها نگریسته و سعی دارند خط فکری خود را بر جامعه تحمیل دارند .",
+      "token_index": 10,
+      "token": "دید",
+      "gold": "NOUN",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 617,
+      "sentence": "بادبادک شادی کودکانهٔ او را تقدس می‌کرد .",
+      "token_index": 2,
+      "token": "کودکانهٔ",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 618,
+      "sentence": "چرا باید شما که این همه هم‌فکر ید ، همراه ید با همدیگر تقابل بکنید ؟",
+      "token_index": 9,
+      "token": "همراه",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 620,
+      "sentence": "کسی که گناه را ترک کند ، خدا حسناتی را به او اعطا می‌کند و در برابر هر کار نیکی که انجام دهد ، به حکم \" فلها عشر امثالها \" ده حسنه تفضل می‌کند .",
+      "token_index": 32,
+      "token": "حسنه",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 623,
+      "sentence": "به جای آن که با خستگی و بی‌میلی به کلاس انشا وارد شود در این قسمت تفنن خواهد کرد و خود این درس موجب خواهد گردید که بیشتر به سراغ کتاب برود و بر دانش خود بیفزاید .",
+      "token_index": 7,
+      "token": "بی‌میلی",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 623,
+      "sentence": "به جای آن که با خستگی و بی‌میلی به کلاس انشا وارد شود در این قسمت تفنن خواهد کرد و خود این درس موجب خواهد گردید که بیشتر به سراغ کتاب برود و بر دانش خود بیفزاید .",
+      "token_index": 23,
+      "token": "موجب",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 625,
+      "sentence": "عقل هدف‌ساز نیز در صورتی که از بدیهیات عقل عملی استنتاج شود ، با بایدها و نبایدهای اسلام تعارضی ندارد ، اما اگر از مبانی فلسفی مادی زاییده شوند که در آن صورت فاقد هر گونه دلیل قطعی عقلی اند با اسلام تعارض خواهند داشت .",
+      "token_index": 27,
+      "token": "زاییده",
+      "gold": "VERB",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 625,
+      "sentence": "عقل هدف‌ساز نیز در صورتی که از بدیهیات عقل عملی استنتاج شود ، با بایدها و نبایدهای اسلام تعارضی ندارد ، اما اگر از مبانی فلسفی مادی زاییده شوند که در آن صورت فاقد هر گونه دلیل قطعی عقلی اند با اسلام تعارض خواهند داشت .",
+      "token_index": 37,
+      "token": "قطعی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 627,
+      "sentence": "با تمام کردن انواع نعمت‌ها به متقیان آنها را برای حوریان زوج قرار دادیم که در آخرت آنها را تزویج خواهند کرد .",
+      "token_index": 11,
+      "token": "زوج",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 627,
+      "sentence": "با تمام کردن انواع نعمت‌ها به متقیان آنها را برای حوریان زوج قرار دادیم که در آخرت آنها را تزویج خواهند کرد .",
+      "token_index": 12,
+      "token": "قرار",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 633,
+      "sentence": "اورانگوتانی در باغ وحشی در مالزی که به دلیل سیگاری بودن اطرافیان ش در باغ وحش به سیگار کشیدن عادت کرده بود ، ترک داده شد .",
+      "token_index": 0,
+      "token": "اورانگوتانی",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 633,
+      "sentence": "اورانگوتانی در باغ وحشی در مالزی که به دلیل سیگاری بودن اطرافیان ش در باغ وحش به سیگار کشیدن عادت کرده بود ، ترک داده شد .",
+      "token_index": 2,
+      "token": "باغ",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 633,
+      "sentence": "اورانگوتانی در باغ وحشی در مالزی که به دلیل سیگاری بودن اطرافیان ش در باغ وحش به سیگار کشیدن عادت کرده بود ، ترک داده شد .",
+      "token_index": 3,
+      "token": "وحشی",
+      "gold": "PROPN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 639,
+      "sentence": "شما باید در حسن جریان انتخابات جدیت بکنید .",
+      "token_index": 3,
+      "token": "حسن",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 640,
+      "sentence": "فوربز : 9 سال در عراق جان کندیم تا دشمنان آینده خود را سازمان بدهیم ؟ !",
+      "token_index": 8,
+      "token": "تا",
+      "gold": "SCONJ",
+      "predicted": "ADP"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 640,
+      "sentence": "فوربز : 9 سال در عراق جان کندیم تا دشمنان آینده خود را سازمان بدهیم ؟ !",
+      "token_index": 10,
+      "token": "آینده",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 641,
+      "sentence": "مثل همیشه پای تلفن جر و بحث خواهیم کرد .",
+      "token_index": 2,
+      "token": "پای",
+      "gold": "ADP",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 643,
+      "sentence": "هانیهٔ 8 ساله جراحی شد .",
+      "token_index": 0,
+      "token": "هانیهٔ",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 643,
+      "sentence": "هانیهٔ 8 ساله جراحی شد .",
+      "token_index": 2,
+      "token": "ساله",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 648,
+      "sentence": "با استفاده از لیزر می‌توان ایزوتوپ‌های بور ، کلر ، گوگرد ، کربن و هیدروژن را هم جداسازی کرد .",
+      "token_index": 6,
+      "token": "بور",
+      "gold": "NOUN",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 648,
+      "sentence": "با استفاده از لیزر می‌توان ایزوتوپ‌های بور ، کلر ، گوگرد ، کربن و هیدروژن را هم جداسازی کرد .",
+      "token_index": 12,
+      "token": "کربن",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 648,
+      "sentence": "با استفاده از لیزر می‌توان ایزوتوپ‌های بور ، کلر ، گوگرد ، کربن و هیدروژن را هم جداسازی کرد .",
+      "token_index": 17,
+      "token": "جداسازی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 650,
+      "sentence": "امام در بحث مکاسب محرمه مطلب مرحوم آقا رضای اصفهانی را حدود دو سه صفحه تلخیص می‌کنند .",
+      "token_index": 4,
+      "token": "محرمه",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 650,
+      "sentence": "امام در بحث مکاسب محرمه مطلب مرحوم آقا رضای اصفهانی را حدود دو سه صفحه تلخیص می‌کنند .",
+      "token_index": 11,
+      "token": "حدود",
+      "gold": "NOUN",
+      "predicted": "ADP"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 654,
+      "sentence": "نیک می‌دانیم که شماها شب و روز غذاهای خوشمزه را تناول می‌کنید .",
+      "token_index": 3,
+      "token": "شماها",
+      "gold": "PRON",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 655,
+      "sentence": "در محضر قاضی و حتی در جاهای دیگر به طرف مقابل خود جسارت نکنید .",
+      "token_index": 10,
+      "token": "مقابل",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 659,
+      "sentence": "هیچ طفلی ذاتاً فاسد و تبهکار نمی‌باشد ، بلکه فطرت او پاک و سالم و بر مبنای سلامت است و این محیط زندگی او ست که در او شرایط جرم و بزه را تکوین می‌دهد .",
+      "token_index": 6,
+      "token": "نمی‌باشد",
+      "gold": "AUX",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 659,
+      "sentence": "هیچ طفلی ذاتاً فاسد و تبهکار نمی‌باشد ، بلکه فطرت او پاک و سالم و بر مبنای سلامت است و این محیط زندگی او ست که در او شرایط جرم و بزه را تکوین می‌دهد .",
+      "token_index": 20,
+      "token": "این",
+      "gold": "PRON",
+      "predicted": "DET"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 660,
+      "sentence": "هر زمان موانع و مشکلات حوزهٔ فرهنگ مرتفع شود و سیر صعودی یابد دیگر حوزه‌ها نیز به تبع آن رشد و ترقی خواهند داشت .",
+      "token_index": 10,
+      "token": "سیر",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 660,
+      "sentence": "هر زمان موانع و مشکلات حوزهٔ فرهنگ مرتفع شود و سیر صعودی یابد دیگر حوزه‌ها نیز به تبع آن رشد و ترقی خواهند داشت .",
+      "token_index": 11,
+      "token": "صعودی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 664,
+      "sentence": "تصعید کن روح من را تا ابرها جان بگیرند .",
+      "token_index": 5,
+      "token": "تا",
+      "gold": "SCONJ",
+      "predicted": "ADP"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 665,
+      "sentence": "فوکوشیما ، دو برابر تخمین‌های قبلی رادیواکتیو تشعشع کرده است .",
+      "token_index": 6,
+      "token": "رادیواکتیو",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 666,
+      "sentence": "با سه تا مطلب بروز م ، لطفاً تشریف‌فرمایی کنید .",
+      "token_index": 4,
+      "token": "بروز",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 666,
+      "sentence": "با سه تا مطلب بروز م ، لطفاً تشریف‌فرمایی کنید .",
+      "token_index": 5,
+      "token": "م",
+      "gold": "VERB",
+      "predicted": "PRON"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 667,
+      "sentence": "درود فراوان یزدان بر روان پاک و معصوم او و اجداد طاهر ش باد که با کوشش‌ها و تلاش‌ها و مجاهدات خود ، پیام‌های آزادی و انسانیت را به جامعهٔ بشری تسلیم داشته‌اند .",
+      "token_index": 2,
+      "token": "یزدان",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 667,
+      "sentence": "درود فراوان یزدان بر روان پاک و معصوم او و اجداد طاهر ش باد که با کوشش‌ها و تلاش‌ها و مجاهدات خود ، پیام‌های آزادی و انسانیت را به جامعهٔ بشری تسلیم داشته‌اند .",
+      "token_index": 11,
+      "token": "طاهر",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 668,
+      "sentence": "آیا علمای شیعه بر تحریف قرآن تصریح دارند ؟",
+      "token_index": 2,
+      "token": "شیعه",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 670,
+      "sentence": "وای بر آن که به مؤمنی تطاول کند و حق او را بکاهد .",
+      "token_index": 5,
+      "token": "مؤمنی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 675,
+      "sentence": "همهٔ افراد باید عشق به رهبر عقیدتی را در ذهن خود صیقل بزنند .",
+      "token_index": 6,
+      "token": "عقیدتی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 677,
+      "sentence": "خاوری از پاسخ به خبرنگاران طفره می‌رود .",
+      "token_index": 0,
+      "token": "خاوری",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 680,
+      "sentence": "به خاطر آیندهٔ 2 فرزند م که حاضر م برای شان جان م را فدا کنم از این مرد بی‌مسئولیت طلاق خواهم گرفت .",
+      "token_index": 8,
+      "token": "م",
+      "gold": "VERB",
+      "predicted": "PRON"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 680,
+      "sentence": "به خاطر آیندهٔ 2 فرزند م که حاضر م برای شان جان م را فدا کنم از این مرد بی‌مسئولیت طلاق خواهم گرفت .",
+      "token_index": 19,
+      "token": "بی‌مسئولیت",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 681,
+      "sentence": "روزگاری فرامی‌رسد که برای دیدن مهندس نادر لحظه‌شماری خواهید کرد .",
+      "token_index": 5,
+      "token": "مهندس",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 683,
+      "sentence": "در زمان خلیفهٔ اول به عراق و شام ، در زمان خلیفهٔ دوم به دمشق لشگرکشی شد .",
+      "token_index": 2,
+      "token": "خلیفهٔ",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 683,
+      "sentence": "در زمان خلیفهٔ اول به عراق و شام ، در زمان خلیفهٔ دوم به دمشق لشگرکشی شد .",
+      "token_index": 7,
+      "token": "شام",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 683,
+      "sentence": "در زمان خلیفهٔ اول به عراق و شام ، در زمان خلیفهٔ دوم به دمشق لشگرکشی شد .",
+      "token_index": 11,
+      "token": "خلیفهٔ",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 686,
+      "sentence": "شما این اسرائیلیان را \" صهیونیست آدم‌کش \" لقب می‌دهید .",
+      "token_index": 6,
+      "token": "آدم‌کش",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 688,
+      "sentence": "عمرو بن عاص می‌گفت : او بسیار خوش‌طبعی می‌کند .",
+      "token_index": 6,
+      "token": "بسیار",
+      "gold": "ADJ",
+      "predicted": "ADV"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 692,
+      "sentence": "به او اجازه می‌دهند نسبت به خواهران خود بزرگی و زورگویی کند .",
+      "token_index": 8,
+      "token": "بزرگی",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 693,
+      "sentence": "عمر بن ماهان که در دورهٔ حکومت امین عهده‌دار سمت برید مکه بود چاه زمزم را زه‌کشی کرد .",
+      "token_index": 7,
+      "token": "امین",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 693,
+      "sentence": "عمر بن ماهان که در دورهٔ حکومت امین عهده‌دار سمت برید مکه بود چاه زمزم را زه‌کشی کرد .",
+      "token_index": 8,
+      "token": "عهده‌دار",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 693,
+      "sentence": "عمر بن ماهان که در دورهٔ حکومت امین عهده‌دار سمت برید مکه بود چاه زمزم را زه‌کشی کرد .",
+      "token_index": 10,
+      "token": "برید",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 693,
+      "sentence": "عمر بن ماهان که در دورهٔ حکومت امین عهده‌دار سمت برید مکه بود چاه زمزم را زه‌کشی کرد .",
+      "token_index": 13,
+      "token": "چاه",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 693,
+      "sentence": "عمر بن ماهان که در دورهٔ حکومت امین عهده‌دار سمت برید مکه بود چاه زمزم را زه‌کشی کرد .",
+      "token_index": 14,
+      "token": "زمزم",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 694,
+      "sentence": "مدیر مجموعهٔ فوق سر جا یش که ماند ، همهٔ کسانی را که زیرآب ش را زده بودند قلع و قمع کرد .",
+      "token_index": 3,
+      "token": "سر",
+      "gold": "ADP",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 694,
+      "sentence": "مدیر مجموعهٔ فوق سر جا یش که ماند ، همهٔ کسانی را که زیرآب ش را زده بودند قلع و قمع کرد .",
+      "token_index": 6,
+      "token": "که",
+      "gold": "PART",
+      "predicted": "SCONJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 696,
+      "sentence": "« حلقهٔ سبز » به این مفهوم که من سریال‌سازی کرده باشم نبود و من آن را مثل یک فیلم سینمایی 800 دقیقه‌ای می‌دانم .",
+      "token_index": 12,
+      "token": "نبود",
+      "gold": "AUX",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 697,
+      "sentence": "هرگاه میان دو نفر نزاعی شود ، دو ملک نازل می‌شوند و به هر کدام که بی‌خردی و سفاهت می‌کند می‌گوید : گفتی و گفتی و خود سزاوار ی به آن چه گفتی .",
+      "token_index": 4,
+      "token": "نزاعی",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 697,
+      "sentence": "هرگاه میان دو نفر نزاعی شود ، دو ملک نازل می‌شوند و به هر کدام که بی‌خردی و سفاهت می‌کند می‌گوید : گفتی و گفتی و خود سزاوار ی به آن چه گفتی .",
+      "token_index": 16,
+      "token": "بی‌خردی",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 703,
+      "sentence": "گاهی وقت‌ها که در بدن احساس درد و ناراحتی می‌کنیم ، ناخودآگاه آن نقطه را ماساژ می‌دهیم .",
+      "token_index": 0,
+      "token": "گاهی",
+      "gold": "DET",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 704,
+      "sentence": "ساکنان یکی از جزایر اقیانوس آرام شب‌ها ماهیگیری می‌کنند .",
+      "token_index": 5,
+      "token": "آرام",
+      "gold": "PROPN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 705,
+      "sentence": "از رمان امید در ساختن فیلم سینمایی مایه گرفته شد .",
+      "token_index": 2,
+      "token": "امید",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 711,
+      "sentence": "از این به بعد در این مکان به انتشار مطالبی دنباله‌دار و طنزانگیزناک مبادرت می‌ورزیم .",
+      "token_index": 12,
+      "token": "طنزانگیزناک",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 713,
+      "sentence": "ارتش سوریه حمص را گلوله‌باران کرد .",
+      "token_index": 2,
+      "token": "حمص",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 718,
+      "sentence": "ما در ماه رمضان بر نفس خود لجام زدیم .",
+      "token_index": 2,
+      "token": "ماه",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 722,
+      "sentence": "تو داری تنها برای خود ت مبارزه می‌کنی و به در و دیوار مشت می‌زنی .",
+      "token_index": 1,
+      "token": "داری",
+      "gold": "AUX",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 726,
+      "sentence": "حدود سی سال با من مصاحبت کردی .",
+      "token_index": 0,
+      "token": "حدود",
+      "gold": "NOUN",
+      "predicted": "ADP"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 727,
+      "sentence": "از شما ممنون م که با معلم‌ها مصاحبه می‌کنید .",
+      "token_index": 3,
+      "token": "م",
+      "gold": "VERB",
+      "predicted": "PRON"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 729,
+      "sentence": "سوسن حاجی‌پور در دور بعدی خود با برندهٔ نمایندگان هلند و سوئیس هم‌مصاف خواهد شد .",
+      "token_index": 12,
+      "token": "هم‌مصاف",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 733,
+      "sentence": "سه چهارم مردم بلد نیستند درست عطسه بکنند .",
+      "token_index": 1,
+      "token": "چهارم",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 733,
+      "sentence": "سه چهارم مردم بلد نیستند درست عطسه بکنند .",
+      "token_index": 4,
+      "token": "نیستند",
+      "gold": "VERB",
+      "predicted": "AUX"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 735,
+      "sentence": "حکومت بعث نیاز داشت تا فرافکنی بکند .",
+      "token_index": 1,
+      "token": "بعث",
+      "gold": "NOUN",
+      "predicted": "ADP"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 736,
+      "sentence": "وی با بیان این که زعفران را فرآوری نکرده‌ایم ، ادامه داد : فرآوری زعفران ارزش افزودهٔ بالایی دارد و باید این امر در استان محقق شود .",
+      "token_index": 25,
+      "token": "محقق",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 743,
+      "sentence": "آتشفشان خشم در کشورهای عرب فواره کرد .",
+      "token_index": 4,
+      "token": "عرب",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 745,
+      "sentence": "گاهی اوقات ارزش‌های کیفی آن قدر مهم می‌شوند که معیارهای کمی خود را به ثریا هم برسانند فایده نخواهد کرد .",
+      "token_index": 10,
+      "token": "کمی",
+      "gold": "ADV",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 745,
+      "sentence": "گاهی اوقات ارزش‌های کیفی آن قدر مهم می‌شوند که معیارهای کمی خود را به ثریا هم برسانند فایده نخواهد کرد .",
+      "token_index": 14,
+      "token": "ثریا",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 746,
+      "sentence": "در آخر وقتی موهای م را باز کرد خوب فر نخورده بود .",
+      "token_index": 6,
+      "token": "باز",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 750,
+      "sentence": "بارها بر علیه نظام سخنان سخیف و ناشایستی بر زبان رانده‌اند و هر گاه که فرصت کرده‌اند به همکاری با هالیوود و سینماگران اروپایی پرداخته‌اند .",
+      "token_index": 20,
+      "token": "هالیوود",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 756,
+      "sentence": "بخوانید و بخندید دنیا ارزش ندارد که همه‌اش غم بخورید .",
+      "token_index": 7,
+      "token": "همه‌اش",
+      "gold": "ADV",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 757,
+      "sentence": "چکامه در حالی که پالتوی نجات را پوشیده با چاوشی‌ها مقابل سینمایی سوخته قرار می‌گذارد .",
+      "token_index": 10,
+      "token": "مقابل",
+      "gold": "ADP",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 757,
+      "sentence": "چکامه در حالی که پالتوی نجات را پوشیده با چاوشی‌ها مقابل سینمایی سوخته قرار می‌گذارد .",
+      "token_index": 11,
+      "token": "سینمایی",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 759,
+      "sentence": "این روسری را دو جای دیگر هم قیمت کرده بودم 30 و 32 می‌گفتند .",
+      "token_index": 10,
+      "token": "30",
+      "gold": "NOUN",
+      "predicted": "NUM"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 763,
+      "sentence": "امام مجتبی پس از اعزام عبیدالله ، همچنان مردم را به جهاد و بسیج برای جلوگیری از سپاه معاویه فرامی‌خواند ، اما مردم تمایلی نشان نمی‌دادند و کندی می‌کردند .",
+      "token_index": 23,
+      "token": "تمایلی",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 764,
+      "sentence": "هر عقل سلیمی می‌گوید صدا و سیما برای موفقیت در خارج ابتدا باید عملکرد ش در داخل مقبول بیفتد .",
+      "token_index": 2,
+      "token": "سلیمی",
+      "gold": "ADJ",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 764,
+      "sentence": "هر عقل سلیمی می‌گوید صدا و سیما برای موفقیت در خارج ابتدا باید عملکرد ش در داخل مقبول بیفتد .",
+      "token_index": 4,
+      "token": "صدا",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 764,
+      "sentence": "هر عقل سلیمی می‌گوید صدا و سیما برای موفقیت در خارج ابتدا باید عملکرد ش در داخل مقبول بیفتد .",
+      "token_index": 11,
+      "token": "ابتدا",
+      "gold": "ADV",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 768,
+      "sentence": "کودکان نترس کمتر مهربانی می‌کنند .",
+      "token_index": 1,
+      "token": "نترس",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 771,
+      "sentence": "رحمت ما به هر چیز وسعت یافته است ، پس آن را بر کسانی که پرهیزگاری می‌کنند و زکات می‌دهند و به آیات ما ایمان می‌آورند ، مقرر خواهم داشت .",
+      "token_index": 9,
+      "token": "پس",
+      "gold": "ADV",
+      "predicted": "ADP"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 772,
+      "sentence": "12 میلیون روستایی به شهرها مهاجرت کرده‌اند .",
+      "token_index": 2,
+      "token": "روستایی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 774,
+      "sentence": "پس از تحقیق می‌توان ضوابط علمی که برای تبلیغات بازرگانی ویژهٔ کودکان تهیه شده است را در اختیار شرکت‌هایی که درخواست پخش تبلیغات شان را دارند گذاشت و در صورت عدم اجرای آنها از پخش تبلیغ ممانعت ورزید .",
+      "token_index": 9,
+      "token": "بازرگانی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 776,
+      "sentence": "نصب غیراصولی کپسول گاز ، پیکان را منفجر کرد .",
+      "token_index": 5,
+      "token": "پیکان",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 776,
+      "sentence": "نصب غیراصولی کپسول گاز ، پیکان را منفجر کرد .",
+      "token_index": 7,
+      "token": "منفجر",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 778,
+      "sentence": "اطلاعات خصوصی و شخصی خود را به صورت محدود منتشر سازید .",
+      "token_index": 3,
+      "token": "شخصی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 782,
+      "sentence": "احتمالاً تاریخ‌نویسان به زودی دوران ماقبل گوگل را عصر تاریکی نام خواهند گذاشت .",
+      "token_index": 5,
+      "token": "ماقبل",
+      "gold": "ADJ",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 786,
+      "sentence": "نماز شب مطیهٔ ( مرکب ) معراج است به این معنی که هر کس خواهان عروج است باید مرکب تیزرویی چون نماز شب داشته باشد چنین مرکبی نه تنها فرد را به بهشت می‌رساند بلکه به جمال جمیل حق نیز نائل می‌کند .",
+      "token_index": 2,
+      "token": "مطیهٔ",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 787,
+      "sentence": "حضرت فرمودند : « قوموا عنی » از نزد من برخیزید و دور شوید ، سزاوار نیست نزد من با هم نزاع کنید .",
+      "token_index": 4,
+      "token": "قوموا",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 787,
+      "sentence": "حضرت فرمودند : « قوموا عنی » از نزد من برخیزید و دور شوید ، سزاوار نیست نزد من با هم نزاع کنید .",
+      "token_index": 5,
+      "token": "عنی",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 789,
+      "sentence": "کارگران و کارفرمایان همواره بر سر آنچه که دولت باید یا نباید انجام دهد مناقشه خواهند کرد .",
+      "token_index": 9,
+      "token": "باید",
+      "gold": "VERB",
+      "predicted": "AUX"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 791,
+      "sentence": "مرشد « ولی‌الله ترابی » در همایش دو روزهٔ فردوسی نقالی خواهد کرد .",
+      "token_index": 0,
+      "token": "مرشد",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 792,
+      "sentence": "دانشکدهٔ هنر و معماری از ساختمان قدیم دانشکده واقع در نیاوران به محل جدید دانشکده واقع در کوچهٔ آفتاب نقل مکان داده شد .",
+      "token_index": 3,
+      "token": "معماری",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 792,
+      "sentence": "دانشکدهٔ هنر و معماری از ساختمان قدیم دانشکده واقع در نیاوران به محل جدید دانشکده واقع در کوچهٔ آفتاب نقل مکان داده شد .",
+      "token_index": 10,
+      "token": "نیاوران",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 792,
+      "sentence": "دانشکدهٔ هنر و معماری از ساختمان قدیم دانشکده واقع در نیاوران به محل جدید دانشکده واقع در کوچهٔ آفتاب نقل مکان داده شد .",
+      "token_index": 17,
+      "token": "کوچهٔ",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 792,
+      "sentence": "دانشکدهٔ هنر و معماری از ساختمان قدیم دانشکده واقع در نیاوران به محل جدید دانشکده واقع در کوچهٔ آفتاب نقل مکان داده شد .",
+      "token_index": 18,
+      "token": "آفتاب",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 794,
+      "sentence": "معظم له در این دیدار با تقدیر و تشکر از نمایندگان محترم فرمودند : امیدوار م در سنگری که قرار دارید موجبات رضایت حضرت بقیةالله الاعظم ارواح العالمین له الفدا را فراهم کنید و به دنبال حفظ استقلال نظام جمهوری اسلامی ایران باشید و در این خصوص نقش‌آفرینی کنید .",
+      "token_index": 0,
+      "token": "معظم",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 794,
+      "sentence": "معظم له در این دیدار با تقدیر و تشکر از نمایندگان محترم فرمودند : امیدوار م در سنگری که قرار دارید موجبات رضایت حضرت بقیةالله الاعظم ارواح العالمین له الفدا را فراهم کنید و به دنبال حفظ استقلال نظام جمهوری اسلامی ایران باشید و در این خصوص نقش‌آفرینی کنید .",
+      "token_index": 1,
+      "token": "له",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 794,
+      "sentence": "معظم له در این دیدار با تقدیر و تشکر از نمایندگان محترم فرمودند : امیدوار م در سنگری که قرار دارید موجبات رضایت حضرت بقیةالله الاعظم ارواح العالمین له الفدا را فراهم کنید و به دنبال حفظ استقلال نظام جمهوری اسلامی ایران باشید و در این خصوص نقش‌آفرینی کنید .",
+      "token_index": 15,
+      "token": "م",
+      "gold": "AUX",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 794,
+      "sentence": "معظم له در این دیدار با تقدیر و تشکر از نمایندگان محترم فرمودند : امیدوار م در سنگری که قرار دارید موجبات رضایت حضرت بقیةالله الاعظم ارواح العالمین له الفدا را فراهم کنید و به دنبال حفظ استقلال نظام جمهوری اسلامی ایران باشید و در این خصوص نقش‌آفرینی کنید .",
+      "token_index": 23,
+      "token": "حضرت",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 794,
+      "sentence": "معظم له در این دیدار با تقدیر و تشکر از نمایندگان محترم فرمودند : امیدوار م در سنگری که قرار دارید موجبات رضایت حضرت بقیةالله الاعظم ارواح العالمین له الفدا را فراهم کنید و به دنبال حفظ استقلال نظام جمهوری اسلامی ایران باشید و در این خصوص نقش‌آفرینی کنید .",
+      "token_index": 26,
+      "token": "ارواح",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 794,
+      "sentence": "معظم له در این دیدار با تقدیر و تشکر از نمایندگان محترم فرمودند : امیدوار م در سنگری که قرار دارید موجبات رضایت حضرت بقیةالله الاعظم ارواح العالمین له الفدا را فراهم کنید و به دنبال حفظ استقلال نظام جمهوری اسلامی ایران باشید و در این خصوص نقش‌آفرینی کنید .",
+      "token_index": 27,
+      "token": "العالمین",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 794,
+      "sentence": "معظم له در این دیدار با تقدیر و تشکر از نمایندگان محترم فرمودند : امیدوار م در سنگری که قرار دارید موجبات رضایت حضرت بقیةالله الاعظم ارواح العالمین له الفدا را فراهم کنید و به دنبال حفظ استقلال نظام جمهوری اسلامی ایران باشید و در این خصوص نقش‌آفرینی کنید .",
+      "token_index": 28,
+      "token": "له",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 794,
+      "sentence": "معظم له در این دیدار با تقدیر و تشکر از نمایندگان محترم فرمودند : امیدوار م در سنگری که قرار دارید موجبات رضایت حضرت بقیةالله الاعظم ارواح العالمین له الفدا را فراهم کنید و به دنبال حفظ استقلال نظام جمهوری اسلامی ایران باشید و در این خصوص نقش‌آفرینی کنید .",
+      "token_index": 29,
+      "token": "الفدا",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 794,
+      "sentence": "معظم له در این دیدار با تقدیر و تشکر از نمایندگان محترم فرمودند : امیدوار م در سنگری که قرار دارید موجبات رضایت حضرت بقیةالله الاعظم ارواح العالمین له الفدا را فراهم کنید و به دنبال حفظ استقلال نظام جمهوری اسلامی ایران باشید و در این خصوص نقش‌آفرینی کنید .",
+      "token_index": 37,
+      "token": "استقلال",
+      "gold": "NOUN",
+      "predicted": "PROPN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 795,
+      "sentence": "وزارت دفاع ایران برای عمان نقشه می‌کشد !",
+      "token_index": 4,
+      "token": "عمان",
+      "gold": "PROPN",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 797,
+      "sentence": "بسامد لیزر یا رنگ آن به سبب لرزش‌های آینه‌ها در اثر حرکت اتم‌ها یا اختلالات محیطی به میزان بسیار کمی نوسان می‌کند .",
+      "token_index": 0,
+      "token": "بسامد",
+      "gold": "NOUN",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 797,
+      "sentence": "بسامد لیزر یا رنگ آن به سبب لرزش‌های آینه‌ها در اثر حرکت اتم‌ها یا اختلالات محیطی به میزان بسیار کمی نوسان می‌کند .",
+      "token_index": 18,
+      "token": "بسیار",
+      "gold": "ADJ",
+      "predicted": "ADV"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 802,
+      "sentence": "موزهٔ تکریم استالین از این پس دیکتاتور را نکوهش خواهد کرد .",
+      "token_index": 4,
+      "token": "این",
+      "gold": "PRON",
+      "predicted": "DET"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 805,
+      "sentence": "نمی‌دانم آیا پرنده‌ای که مدت‌ها ست ، دیگر حنجره‌ اش با طنین خوش بهاری به رقص درنیامده ، دوباره آرام خواهد گرفت و بر روی درخت شکوفهٔ بادام مهربانی نغمه‌سرایی خواهد کرد .",
+      "token_index": 24,
+      "token": "روی",
+      "gold": "ADP",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 805,
+      "sentence": "نمی‌دانم آیا پرنده‌ای که مدت‌ها ست ، دیگر حنجره‌ اش با طنین خوش بهاری به رقص درنیامده ، دوباره آرام خواهد گرفت و بر روی درخت شکوفهٔ بادام مهربانی نغمه‌سرایی خواهد کرد .",
+      "token_index": 28,
+      "token": "مهربانی",
+      "gold": "ADJ",
+      "predicted": "NOUN"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 806,
+      "sentence": "چگونه می‌شود میل زد ؟",
+      "token_index": 1,
+      "token": "می‌شود",
+      "gold": "AUX",
+      "predicted": "VERB"
+    },
+    {
+      "model_id": "crf",
+      "sentence_index": 807,
+      "sentence": "نمی‌دانم قلبی که عاشق است چگونه باید اثبات کند که عاشق است و یا دلی که در گروی دلی دیگر است چگونه باید از آن مهمان‌نوازی بکند .",
+      "token_index": 1,
+      "token": "قلبی",
+      "gold": "NOUN",
+      "predicted": "ADJ"
+    }
+  ],
+  "unknown_tokens": [
+    {
+      "token": "پوشش‌های",
+      "count": 2
+    },
+    {
+      "token": "LG",
+      "count": 2
+    },
+    {
+      "token": "خون‌ها",
+      "count": 2
+    },
+    {
+      "token": "غیراصولی",
+      "count": 2
+    },
+    {
+      "token": "نهروان",
+      "count": 2
+    },
+    {
+      "token": "فرانسویان",
+      "count": 2
+    },
+    {
+      "token": "آذربایجانی",
+      "count": 2
+    },
+    {
+      "token": "ضلع",
+      "count": 2
+    },
+    {
+      "token": "تعارضی",
+      "count": 2
+    },
+    {
+      "token": "دلواپس",
+      "count": 2
+    },
+    {
+      "token": "سرمنشی",
+      "count": 2
+    },
+    {
+      "token": "مایا",
+      "count": 2
+    },
+    {
+      "token": "رادیاتور",
+      "count": 2
+    },
+    {
+      "token": "سفینهٔ",
+      "count": 2
+    },
+    {
+      "token": "می‌باشید",
+      "count": 2
+    },
+    {
+      "token": "جنت",
+      "count": 2
+    },
+    {
+      "token": "رباعی",
+      "count": 2
+    },
+    {
+      "token": "اشکانی",
+      "count": 2
+    },
+    {
+      "token": "آمبولانس‌ها",
+      "count": 2
+    },
+    {
+      "token": "دستبند",
+      "count": 2
+    },
+    {
+      "token": "فریز",
+      "count": 1
+    },
+    {
+      "token": "نقره‌ها",
+      "count": 1
+    },
+    {
+      "token": "ستادهایی",
+      "count": 1
+    },
+    {
+      "token": "فاطمه‌",
+      "count": 1
+    },
+    {
+      "token": "عابدینی",
+      "count": 1
+    },
+    {
+      "token": "وانفسای",
+      "count": 1
+    },
+    {
+      "token": "سوختن‌ها",
+      "count": 1
+    },
+    {
+      "token": "ساختن‌ها",
+      "count": 1
+    },
+    {
+      "token": "نوجویی",
+      "count": 1
+    },
+    {
+      "token": "نوگویی",
+      "count": 1
+    },
+    {
+      "token": "زیبایی‌شناختی",
+      "count": 1
+    },
+    {
+      "token": "DC",
+      "count": 1
+    },
+    {
+      "token": "جاماسپ",
+      "count": 1
+    },
+    {
+      "token": "نقشه‌ها",
+      "count": 1
+    },
+    {
+      "token": "dsm4",
+      "count": 1
+    },
+    {
+      "token": "یادها",
+      "count": 1
+    },
+    {
+      "token": "داردانل",
+      "count": 1
+    },
+    {
+      "token": "ایسوس",
+      "count": 1
+    },
+    {
+      "token": "گوگامل",
+      "count": 1
+    },
+    {
+      "token": "نقوشی",
+      "count": 1
+    },
+    {
+      "token": "الهام‌گرفته",
+      "count": 1
+    },
+    {
+      "token": "پراهمیتی",
+      "count": 1
+    },
+    {
+      "token": "باروهایی",
+      "count": 1
+    },
+    {
+      "token": "هلیکوپترها",
+      "count": 1
+    },
+    {
+      "token": "آلوده‌تر",
+      "count": 1
+    },
+    {
+      "token": "اقتدارگران",
+      "count": 1
+    },
+    {
+      "token": "مشعل‌داران",
+      "count": 1
+    },
+    {
+      "token": "تنقیص",
+      "count": 1
+    },
+    {
+      "token": "می‌افکنند",
+      "count": 1
+    },
+    {
+      "token": "زیباشناسی",
+      "count": 1
+    },
+    {
+      "token": "کانوپولو",
+      "count": 1
+    },
+    {
+      "token": "هشتمی",
+      "count": 1
+    },
+    {
+      "token": "هله‌هوله",
+      "count": 1
+    },
+    {
+      "token": "درایوی",
+      "count": 1
+    },
+    {
+      "token": "Fdisk",
+      "count": 1
+    },
+    {
+      "token": "استکی",
+      "count": 1
+    },
+    {
+      "token": "زجرآور",
+      "count": 1
+    },
+    {
+      "token": "قهوه‌خانه‌ای",
+      "count": 1
+    },
+    {
+      "token": "ماندیم",
+      "count": 1
+    },
+    {
+      "token": "جنبه‌ای",
+      "count": 1
+    },
+    {
+      "token": "پاچه‌",
+      "count": 1
+    },
+    {
+      "token": "سرسختان",
+      "count": 1
+    },
+    {
+      "token": "کاخ‌نشینان",
+      "count": 1
+    },
+    {
+      "token": "شمایل",
+      "count": 1
+    },
+    {
+      "token": "کوخ‌نشینان",
+      "count": 1
+    },
+    {
+      "token": "خوشامدهای",
+      "count": 1
+    },
+    {
+      "token": "نجیب",
+      "count": 1
+    },
+    {
+      "token": "بزرگ‌بینی",
+      "count": 1
+    },
+    {
+      "token": "توله‌پلنگ",
+      "count": 1
+    },
+    {
+      "token": "ناشیانه‌ای",
+      "count": 1
+    },
+    {
+      "token": "قروض",
+      "count": 1
+    },
+    {
+      "token": "عایدات",
+      "count": 1
+    },
+    {
+      "token": "CES",
+      "count": 1
+    },
+    {
+      "token": "مانیتورهای",
+      "count": 1
+    },
+    {
+      "token": "شوم‌ترین",
+      "count": 1
+    },
+    {
+      "token": "نادلخواه",
+      "count": 1
+    },
+    {
+      "token": "بیوه‌زن",
+      "count": 1
+    },
+    {
+      "token": "ماتانزاس",
+      "count": 1
+    },
+    {
+      "token": "صادرکنندگان",
+      "count": 1
+    },
+    {
+      "token": "تاریخچهٔ",
+      "count": 1
+    },
+    {
+      "token": "تصویرنگاری",
+      "count": 1
+    },
+    {
+      "token": "اندیشه‌نگاری",
+      "count": 1
+    },
+    {
+      "token": "بالیدن",
+      "count": 1
+    },
+    {
+      "token": "رستگارتر",
+      "count": 1
+    },
+    {
+      "token": "بی‌شأنی",
+      "count": 1
+    },
+    {
+      "token": "گارت",
+      "count": 1
+    },
+    {
+      "token": "نامارا",
+      "count": 1
+    },
+    {
+      "token": "لیسبون",
+      "count": 1
+    },
+    {
+      "token": "ملامت‌شونده",
+      "count": 1
+    },
+    {
+      "token": "ملامت‌کننده",
+      "count": 1
+    },
+    {
+      "token": "ملوان‌ها",
+      "count": 1
+    },
+    {
+      "token": "بروسلی",
+      "count": 1
+    },
+    {
+      "token": "تسعیر",
+      "count": 1
+    },
+    {
+      "token": "نساخت",
+      "count": 1
+    },
+    {
+      "token": "7600",
+      "count": 1
+    },
+    {
+      "token": "شوان",
+      "count": 1
+    },
+    {
+      "token": "بهره‌هایی",
+      "count": 1
+    },
+    {
+      "token": "آهنگران",
+      "count": 1
+    },
+    {
+      "token": "استادانهٔ",
+      "count": 1
+    },
+    {
+      "token": "آشفته‌ای",
+      "count": 1
+    },
+    {
+      "token": "خدیوهای",
+      "count": 1
+    },
+    {
+      "token": "اسراف‌کار",
+      "count": 1
+    },
+    {
+      "token": "کامرانی",
+      "count": 1
+    },
+    {
+      "token": "می‌نشستم",
+      "count": 1
+    },
+    {
+      "token": "سرخ‌کردنی",
+      "count": 1
+    },
+    {
+      "token": "آمیختن",
+      "count": 1
+    },
+    {
+      "token": "علی‌محمدی",
+      "count": 1
+    },
+    {
+      "token": "بنکدار",
+      "count": 1
+    },
+    {
+      "token": "ایکسیون",
+      "count": 1
+    },
+    {
+      "token": "پدرزن",
+      "count": 1
+    },
+    {
+      "token": "دسیسه‌ای",
+      "count": 1
+    },
+    {
+      "token": "vcd",
+      "count": 1
+    },
+    {
+      "token": "درازا",
+      "count": 1
+    },
+    {
+      "token": "سواره",
+      "count": 1
+    },
+    {
+      "token": "خوشگل‌تر",
+      "count": 1
+    },
+    {
+      "token": "رافق",
+      "count": 1
+    },
+    {
+      "token": "تقی",
+      "count": 1
+    },
+    {
+      "token": "کشتزارهای",
+      "count": 1
+    },
+    {
+      "token": "می‌شدید",
+      "count": 1
+    },
+    {
+      "token": "کلاله",
+      "count": 1
+    },
+    {
+      "token": "استقلالی‌ها",
+      "count": 1
+    },
+    {
+      "token": "تکنسین‌های",
+      "count": 1
+    },
+    {
+      "token": "پرتم",
+      "count": 1
+    },
+    {
+      "token": "کلیوی",
+      "count": 1
+    },
+    {
+      "token": "مفتون",
+      "count": 1
+    },
+    {
+      "token": "چای‌های",
+      "count": 1
+    },
+    {
+      "token": "عن‌قریب",
+      "count": 1
+    },
+    {
+      "token": "روکشی",
+      "count": 1
+    },
+    {
+      "token": "نیزهٔ",
+      "count": 1
+    },
+    {
+      "token": "پرورانده",
+      "count": 1
+    },
+    {
+      "token": "ترک‌خوردهٔ",
+      "count": 1
+    },
+    {
+      "token": "آی‌سی",
+      "count": 1
+    },
+    {
+      "token": "حدیثی",
+      "count": 1
+    },
+    {
+      "token": "تجویدی",
+      "count": 1
+    },
+    {
+      "token": "دیدبانی",
+      "count": 1
+    },
+    {
+      "token": "استکتاب",
+      "count": 1
+    },
+    {
+      "token": "دادگاهی",
+      "count": 1
+    },
+    {
+      "token": "العلی",
+      "count": 1
+    },
+    {
+      "token": "شترسوار",
+      "count": 1
+    },
+    {
+      "token": "کارتونی",
+      "count": 1
+    },
+    {
+      "token": "مجلسی‌ها",
+      "count": 1
+    },
+    {
+      "token": "شیعی‌مذهب",
+      "count": 1
+    },
+    {
+      "token": "بدرنگ",
+      "count": 1
+    },
+    {
+      "token": "آهن‌ربای",
+      "count": 1
+    },
+    {
+      "token": "جمیعاً",
+      "count": 1
+    },
+    {
+      "token": "صدی",
+      "count": 1
+    },
+    {
+      "token": "بی‌آبی",
+      "count": 1
+    },
+    {
+      "token": "مذاهبشان",
+      "count": 1
+    },
+    {
+      "token": "قدرت‌طلبان",
+      "count": 1
+    },
+    {
+      "token": "حقیقت‌خواهان",
+      "count": 1
+    },
+    {
+      "token": "رعایت‌کنندگان",
+      "count": 1
+    },
+    {
+      "token": "آشکاری",
+      "count": 1
+    },
+    {
+      "token": "مکین",
+      "count": 1
+    },
+    {
+      "token": "A1C",
+      "count": 1
+    },
+    {
+      "token": "چابهاری",
+      "count": 1
+    },
+    {
+      "token": "نقاب‌هایی",
+      "count": 1
+    },
+    {
+      "token": "بی‌مهاری",
+      "count": 1
+    },
+    {
+      "token": "جزوه‌ها",
+      "count": 1
+    },
+    {
+      "token": "گوهای",
+      "count": 1
+    },
+    {
+      "token": "هنجارهای",
+      "count": 1
+    },
+    {
+      "token": "مسجدسلیمان",
+      "count": 1
+    },
+    {
+      "token": "1864",
+      "count": 1
+    },
+    {
+      "token": "کلرک",
+      "count": 1
+    },
+    {
+      "token": "ماکسول",
+      "count": 1
+    },
+    {
+      "token": "مادربورد",
+      "count": 1
+    },
+    {
+      "token": "گل‌اندود",
+      "count": 1
+    },
+    {
+      "token": "رامیرس",
+      "count": 1
+    },
+    {
+      "token": "کنده‌کاری‌ها",
+      "count": 1
+    },
+    {
+      "token": "هم‌سطح‌سازی",
+      "count": 1
+    },
+    {
+      "token": "رهگذرانی",
+      "count": 1
+    },
+    {
+      "token": "قاسم",
+      "count": 1
+    },
+    {
+      "token": "احترام‌ها",
+      "count": 1
+    },
+    {
+      "token": "متوجهٔ",
+      "count": 1
+    },
+    {
+      "token": "نامعمول",
+      "count": 1
+    },
+    {
+      "token": "موشک‌باران",
+      "count": 1
+    },
+    {
+      "token": "ترموپیل",
+      "count": 1
+    },
+    {
+      "token": "سانتریفیوژها",
+      "count": 1
+    },
+    {
+      "token": "عقایدم",
+      "count": 1
+    },
+    {
+      "token": "نمایشگاهی",
+      "count": 1
+    },
+    {
+      "token": "نثر",
+      "count": 1
+    },
+    {
+      "token": "به‌گزین",
+      "count": 1
+    },
+    {
+      "token": "خستگی‌ها",
+      "count": 1
+    },
+    {
+      "token": "جاروفروش",
+      "count": 1
+    },
+    {
+      "token": "اکسترود",
+      "count": 1
+    },
+    {
+      "token": "بولین",
+      "count": 1
+    },
+    {
+      "token": "آدینه",
+      "count": 1
+    },
+    {
+      "token": "خارک",
+      "count": 1
+    },
+    {
+      "token": "نیویورکی",
+      "count": 1
+    },
+    {
+      "token": "کنیزهای",
+      "count": 1
+    },
+    {
+      "token": "مانورها",
+      "count": 1
+    },
+    {
+      "token": "المعتز",
+      "count": 1
+    },
+    {
+      "token": "البدیع",
+      "count": 1
+    },
+    {
+      "token": "فشرده‌سازی",
+      "count": 1
+    },
+    {
+      "token": "بدری",
+      "count": 1
+    },
+    {
+      "token": "مکانیزم‌های",
+      "count": 1
+    },
+    {
+      "token": "ترسانندهٔ",
+      "count": 1
+    },
+    {
+      "token": "آز",
+      "count": 1
+    },
+    {
+      "token": "آزمندان",
+      "count": 1
+    },
+    {
+      "token": "براتی‌پور",
+      "count": 1
+    },
+    {
+      "token": "هزاره‌ای",
+      "count": 1
+    },
+    {
+      "token": "ملایان",
+      "count": 1
+    },
+    {
+      "token": "نیت‌کننده",
+      "count": 1
+    },
+    {
+      "token": "عمرهٔ",
+      "count": 1
+    },
+    {
+      "token": "کنندگان",
+      "count": 1
+    },
+    {
+      "token": "کم‌اطلاعی",
+      "count": 1
+    },
+    {
+      "token": "گرداب",
+      "count": 1
+    },
+    {
+      "token": "نمی‌خواند",
+      "count": 1
+    },
+    {
+      "token": "شکرآب",
+      "count": 1
+    },
+    {
+      "token": "شامه‌های",
+      "count": 1
+    },
+    {
+      "token": "موادیاب",
+      "count": 1
+    },
+    {
+      "token": "کلکسیونی",
+      "count": 1
+    },
+    {
+      "token": "ارسال‌شده",
+      "count": 1
+    },
+    {
+      "token": "118",
+      "count": 1
+    },
+    {
+      "token": "8:30",
+      "count": 1
+    },
+    {
+      "token": "بوتو",
+      "count": 1
+    },
+    {
+      "token": "نسل‌ها",
+      "count": 1
+    },
+    {
+      "token": "معالجهٔ",
+      "count": 1
+    },
+    {
+      "token": "دعانویس",
+      "count": 1
+    },
+    {
+      "token": "پرداخت‌کنندهٔ",
+      "count": 1
+    },
+    {
+      "token": "هالی",
+      "count": 1
+    },
+    {
+      "token": "تامسون",
+      "count": 1
+    },
+    {
+      "token": "گالیا",
+      "count": 1
+    },
+    {
+      "token": "دلربا",
+      "count": 1
+    },
+    {
+      "token": "متعهدی",
+      "count": 1
+    },
+    {
+      "token": "متعصبان",
+      "count": 1
+    },
+    {
+      "token": "رأی‌دهی",
+      "count": 1
+    },
+    {
+      "token": "ناظرین",
+      "count": 1
+    },
+    {
+      "token": "می‌بوسد",
+      "count": 1
+    },
+    {
+      "token": "چرتکوف",
+      "count": 1
+    },
+    {
+      "token": "سلطه‌جویی",
+      "count": 1
+    },
+    {
+      "token": "سوفیا",
+      "count": 1
+    },
+    {
+      "token": "ماوراء",
+      "count": 1
+    },
+    {
+      "token": "عین‌القضات",
+      "count": 1
+    },
+    {
+      "token": "شجاع‌الدین",
+      "count": 1
+    },
+    {
+      "token": "اردک",
+      "count": 1
+    },
+    {
+      "token": "غازها",
+      "count": 1
+    },
+    {
+      "token": "رادارهای",
+      "count": 1
+    },
+    {
+      "token": "ناوچهٔ",
+      "count": 1
+    },
+    {
+      "token": "استارک",
+      "count": 1
+    },
+    {
+      "token": "دقیقه‌ها",
+      "count": 1
+    },
+    {
+      "token": "نشنیدیم",
+      "count": 1
+    },
+    {
+      "token": "خریدیم",
+      "count": 1
+    },
+    {
+      "token": "ننشینیم",
+      "count": 1
+    },
+    {
+      "token": "دعایی",
+      "count": 1
+    },
+    {
+      "token": "زندیه",
+      "count": 1
+    },
+    {
+      "token": "عتیقه",
+      "count": 1
+    },
+    {
+      "token": "نگاره‌ها",
+      "count": 1
+    },
+    {
+      "token": "نشاطی",
+      "count": 1
+    },
+    {
+      "token": "غیراداری",
+      "count": 1
+    },
+    {
+      "token": "معتقدان",
+      "count": 1
+    },
+    {
+      "token": "هیروگلیف‌های",
+      "count": 1
+    },
+    {
+      "token": "دعوت‌گران",
+      "count": 1
+    },
+    {
+      "token": "الطائر",
+      "count": 1
+    },
+    {
+      "token": "هنرپیشگان",
+      "count": 1
+    },
+    {
+      "token": "شهباز",
+      "count": 1
+    },
+    {
+      "token": "فرانسیس",
+      "count": 1
+    },
+    {
+      "token": "بیکن",
+      "count": 1
+    },
+    {
+      "token": "لاس",
+      "count": 1
+    },
+    {
+      "token": "یساری",
+      "count": 1
+    },
+    {
+      "token": "بوهای",
+      "count": 1
+    },
+    {
+      "token": "می‌زداید",
+      "count": 1
+    },
+    {
+      "token": "آشوبی",
+      "count": 1
+    },
+    {
+      "token": "مردد",
+      "count": 1
+    },
+    {
+      "token": "بی‌اهمیتی",
+      "count": 1
+    },
+    {
+      "token": "افتخاراتی",
+      "count": 1
+    },
+    {
+      "token": "راحیل",
+      "count": 1
+    },
+    {
+      "token": "نازا",
+      "count": 1
+    },
+    {
+      "token": "گواش",
+      "count": 1
+    },
+    {
+      "token": "آموزگاران",
+      "count": 1
+    },
+    {
+      "token": "ملیلهٔ",
+      "count": 1
+    },
+    {
+      "token": "همافران",
+      "count": 1
+    },
+    {
+      "token": "یل",
+      "count": 1
+    },
+    {
+      "token": "نوشداروها",
+      "count": 1
+    },
+    {
+      "token": "دواخانه‌های",
+      "count": 1
+    },
+    {
+      "token": "قلمه‌ها",
+      "count": 1
+    },
+    {
+      "token": "می‌کارند",
+      "count": 1
+    },
+    {
+      "token": "قلمهٔ",
+      "count": 1
+    },
+    {
+      "token": "ریشه‌کرده",
+      "count": 1
+    },
+    {
+      "token": "گرگر",
+      "count": 1
+    },
+    {
+      "token": "توده‌های",
+      "count": 1
+    },
+    {
+      "token": "پره‌های",
+      "count": 1
+    },
+    {
+      "token": "گان",
+      "count": 1
+    },
+    {
+      "token": "جرئت",
+      "count": 1
+    },
+    {
+      "token": "سرآخر",
+      "count": 1
+    },
+    {
+      "token": "دره‌ای",
+      "count": 1
+    },
+    {
+      "token": "صحراهای",
+      "count": 1
+    },
+    {
+      "token": "کوچولوی",
+      "count": 1
+    },
+    {
+      "token": "فرمانبر",
+      "count": 1
+    },
+    {
+      "token": "بخشم",
+      "count": 1
+    },
+    {
+      "token": "کودکانهٔ",
+      "count": 1
+    },
+    {
+      "token": "هم‌فکر",
+      "count": 1
+    },
+    {
+      "token": "فلها",
+      "count": 1
+    },
+    {
+      "token": "امثالها",
+      "count": 1
+    },
+    {
+      "token": "فرامنطقه‌ای",
+      "count": 1
+    },
+    {
+      "token": "هدف‌ساز",
+      "count": 1
+    },
+    {
+      "token": "بدیهیات",
+      "count": 1
+    },
+    {
+      "token": "نبایدهای",
+      "count": 1
+    },
+    {
+      "token": "حوریان",
+      "count": 1
+    },
+    {
+      "token": "اورانگوتانی",
+      "count": 1
+    },
+    {
+      "token": "پره",
+      "count": 1
+    },
+    {
+      "token": "فوربز",
+      "count": 1
+    },
+    {
+      "token": "کندیم",
+      "count": 1
+    },
+    {
+      "token": "هانیهٔ",
+      "count": 1
+    },
+    {
+      "token": "زلزله‌شناسی",
+      "count": 1
+    },
+    {
+      "token": "ایزوتوپ‌های",
+      "count": 1
+    },
+    {
+      "token": "بور",
+      "count": 1
+    },
+    {
+      "token": "گوگرد",
+      "count": 1
+    },
+    {
+      "token": "عظمی",
+      "count": 1
+    },
+    {
+      "token": "محرمه",
+      "count": 1
+    },
+    {
+      "token": "730",
+      "count": 1
+    },
+    {
+      "token": "خوشمزه",
+      "count": 1
+    },
+    {
+      "token": "بزه",
+      "count": 1
+    },
+    {
+      "token": "اصولیان",
+      "count": 1
+    },
+    {
+      "token": "کوشش‌ها",
+      "count": 1
+    },
+    {
+      "token": "آشتون",
+      "count": 1
+    },
+    {
+      "token": "بی‌مسئولیت",
+      "count": 1
+    },
+    {
+      "token": "بردهای",
+      "count": 1
+    },
+    {
+      "token": "نقی",
+      "count": 1
+    },
+    {
+      "token": "سرگشاده",
+      "count": 1
+    },
+    {
+      "token": "آدم‌کش",
+      "count": 1
+    },
+    {
+      "token": "سیب‌ها",
+      "count": 1
+    },
+    {
+      "token": "پربارتر",
+      "count": 1
+    },
+    {
+      "token": "سیب‌های",
+      "count": 1
+    },
+    {
+      "token": "خوش‌رنگ",
+      "count": 1
+    },
+    {
+      "token": "محنت‌بار",
+      "count": 1
+    },
+    {
+      "token": "بگزار",
+      "count": 1
+    },
+    {
+      "token": "نزاعی",
+      "count": 1
+    },
+    {
+      "token": "دایرکتوری‌های",
+      "count": 1
+    },
+    {
+      "token": "رژگونه",
+      "count": 1
+    },
+    {
+      "token": "نیوشا",
+      "count": 1
+    },
+    {
+      "token": "ضیغمی",
+      "count": 1
+    },
+    {
+      "token": "دنباله‌دار",
+      "count": 1
+    },
+    {
+      "token": "طنزانگیزناک",
+      "count": 1
+    },
+    {
+      "token": "موافقت‌نامه‌ها",
+      "count": 1
+    },
+    {
+      "token": "نیامده‌ایم",
+      "count": 1
+    },
+    {
+      "token": "دارائی",
+      "count": 1
+    },
+    {
+      "token": "حاجی‌پور",
+      "count": 1
+    },
+    {
+      "token": "هم‌مصاف",
+      "count": 1
+    },
+    {
+      "token": "وعده‌",
+      "count": 1
+    },
+    {
+      "token": "دیروزی",
+      "count": 1
+    },
+    {
+      "token": "سوء‌استفاده",
+      "count": 1
+    },
+    {
+      "token": "شایعه‌پراکنی",
+      "count": 1
+    },
+    {
+      "token": "33440066",
+      "count": 1
+    },
+    {
+      "token": "سئوالی",
+      "count": 1
+    },
+    {
+      "token": "همه‌اش",
+      "count": 1
+    },
+    {
+      "token": "چکامه",
+      "count": 1
+    },
+    {
+      "token": "پالتوی",
+      "count": 1
+    },
+    {
+      "token": "چاوشی‌ها",
+      "count": 1
+    },
+    {
+      "token": "غذاخوری‌های",
+      "count": 1
+    },
+    {
+      "token": "کوردلانی",
+      "count": 1
+    },
+    {
+      "token": "مطیهٔ",
+      "count": 1
+    },
+    {
+      "token": "تیزرویی",
+      "count": 1
+    },
+    {
+      "token": "مرکبی",
+      "count": 1
+    },
+    {
+      "token": "قوموا",
+      "count": 1
+    },
+    {
+      "token": "عنی",
+      "count": 1
+    },
+    {
+      "token": "دیباج",
+      "count": 1
+    },
+    {
+      "token": "انصاریان",
+      "count": 1
+    },
+    {
+      "token": "ترابی",
+      "count": 1
+    },
+    {
+      "token": "نیاوران",
+      "count": 1
+    },
+    {
+      "token": "بقیةالله",
+      "count": 1
+    },
+    {
+      "token": "الاعظم",
+      "count": 1
+    },
+    {
+      "token": "العالمین",
+      "count": 1
+    },
+    {
+      "token": "الفدا",
+      "count": 1
+    },
+    {
+      "token": "بسامد",
+      "count": 1
+    },
+    {
+      "token": "لرزش‌های",
+      "count": 1
+    },
+    {
+      "token": "طاغوتی‌های",
+      "count": 1
+    },
+    {
+      "token": "غیرموجه",
+      "count": 1
+    },
+    {
+      "token": "پرز",
+      "count": 1
+    },
+    {
+      "token": "بویسک",
+      "count": 1
+    },
+    {
+      "token": "فرمایش‌های",
+      "count": 1
+    },
+    {
+      "token": "بنیادکار",
+      "count": 1
+    },
+    {
+      "token": "مسلسل",
+      "count": 1
+    },
+    {
+      "token": "دشمن‌های",
+      "count": 1
+    },
+    {
+      "token": "چاهشوری",
+      "count": 1
+    },
+    {
+      "token": "مراقبین",
+      "count": 1
+    },
+    {
+      "token": "قلم‌کاری",
+      "count": 1
+    },
+    {
+      "token": "کاراکتریستیک",
+      "count": 1
+    },
+    {
+      "token": "سوژه‌های",
+      "count": 1
+    },
+    {
+      "token": "ترازنامه",
+      "count": 1
+    },
+    {
+      "token": "پرندگانی",
+      "count": 1
+    },
+    {
+      "token": "کفچه‌نوک",
+      "count": 1
+    },
+    {
+      "token": "می‌اکرت",
+      "count": 1
+    },
+    {
+      "token": "کاکایی",
+      "count": 1
+    },
+    {
+      "token": "طشک",
+      "count": 1
+    },
+    {
+      "token": "پاکت‌هایی",
+      "count": 1
+    },
+    {
+      "token": "نوه‌های",
+      "count": 1
+    },
+    {
+      "token": "اعلامیه‌ها",
+      "count": 1
+    },
+    {
+      "token": "سرمایه‌پذیر",
+      "count": 1
+    },
+    {
+      "token": "حسینی‌نژاد",
+      "count": 1
+    },
+    {
+      "token": "ویولت",
+      "count": 1
+    },
+    {
+      "token": "اصواتی",
+      "count": 1
+    },
+    {
+      "token": "بزرگ‌نفس",
+      "count": 1
+    },
+    {
+      "token": "بلوچی",
+      "count": 1
+    },
+    {
+      "token": "گند",
+      "count": 1
+    },
+    {
+      "token": "تیوب",
+      "count": 1
+    },
+    {
+      "token": "پرمایه‌ای",
+      "count": 1
+    },
+    {
+      "token": "گنده‌",
+      "count": 1
+    },
+    {
+      "token": "زیان‌دیده",
+      "count": 1
+    },
+    {
+      "token": "آقاسی",
+      "count": 1
+    },
+    {
+      "token": "کوشیدند",
+      "count": 1
+    },
+    {
+      "token": "ادله",
+      "count": 1
+    },
+    {
+      "token": "برخاسته‌اند",
+      "count": 1
+    },
+    {
+      "token": "رادیوگرافی‌های",
+      "count": 1
+    },
+    {
+      "token": "بدنه‌سازی",
+      "count": 1
+    },
+    {
+      "token": "ورقه‌های",
+      "count": 1
+    },
+    {
+      "token": "فرم‌گرفته",
+      "count": 1
+    },
+    {
+      "token": "الکترودهای",
+      "count": 1
+    },
+    {
+      "token": "ضخیم‌تر",
+      "count": 1
+    },
+    {
+      "token": "چشم‌زننده",
+      "count": 1
+    },
+    {
+      "token": "ابوحمزه",
+      "count": 1
+    },
+    {
+      "token": "بمالیم",
+      "count": 1
+    },
+    {
+      "token": "وتوی",
+      "count": 1
+    },
+    {
+      "token": "بیسیت",
+      "count": 1
+    },
+    {
+      "token": "گزینش‌گری",
+      "count": 1
+    },
+    {
+      "token": "وابسته‌های",
+      "count": 1
+    },
+    {
+      "token": "پوزخندهای",
+      "count": 1
+    },
+    {
+      "token": "سعدی‌نامه",
+      "count": 1
+    },
+    {
+      "token": "بیدی",
+      "count": 1
+    },
+    {
+      "token": "مدافعین",
+      "count": 1
+    },
+    {
+      "token": "ثور",
+      "count": 1
+    },
+    {
+      "token": "ردایی",
+      "count": 1
+    },
+    {
+      "token": "شرعیت",
+      "count": 1
+    },
+    {
+      "token": "دنیازدهٔ",
+      "count": 1
+    },
+    {
+      "token": "نخجوانی‌ها",
+      "count": 1
+    },
+    {
+      "token": "شیعه‌",
+      "count": 1
+    },
+    {
+      "token": "مجابی",
+      "count": 1
+    },
+    {
+      "token": "مارهایی",
+      "count": 1
+    },
+    {
+      "token": "کتف‌های",
+      "count": 1
+    },
+    {
+      "token": "نمی‌داشتید",
+      "count": 1
+    },
+    {
+      "token": "اسکایپ",
+      "count": 1
+    },
+    {
+      "token": "عادل‌ترین",
+      "count": 1
+    },
+    {
+      "token": "باتقواترین",
+      "count": 1
+    },
+    {
+      "token": "الهی‌ترین",
+      "count": 1
+    },
+    {
+      "token": "مقرراتی",
+      "count": 1
+    },
+    {
+      "token": "زامبی",
+      "count": 1
+    },
+    {
+      "token": "بنی‌عبد",
+      "count": 1
+    },
+    {
+      "token": "بنومغیره",
+      "count": 1
+    },
+    {
+      "token": "نتی",
+      "count": 1
+    },
+    {
+      "token": "دامنه‌داری",
+      "count": 1
+    },
+    {
+      "token": "پریروز",
+      "count": 1
+    },
+    {
+      "token": "مسئله‌های",
+      "count": 1
+    },
+    {
+      "token": "ذلک",
+      "count": 1
+    },
+    {
+      "token": "بی‌کفایت",
+      "count": 1
+    },
+    {
+      "token": "بلاگش",
+      "count": 1
+    },
+    {
+      "token": "مه‌آبادی",
+      "count": 1
+    },
+    {
+      "token": "سرودهٔ",
+      "count": 1
+    },
+    {
+      "token": "حکیمیه",
+      "count": 1
+    },
+    {
+      "token": "زرگر",
+      "count": 1
+    },
+    {
+      "token": "راندن",
+      "count": 1
+    },
+    {
+      "token": "دلخوری",
+      "count": 1
+    },
+    {
+      "token": "109",
+      "count": 1
+    },
+    {
+      "token": "کوبنده‌ای",
+      "count": 1
+    },
+    {
+      "token": "یک‌یک",
+      "count": 1
+    },
+    {
+      "token": "پلاستیک‌هایی",
+      "count": 1
+    },
+    {
+      "token": "خوشوقت",
+      "count": 1
+    },
+    {
+      "token": "املای",
+      "count": 1
+    },
+    {
+      "token": "افشاری",
+      "count": 1
+    },
+    {
+      "token": "شاطر",
+      "count": 1
+    },
+    {
+      "token": "ابرازهای",
+      "count": 1
+    },
+    {
+      "token": "اندازند",
+      "count": 1
+    },
+    {
+      "token": "بازی‌ای",
+      "count": 1
+    },
+    {
+      "token": "بی‌هوشی",
+      "count": 1
+    },
+    {
+      "token": "آرمین",
+      "count": 1
+    },
+    {
+      "token": "گفته‌",
+      "count": 1
+    },
+    {
+      "token": "گسل‌های",
+      "count": 1
+    },
+    {
+      "token": "قالی‌کوه",
+      "count": 1
+    },
+    {
+      "token": "حوضه‌های",
+      "count": 1
+    },
+    {
+      "token": "رسوبی",
+      "count": 1
+    },
+    {
+      "token": "ادوار",
+      "count": 1
+    },
+    {
+      "token": "استرکسیون",
+      "count": 1
+    },
+    {
+      "token": "گرهٔ",
+      "count": 1
+    },
+    {
+      "token": "هسته‌ای‌",
+      "count": 1
+    },
+    {
+      "token": "بزرگنمایی",
+      "count": 1
+    },
+    {
+      "token": "چاوز",
+      "count": 1
+    },
+    {
+      "token": "تلویزیونی‌اش",
+      "count": 1
+    },
+    {
+      "token": "کتیبه‌های",
+      "count": 1
+    },
+    {
+      "token": "محتمل",
+      "count": 1
+    },
+    {
+      "token": "می‌گسترد",
+      "count": 1
+    },
+    {
+      "token": "فابیو",
+      "count": 1
+    },
+    {
+      "token": "کاپلو",
+      "count": 1
+    },
+    {
+      "token": "عطارد",
+      "count": 1
+    },
+    {
+      "token": "زلم",
+      "count": 1
+    },
+    {
+      "token": "زیمبو",
+      "count": 1
+    },
+    {
+      "token": "بلشویکی",
+      "count": 1
+    },
+    {
+      "token": "می‌نامد",
+      "count": 1
+    },
+    {
+      "token": "تمبک",
+      "count": 1
+    },
+    {
+      "token": "دین‌باوران",
+      "count": 1
+    },
+    {
+      "token": "عمامه‌های",
+      "count": 1
+    },
+    {
+      "token": "سمنگان",
+      "count": 1
+    },
+    {
+      "token": "ظلم‌های",
+      "count": 1
+    },
+    {
+      "token": "رواشده",
+      "count": 1
+    },
+    {
+      "token": "ابوالسرایا",
+      "count": 1
+    },
+    {
+      "token": "طباطبا",
+      "count": 1
+    },
+    {
+      "token": "تصادفاً",
+      "count": 1
+    },
+    {
+      "token": "راننده‌",
+      "count": 1
+    },
+    {
+      "token": "ترانزیتی",
+      "count": 1
+    },
+    {
+      "token": "1071",
+      "count": 1
+    },
+    {
+      "token": "پرلپه",
+      "count": 1
+    },
+    {
+      "token": "مازیلا",
+      "count": 1
+    },
+    {
+      "token": "شناسایی‌شده",
+      "count": 1
+    },
+    {
+      "token": "قاصدک‌ها",
+      "count": 1
+    },
+    {
+      "token": "پتر",
+      "count": 1
+    },
+    {
+      "token": "اشتورزنبرگر",
+      "count": 1
+    },
+    {
+      "token": "داروسازان",
+      "count": 1
+    },
+    {
+      "token": "شادا",
+      "count": 1
+    },
+    {
+      "token": "مشعر",
+      "count": 1
+    },
+    {
+      "token": "نسخه‌ها",
+      "count": 1
+    },
+    {
+      "token": "کریستنسن",
+      "count": 1
+    },
+    {
+      "token": "همایی",
+      "count": 1
+    },
+    {
+      "token": "میبدی",
+      "count": 1
+    },
+    {
+      "token": "انترناسیونال",
+      "count": 1
+    },
+    {
+      "token": "اکتسابی",
+      "count": 1
+    },
+    {
+      "token": "گریزگاه",
+      "count": 1
+    },
+    {
+      "token": "داداب",
+      "count": 1
+    },
+    {
+      "token": "ولنتاین",
+      "count": 1
+    },
+    {
+      "token": "نصیبین",
+      "count": 1
+    },
+    {
+      "token": "هورا",
+      "count": 1
+    },
+    {
+      "token": "کیفیتی",
+      "count": 1
+    },
+    {
+      "token": "حادث‌شده",
+      "count": 1
+    },
+    {
+      "token": "لازمهٔ",
+      "count": 1
+    },
+    {
+      "token": "متحیر",
+      "count": 1
+    },
+    {
+      "token": "CMD",
+      "count": 1
+    },
+    {
+      "token": "ضداخلاقی",
+      "count": 1
+    },
+    {
+      "token": "ساله‌های",
+      "count": 1
+    },
+    {
+      "token": "3-2",
+      "count": 1
+    },
+    {
+      "token": "نیوکاسل",
+      "count": 1
+    },
+    {
+      "token": "سالیانه",
+      "count": 1
+    },
+    {
+      "token": "خواهنددید",
+      "count": 1
+    },
+    {
+      "token": "فرقان",
+      "count": 1
+    },
+    {
+      "token": "10%",
+      "count": 1
+    },
+    {
+      "token": "معصومهٔ",
+      "count": 1
+    },
+    {
+      "token": "پهلوشکسته",
+      "count": 1
+    },
+    {
+      "token": "انور",
+      "count": 1
+    },
+    {
+      "token": "قویجثهٔ",
+      "count": 1
+    },
+    {
+      "token": "کندذهنی",
+      "count": 1
+    },
+    {
+      "token": "مربعی",
+      "count": 1
+    },
+    {
+      "token": "الخلیج",
+      "count": 1
+    },
+    {
+      "token": "دست‌جمعی",
+      "count": 1
+    },
+    {
+      "token": "هنگامه",
+      "count": 1
+    },
+    {
+      "token": "جوگیر",
+      "count": 1
+    },
+    {
+      "token": "سلطان‌زاده",
+      "count": 1
+    },
+    {
+      "token": "نخاعی",
+      "count": 1
+    },
+    {
+      "token": "اوغان‌های",
+      "count": 1
+    },
+    {
+      "token": "دخول",
+      "count": 1
+    },
+    {
+      "token": "سنهٔ",
+      "count": 1
+    },
+    {
+      "token": "ثالثه",
+      "count": 1
+    },
+    {
+      "token": "حارثی",
+      "count": 1
+    },
+    {
+      "token": "بکارت",
+      "count": 1
+    },
+    {
+      "token": "1329",
+      "count": 1
+    },
+    {
+      "token": "تئودوزیس",
+      "count": 1
+    },
+    {
+      "token": "Theodosios",
+      "count": 1
+    },
+    {
+      "token": "بی‌رنگی",
+      "count": 1
+    },
+    {
+      "token": "مصدر",
+      "count": 1
+    },
+    {
+      "token": "جانمازی",
+      "count": 1
+    },
+    {
+      "token": "یعقوبی",
+      "count": 1
+    },
+    {
+      "token": "عهدین",
+      "count": 1
+    },
+    {
+      "token": "اناجیل",
+      "count": 1
+    },
+    {
+      "token": "بافضیلت‌تر",
+      "count": 1
+    },
+    {
+      "token": "پودیت",
+      "count": 1
+    },
+    {
+      "token": "ایدرو",
+      "count": 1
+    },
+    {
+      "token": "سهو",
+      "count": 1
+    },
+    {
+      "token": "کرکوک",
+      "count": 1
+    },
+    {
+      "token": "راسب",
+      "count": 1
+    },
+    {
+      "token": "صیحانی",
+      "count": 1
+    },
+    {
+      "token": "بازآمدند",
+      "count": 1
+    },
+    {
+      "token": "همسایه‌ای",
+      "count": 1
+    },
+    {
+      "token": "نیروهایی",
+      "count": 1
+    },
+    {
+      "token": "حاکمیت‌",
+      "count": 1
+    },
+    {
+      "token": "الاغی",
+      "count": 1
+    },
+    {
+      "token": "کشته‌ای",
+      "count": 1
+    },
+    {
+      "token": "همبازی‌",
+      "count": 1
+    },
+    {
+      "token": "مورات",
+      "count": 1
+    },
+    {
+      "token": "بچه‌گانه‌اش",
+      "count": 1
+    },
+    {
+      "token": "سه‌گوشی",
+      "count": 1
+    },
+    {
+      "token": "تزیئن",
+      "count": 1
+    },
+    {
+      "token": "نگاشت",
+      "count": 1
+    },
+    {
+      "token": "غیرخطی",
+      "count": 1
+    },
+    {
+      "token": "سیدحسن",
+      "count": 1
+    },
+    {
+      "token": "سخت‌کاری‌شده",
+      "count": 1
+    },
+    {
+      "token": "مکعب‌شکل",
+      "count": 1
+    },
+    {
+      "token": "تارنمای",
+      "count": 1
+    },
+    {
+      "token": "علی‌اف",
+      "count": 1
+    },
+    {
+      "token": "بنگور",
+      "count": 1
+    },
+    {
+      "token": "عدلیه",
+      "count": 1
+    },
+    {
+      "token": "نظام‌نامه",
+      "count": 1
+    },
+    {
+      "token": "لینک‌های",
+      "count": 1
+    },
+    {
+      "token": "توییتر",
+      "count": 1
+    },
+    {
+      "token": "سرحدی",
+      "count": 1
+    },
+    {
+      "token": "البشری",
+      "count": 1
+    },
+    {
+      "token": "موقعیت‌ها",
+      "count": 1
+    },
+    {
+      "token": "شدهای",
+      "count": 1
+    },
+    {
+      "token": "درون‌کاوی",
+      "count": 1
+    },
+    {
+      "token": "واکاوی",
+      "count": 1
+    },
+    {
+      "token": "وکالتی",
+      "count": 1
+    },
+    {
+      "token": "محدودسازی",
+      "count": 1
+    },
+    {
+      "token": "جنگ‌افروزان",
+      "count": 1
+    },
+    {
+      "token": "نهروانی",
+      "count": 1
+    },
+    {
+      "token": "آراسپ",
+      "count": 1
+    },
+    {
+      "token": "پانته‌آ",
+      "count": 1
+    },
+    {
+      "token": "دادکان",
+      "count": 1
+    },
+    {
+      "token": "آنتولوژیک",
+      "count": 1
+    },
+    {
+      "token": "خوش‌محضر",
+      "count": 1
+    },
+    {
+      "token": "شیرین‌زبان",
+      "count": 1
+    },
+    {
+      "token": "آندروید",
+      "count": 1
+    },
+    {
+      "token": "دردانهٔ",
+      "count": 1
+    },
+    {
+      "token": "جاه‌پرست",
+      "count": 1
+    },
+    {
+      "token": "جاه",
+      "count": 1
+    },
+    {
+      "token": "جماعت‌ها",
+      "count": 1
+    },
+    {
+      "token": "فائق",
+      "count": 1
+    },
+    {
+      "token": "بیاندیشد",
+      "count": 1
+    },
+    {
+      "token": "سواره‌نظام‌هایی",
+      "count": 1
+    },
+    {
+      "token": "کمانداران",
+      "count": 1
+    },
+    {
+      "token": "سواره‌نظام",
+      "count": 1
+    },
+    {
+      "token": "گردابی",
+      "count": 1
+    },
+    {
+      "token": "دولت‌هایی",
+      "count": 1
+    },
+    {
+      "token": "سکولاریسم",
+      "count": 1
+    },
+    {
+      "token": "یکسر",
+      "count": 1
+    },
+    {
+      "token": "همان‌ها",
+      "count": 1
+    },
+    {
+      "token": "خبیث",
+      "count": 1
+    },
+    {
+      "token": "قسی‌القلب",
+      "count": 1
+    },
+    {
+      "token": "برومند",
+      "count": 1
+    },
+    {
+      "token": "پارس‌آباد",
+      "count": 1
+    },
+    {
+      "token": "بیله‌سوار",
+      "count": 1
+    },
+    {
+      "token": "Severo",
+      "count": 1
+    },
+    {
+      "token": "Ochoa",
+      "count": 1
+    },
+    {
+      "token": "1959",
+      "count": 1
+    },
+    {
+      "token": "مشترکاً",
+      "count": 1
+    },
+    {
+      "token": "Arthur",
+      "count": 1
+    },
+    {
+      "token": "Kornberg",
+      "count": 1
+    },
+    {
+      "token": "آنزیمی",
+      "count": 1
+    },
+    {
+      "token": "RNA",
+      "count": 1
+    },
+    {
+      "token": "563",
+      "count": 1
+    },
+    {
+      "token": "پورشه",
+      "count": 1
+    },
+    {
+      "token": "غشا",
+      "count": 1
+    },
+    {
+      "token": "پلاسمایی",
+      "count": 1
+    },
+    {
+      "token": "i20",
+      "count": 1
+    },
+    {
+      "token": "نسیم‌های",
+      "count": 1
+    },
+    {
+      "token": "بازوبندهای",
+      "count": 1
+    },
+    {
+      "token": "نوکجوب",
+      "count": 1
+    },
+    {
+      "token": "Fas",
+      "count": 1
+    },
+    {
+      "token": "نهال‌ها",
+      "count": 1
+    },
+    {
+      "token": "لووتیروکسین",
+      "count": 1
+    },
+    {
+      "token": "سرویراستاری",
+      "count": 1
+    },
+    {
+      "token": "ضالهٔ",
+      "count": 1
+    },
+    {
+      "token": "سخت‌پوست",
+      "count": 1
+    },
+    {
+      "token": "کارخانه‌ای",
+      "count": 1
+    },
+    {
+      "token": "می‌نوشیم",
+      "count": 1
+    },
+    {
+      "token": "مدخل‌یابی",
+      "count": 1
+    },
+    {
+      "token": "برگزیدن",
+      "count": 1
+    },
+    {
+      "token": "864",
+      "count": 1
+    },
+    {
+      "token": "اعظمی",
+      "count": 1
+    },
+    {
+      "token": "پسماندهای",
+      "count": 1
+    },
+    {
+      "token": "جوش‌شیرین",
+      "count": 1
+    },
+    {
+      "token": "حکیمان",
+      "count": 1
+    },
+    {
+      "token": "جباران",
+      "count": 1
+    },
+    {
+      "token": "فروروند",
+      "count": 1
+    },
+    {
+      "token": "مشکل‌تر",
+      "count": 1
+    },
+    {
+      "token": "لودر",
+      "count": 1
+    },
+    {
+      "token": "بولدوزرهای",
+      "count": 1
+    },
+    {
+      "token": "افتراق‌ها",
+      "count": 1
+    },
+    {
+      "token": "بی‌تدبیری",
+      "count": 1
+    },
+    {
+      "token": "بی‌منطقی",
+      "count": 1
+    },
+    {
+      "token": "روزنامه‌نگارهای",
+      "count": 1
+    },
+    {
+      "token": "برگه‌های",
+      "count": 1
+    },
+    {
+      "token": "مونوریل",
+      "count": 1
+    },
+    {
+      "token": "هزینه‌ای",
+      "count": 1
+    },
+    {
+      "token": "مأکولات",
+      "count": 1
+    },
+    {
+      "token": "بهره‌ای",
+      "count": 1
+    },
+    {
+      "token": "مادام",
+      "count": 1
+    },
+    {
+      "token": "شیخی",
+      "count": 1
+    },
+    {
+      "token": "اجاقلو",
+      "count": 1
+    },
+    {
+      "token": "اسلامشهر",
+      "count": 1
+    },
+    {
+      "token": "بخشیم",
+      "count": 1
+    },
+    {
+      "token": "خودبه‌خودی",
+      "count": 1
+    },
+    {
+      "token": "یون‌ها",
+      "count": 1
+    },
+    {
+      "token": "ولت",
+      "count": 1
+    },
+    {
+      "token": "پرمحتوا",
+      "count": 1
+    },
+    {
+      "token": "PS",
+      "count": 1
+    },
+    {
+      "token": "Jailbreak",
+      "count": 1
+    },
+    {
+      "token": "آماندا",
+      "count": 1
+    },
+    {
+      "token": "لانگ",
+      "count": 1
+    },
+    {
+      "token": "باتم",
+      "count": 1
+    },
+    {
+      "token": "نشوی",
+      "count": 1
+    },
+    {
+      "token": "کمیک‌استریپ‌ها",
+      "count": 1
+    },
+    {
+      "token": "راشدین",
+      "count": 1
+    },
+    {
+      "token": "آی‌پی",
+      "count": 1
+    },
+    {
+      "token": "امواجی",
+      "count": 1
+    },
+    {
+      "token": "فرم‌کاری",
+      "count": 1
+    },
+    {
+      "token": "ممهور",
+      "count": 1
+    },
+    {
+      "token": "مدائن",
+      "count": 1
+    },
+    {
+      "token": "نازی‌آباد",
+      "count": 1
+    },
+    {
+      "token": "برداشته‌اند",
+      "count": 1
+    },
+    {
+      "token": "رژ",
+      "count": 1
+    },
+    {
+      "token": "11.6",
+      "count": 1
+    },
+    {
+      "token": "می‌فروشند",
+      "count": 1
+    },
+    {
+      "token": "ظاهرسازی",
+      "count": 1
+    },
+    {
+      "token": "اغراض",
+      "count": 1
+    },
+    {
+      "token": "ایثارکنندهٔ",
+      "count": 1
+    },
+    {
+      "token": "اوون",
+      "count": 1
+    },
+    {
+      "token": "فردیناند",
+      "count": 1
+    },
+    {
+      "token": "1353",
+      "count": 1
+    },
+    {
+      "token": "اشا",
+      "count": 1
+    },
+    {
+      "token": "حساس‌ترین",
+      "count": 1
+    },
+    {
+      "token": "پدرانی",
+      "count": 1
+    },
+    {
+      "token": "شرمندهٔ",
+      "count": 1
+    },
+    {
+      "token": "تنگسیر",
+      "count": 1
+    },
+    {
+      "token": "جانستان",
+      "count": 1
+    },
+    {
+      "token": "جان‌ستان",
+      "count": 1
+    },
+    {
+      "token": "آسیب‌هایی",
+      "count": 1
+    },
+    {
+      "token": "سخت‌سری",
+      "count": 1
+    },
+    {
+      "token": "اکمال",
+      "count": 1
+    },
+    {
+      "token": "بلک",
+      "count": 1
+    },
+    {
+      "token": "متال",
+      "count": 1
+    },
+    {
+      "token": "اسکاندیناوی",
+      "count": 1
+    },
+    {
+      "token": "نبردهای",
+      "count": 1
+    },
+    {
+      "token": "پیش‌آمدهای",
+      "count": 1
+    },
+    {
+      "token": "ادبیاتی",
+      "count": 1
+    },
+    {
+      "token": "شهرک‌نشینان",
+      "count": 1
+    }
+  ]
+}

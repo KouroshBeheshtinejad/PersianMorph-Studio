@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#10131c">
+	<title>PersianMorph Studio | Persian POS laboratory</title>
+	<style>
+		:root {
+			color-scheme: dark;
+			--ink: #e8eaf2;
+			--muted: #9299ac;
+			--faint: #697184;
+			--bg: #10131c;
+			--panel: #171b27;
+			--panel-2: #1d2230;
+			--line: #2b3141;
+			--violet: #9a8cff;
+			--cyan: #66d8d1;
+			--green: #84d3a0;
+			--amber: #e9bd73;
+			--red: #ef8e91;
+			--radius: 7px;
+			--font: "Aptos", "Segoe UI", "Tahoma", sans-serif;
+		}
+		* { box-sizing: border-box; }
+		body { margin: 0; min-height: 100vh; color: var(--ink); background: radial-gradient(ellipse at 68% -12%, #25243b 0, transparent 38%), var(--bg); font: 14px/1.5 var(--font); }
+		button, select, textarea, input { color: inherit; font: inherit; }
+		button { cursor: pointer; }
+		.shell { display: grid; grid-template-columns: 226px minmax(0, 1fr); min-height: 100vh; }
+		.rail { position: sticky; top: 0; display: flex; flex-direction: column; height: 100vh; padding: 21px 14px 15px; border-right: 1px solid var(--line); background: #12151f; }
+		.brand { display: flex; align-items: center; gap: 11px; padding: 0 8px 24px; }
+		.brand-mark { display: grid; width: 35px; height: 35px; place-items: center; border: 1px solid #6b60a8; border-radius: 9px; color: #d7ceff; background: linear-gradient(145deg, #393253, #222637); font-size: 15px; font-weight: 700; }
+		.brand-name { font-size: 14px; font-weight: 700; letter-spacing: .3px; }
+		.brand-sub { color: var(--muted); font-size: 10px; }
+		.rail-label { padding: 10px 10px 7px; color: var(--faint); font-size: 10px; font-weight: 700; text-transform: uppercase; }
+		.nav { display: grid; gap: 4px; }
+		.nav-item { display: flex; align-items: center; gap: 11px; width: 100%; padding: 10px 11px; border: 1px solid transparent; border-radius: 6px; color: #aeb4c3; background: transparent; text-align: left; transition: background .16s ease, color .16s ease; }
+		.nav-item:hover { color: var(--ink); background: #1a1f2c; }
+		.nav-item.active { border-color: #3a3554; color: #e5e0ff; background: #242238; }
+		.nav-icon { display: grid; width: 19px; place-items: center; color: var(--cyan); font-size: 15px; }
+		.rail-bottom { margin-top: auto; padding: 12px 9px 0; border-top: 1px solid var(--line); }
+		.local-state { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; }
+		.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px #84d3a055; }
+		.rail-footnote { margin-top: 8px; color: var(--faint); font-size: 10px; }
+		.main { min-width: 0; }
+		.topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 66px; padding: 0 30px; border-bottom: 1px solid var(--line); background: #11141dc9; }
+		.crumb { color: var(--muted); font-size: 12px; }
+		.crumb strong { color: var(--ink); font-weight: 600; }
+		.top-meta { display: flex; align-items: center; gap: 16px; color: var(--muted); font-size: 11px; }
+		.source-chip { padding: 5px 8px; border: 1px solid #36515a; border-radius: 4px; color: #9ce5df; background: #18262b; font-size: 10px; }
+		.content { width: min(1380px, 100%); margin: 0 auto; padding: 26px 30px 60px; }
+		.page { display: none; animation: arrive .22s ease-out; }
+		.page.active { display: block; }
+		@keyframes arrive { from { opacity: .4; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+		.page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 21px; }
+		.eyebrow { margin-bottom: 5px; color: var(--cyan); font-size: 10px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
+		h1 { margin: 0; font-size: 23px; font-weight: 650; letter-spacing: 0; }
+		.subtitle { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+		.panel { border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, #1a1e2a, #171b26); }
+		.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+		.panel-title { margin: 0; font-size: 12px; font-weight: 650; }
+		.panel-body { padding: 16px; }
+		.toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+		.field { display: grid; gap: 5px; min-width: 160px; }
+		.field label { color: var(--muted); font-size: 10px; }
+		select, input[type="search"], textarea { outline: none; border: 1px solid #353b4b; border-radius: 5px; background: #121620; }
+		select, input[type="search"] { height: 34px; padding: 0 10px; }
+		select:focus, input:focus, textarea:focus { border-color: #7466b4; box-shadow: 0 0 0 2px #7466b422; }
+		.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 34px; padding: 0 12px; border: 1px solid #4a426f; border-radius: 5px; color: #e3deff; background: #302b48; font-size: 11px; font-weight: 600; }
+		.btn:hover { background: #3c355a; }
+		.btn.secondary { border-color: #3a4050; color: #c2c7d4; background: #202532; }
+		.btn.secondary:hover { background: #2a3040; }
+		.btn:disabled { cursor: not-allowed; opacity: .5; }
+		.btn-icon { min-width: 34px; padding: 0 8px; }
+		.studio-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(265px, .8fr); gap: 14px; align-items: start; }
+		.studio-main { display: grid; gap: 14px; min-width: 0; }
+		.input-area { display: grid; gap: 12px; }
+		.input-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+		.input-topline span { color: var(--muted); font-size: 10px; }
+		textarea { width: 100%; min-height: 104px; resize: vertical; padding: 13px 15px; color: #f0edf8; font: 19px/1.9 "Tahoma", var(--font); }
+		textarea[dir="rtl"] { text-align: right; }
+		.actions-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+		.action-group { display: flex; flex-wrap: wrap; gap: 7px; }
+		.tiny-note { color: var(--faint); font-size: 10px; }
+		.message { min-height: 18px; color: var(--amber); font-size: 11px; }
+		.annotation-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+		.pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px solid #343a49; border-radius: 4px; color: #b6bdcc; font-size: 10px; }
+		.pill.gold { border-color: #71592f; color: #f0ce8e; background: #332a1b; }
+		.pill.pred { border-color: #376b68; color: #93e2dc; background: #1a2c2d; }
+		.token-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 95px; padding: 17px; border: 1px dashed #373d4d; border-radius: 5px; background: #121620; }
+		.token-unit { display: inline-grid; justify-items: center; gap: 4px; min-width: 48px; padding: 5px 6px; border: 1px solid transparent; border-radius: 5px; background: transparent; }
+		.token-unit:hover, .token-unit.selected { border-color: #60558d; background: #28243a; }
+		.token-word { color: #f1eff8; font: 17px/1.4 "Tahoma", var(--font); }
+		.upos-tag { padding: 2px 6px; border-radius: 3px; color: #12141b; font-size: 9px; font-weight: 700; direction: ltr; }
+		.tag-NOUN { background: #8ed3c1; }.tag-VERB { background: #f0a27d; }.tag-ADJ { background: #b8a2ef; }.tag-ADV { background: #f0cb78; }.tag-PRON { background: #85b7e5; }.tag-DET { background: #e79dc1; }.tag-ADP { background: #c0c6d6; }.tag-AUX { background: #82d6df; }.tag-CCONJ,.tag-SCONJ { background: #b4c77c; }.tag-PUNCT { background: #747d90; color: #f3f5fa; }.tag-NUM { background: #e7af6e; }.tag-PART { background: #d29ddc; }.tag-INTJ { background: #ed8e8e; }.tag-PROPN { background: #80c4a0; }.tag-SYM,.tag-X { background: #9ba2b2; }
+		.inspector { position: sticky; top: 18px; }
+		.inspect-empty { display: grid; min-height: 190px; place-items: center; color: var(--faint); text-align: center; font-size: 11px; }
+		.inspect-word { margin-bottom: 3px; color: #fff; font: 24px "Tahoma", var(--font); }
+		.inspect-translation { color: var(--muted); font-size: 10px; }
+		.inspect-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 12px; margin-top: 18px; }
+		.inspect-field { min-width: 0; }
+		.inspect-field dt { color: var(--faint); font-size: 9px; text-transform: uppercase; }
+		.inspect-field dd { margin: 2px 0 0; overflow-wrap: anywhere; color: #d7dae4; font-size: 11px; }
+		.token-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+		.token-table th { padding: 8px; color: var(--muted); font-size: 9px; font-weight: 600; text-align: left; text-transform: uppercase; }
+		.token-table td { padding: 8px; border-top: 1px solid #2a3040; color: #d1d5df; }
+		.token-table td[dir="rtl"] { font: 14px "Tahoma", var(--font); text-align: right; }
+		.table-wrap { overflow: auto; max-height: 340px; }
+		.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+		.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+		.stat { padding: 14px; border: 1px solid var(--line); border-radius: 6px; background: #171b26; }
+		.stat-label { color: var(--muted); font-size: 10px; }
+		.stat-value { margin-top: 6px; color: #f2f1f8; font-size: 21px; font-weight: 650; font-variant-numeric: tabular-nums; }
+		.stat-detail { margin-top: 3px; color: var(--faint); font-size: 10px; }
+		.data-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 14px; margin-top: 14px; }
+		.bar-list { display: grid; gap: 9px; }
+		.bar-row { display: grid; grid-template-columns: 76px minmax(45px, 1fr) 68px; align-items: center; gap: 9px; font-size: 10px; }
+		.bar-label { color: #c5cad6; }
+		.bar-track { height: 7px; overflow: hidden; border-radius: 3px; background: #2b3040; }
+		.bar-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, #8173cf, #64d4ce); }
+		.bar-value { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+		.search-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 13px; }
+		input[type="search"] { flex: 1; min-width: 180px; }
+		.tag-list { display: grid; gap: 8px; }
+		.tag-row { display: grid; grid-template-columns: 75px minmax(0,1fr) auto; align-items: center; gap: 13px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 5px; background: #171b26; }
+		.tag-name { font: 700 11px var(--font); direction: ltr; }
+		.tag-description { color: #c2c7d3; font-size: 11px; }
+		.tag-count { color: var(--muted); font-size: 10px; white-space: nowrap; }
+		.split-table { width: 100%; border-collapse: collapse; }
+		.split-table th,.split-table td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+		.split-table th { color: var(--muted); font-size: 9px; text-transform: uppercase; }
+		.split-table td { font-size: 11px; }
+		.example-list { display: grid; gap: 8px; max-height: 420px; overflow: auto; }
+		.example-row { width: 100%; padding: 11px; border: 1px solid var(--line); border-radius: 5px; background: #141822; text-align: left; }
+		.example-row:hover { border-color: #554c7c; background: #201e30; }
+		.example-text { display: block; color: #e5e3ec; font: 13px/1.9 "Tahoma", var(--font); text-align: right; }
+		.example-meta { display: flex; gap: 8px; margin-top: 5px; color: var(--muted); font-size: 9px; }
+		.status { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 9px; text-transform: uppercase; }
+		.status::before { width: 6px; height: 6px; border-radius: 50%; background: #778092; content: ""; }
+		.status.evaluated::before,.status.trained::before { background: var(--green); }
+		.status.not-trained::before { background: var(--amber); }
+		.metric-card { padding: 14px; border: 1px solid var(--line); border-radius: 6px; background: #171b26; }
+		.metric-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+		.metric-name { font-size: 12px; font-weight: 700; }
+		.metric-main { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 13px; }
+		.metric-number { font-size: 20px; font-weight: 650; font-variant-numeric: tabular-nums; }
+		.metric-caption { color: var(--muted); font-size: 9px; }
+		.confusion { display: grid; gap: 2px; overflow: auto; }
+		.confusion-row { display: grid; grid-auto-columns: minmax(36px, 1fr); grid-auto-flow: column; gap: 2px; }
+		.confusion-cell { min-width: 34px; min-height: 30px; padding: 3px; border: 0; color: #12141b; font-size: 9px; text-align: center; }
+		.confusion-cell.head { color: var(--muted); background: transparent; font-weight: 700; }
+		.confusion-cell.interactive:hover { outline: 1px solid #fff; }
+		.method-copy { max-width: 850px; color: #c6cbd7; font-size: 12px; line-height: 1.8; }
+		.method-copy h2 { margin: 22px 0 5px; color: #f0eef7; font-size: 14px; }
+		.method-copy code { color: #a8e7e1; font-family: Consolas, monospace; }
+		.callout { padding: 11px 13px; border-left: 2px solid var(--amber); color: #d8c8a9; background: #282318; font-size: 11px; }
+		.footer-note { margin-top: 18px; color: var(--faint); font-size: 10px; }
+		.mobile-menu { display: none; }
+		@media (max-width: 1050px) {
+			.shell { grid-template-columns: 195px minmax(0,1fr); }
+			.content { padding: 23px 20px 45px; }
+			.studio-layout { grid-template-columns: minmax(0,1.4fr) minmax(235px,.8fr); }
+		}
+		@media (max-width: 760px) {
+			.shell { display: block; }
+			.rail { position: fixed; z-index: 20; left: 0; top: 0; width: 245px; transform: translateX(-101%); transition: transform .2s ease; box-shadow: 18px 0 40px #0008; }
+			.rail.open { transform: translateX(0); }
+			.mobile-menu { display: inline-grid; width: 34px; height: 34px; place-items: center; border: 1px solid var(--line); border-radius: 5px; color: var(--cyan); background: var(--panel); }
+			.topbar { height: 58px; padding: 0 14px; }
+			.top-meta { gap: 8px; }
+			.top-meta .runtime-label { display: none; }
+			.content { padding: 20px 14px 36px; }
+			.studio-layout,.data-layout { grid-template-columns: 1fr; }
+			.inspector { position: static; }
+			.grid-2 { grid-template-columns: 1fr; }
+			.grid-3 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+			.page-heading { align-items: flex-start; }
+		}
+		@media (max-width: 430px) {
+			.page-heading { display: block; }
+			.toolbar .field { flex: 1; min-width: 135px; }
+			textarea { font-size: 17px; }
+			.grid-3 { grid-template-columns: 1fr 1fr; }
+			.tag-row { grid-template-columns: 60px minmax(0,1fr); }
+			.tag-count { grid-column: 2; }
+			.actions-row { align-items: flex-start; }
+			.action-group { width: 100%; }
+		}
+		@media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+	</style>
+</head>
+<body>
+	<div class="shell">
+		<aside class="rail" id="rail">
+			<div class="brand"><div class="brand-mark" aria-hidden="true">م</div><div><div class="brand-name">PersianMorph</div><div class="brand-sub">POS tagging laboratory</div></div></div>
+			<div class="rail-label">Research workspace</div>
+			<nav class="nav" aria-label="Main navigation">
+				<button class="nav-item active" data-page="studio"><span class="nav-icon">⌁</span>Tagging studio</button>
+				<button class="nav-item" data-page="upos"><span class="nav-icon">Aa</span>UPOS explorer</button>
+				<button class="nav-item" data-page="dataset"><span class="nav-icon">▤</span>Dataset explorer</button>
+				<button class="nav-item" data-page="evaluation"><span class="nav-icon">◫</span>Model evaluation</button>
+				<button class="nav-item" data-page="errors"><span class="nav-icon">⌕</span>Error analysis</button>
+				<button class="nav-item" data-page="method"><span class="nav-icon">∑</span>Methodology</button>
+			</nav>
+			<div class="rail-bottom"><div class="local-state"><span class="dot"></span><span id="local-state">Offline research data</span></div><div class="rail-footnote">UD Persian-PerDT · UPOS · local-first</div></div>
+		</aside>
+		<div class="main">
+			<header class="topbar">
+				<div style="display:flex;align-items:center;gap:11px"><button class="mobile-menu" id="menu-button" aria-label="Open navigation">☰</button><div class="crumb">PersianMorph Studio <span style="color:var(--faint)">/</span> <strong id="crumb-title">Tagging studio</strong></div></div>
+				<div class="top-meta"><span class="runtime-label">Research build</span><span class="source-chip" id="source-mode">OFFLINE DATA</span></div>
+			</header>
+			<main class="content">
+				<section class="page active" id="page-studio">
+					<div class="page-heading"><div><div class="eyebrow">Interactive annotation</div><h1>Tagging studio</h1><p class="subtitle">Inspect Persian word forms, UPOS labels, and model output in sentence context.</p></div><div class="annotation-meta" id="annotation-badges"></div></div>
+					<div class="studio-layout">
+						<div class="studio-main">
+							<section class="panel">
+								<div class="panel-head"><h2 class="panel-title">Sentence input</h2><span class="tiny-note" id="input-source">Corpus example</span></div>
+								<div class="panel-body input-area">
+									<div class="toolbar">
+										<div class="field" style="flex:1"><label for="example-select">Real PerDT example</label><select id="example-select"></select></div>
+										<div class="field"><label for="model-select">Model</label><select id="model-select"><option value="crf">CRF</option><option value="majority">Majority baseline</option><option value="transformer">Transformer</option></select></div>
+									</div>
+									<div class="input-topline"><span>Input sentence</span><span id="token-count">0 tokens</span></div>
+									<textarea id="sentence-input" dir="rtl" lang="fa" placeholder="یک جمله فارسی وارد کنید"></textarea>
+									<div class="actions-row"><div class="action-group"><button class="btn" id="analyze-button"><span>▶</span>Analyze with local model</button><button class="btn secondary" id="load-example">Load corpus annotation</button></div><span class="tiny-note">Live inference requires a trained local checkpoint.</span></div>
+									<div class="message" id="studio-message" role="status" aria-live="polite"></div>
+								</div>
+							</section>
+							<section class="panel">
+								<div class="panel-head"><h2 class="panel-title">Annotated sentence</h2><div class="annotation-meta"><span class="pill gold" id="annotation-mode">Gold · UD PerDT</span><span class="tiny-note" id="annotation-model"></span></div></div>
+								<div class="panel-body"><div class="token-flow" id="token-flow" dir="rtl" aria-label="Clickable annotated tokens"></div><p class="tiny-note" id="alignment-note" style="margin:10px 0 0">Select a token to inspect its annotation.</p></div>
+							</section>
+							<section class="panel">
+								<div class="panel-head"><h2 class="panel-title">Word-level table</h2><div class="action-group"><button class="btn secondary btn-icon" id="copy-button" title="Copy current annotation as JSON" aria-label="Copy annotation">⧉</button><button class="btn secondary" id="json-button">JSON export</button><button class="btn secondary" id="csv-button">CSV export</button></div></div>
+								<div class="table-wrap"><table class="token-table"><thead><tr><th>#</th><th>Surface</th><th>Normalized</th><th>UPOS</th><th>Source</th></tr></thead><tbody id="token-table-body"></tbody></table></div>
+							</section>
+						</div>
+						<aside class="panel inspector" id="inspector-panel"><div class="panel-head"><h2 class="panel-title">Token inspector</h2><span class="tiny-note" id="inspect-index">No token</span></div><div class="panel-body" id="inspector"><div class="inspect-empty">Choose an annotated word<br>to inspect its features.</div></div></aside>
+					</div>
+				</section>
+
+				<section class="page" id="page-upos">
+					<div class="page-heading"><div><div class="eyebrow">Label reference</div><h1>UPOS explorer</h1><p class="subtitle">Universal POS labels derived from the loaded PerDT corpus.</p></div></div>
+					<div class="grid-3" id="upos-stats"></div>
+					<div class="panel" style="margin-top:14px"><div class="panel-head"><h2 class="panel-title">Universal POS inventory</h2><span class="tiny-note">Official UPOS descriptions · corpus frequencies</span></div><div class="panel-body"><div class="search-row"><input type="search" id="upos-search" placeholder="Search labels, definitions, or examples" aria-label="Search UPOS inventory"></div><div class="tag-list" id="upos-list"></div></div></div>
+				</section>
+
+				<section class="page" id="page-dataset">
+					<div class="page-heading"><div><div class="eyebrow">Corpus audit</div><h1>Dataset explorer</h1><p class="subtitle">Statistics and examples calculated from the local official split files.</p></div></div>
+					<div class="grid-3" id="dataset-stats"></div>
+					<div class="data-layout"><section class="panel"><div class="panel-head"><h2 class="panel-title">Official split distribution</h2></div><div class="panel-body"><table class="split-table"><thead><tr><th>Split</th><th>Sentences</th><th>Words</th><th>UPOS labels</th></tr></thead><tbody id="split-table-body"></tbody></table><div class="footer-note" id="dataset-attribution"></div></div></section><section class="panel"><div class="panel-head"><h2 class="panel-title">Token frequency by UPOS</h2></div><div class="panel-body"><div class="bar-list" id="dataset-bars"></div></div></section></div>
+					<section class="panel" style="margin-top:14px"><div class="panel-head"><h2 class="panel-title">Corpus examples</h2><span class="tiny-note">Gold annotations · actual sentences</span></div><div class="panel-body"><div class="search-row"><input type="search" id="example-search" placeholder="Search Persian examples or token forms" aria-label="Search corpus examples"></div><div class="example-list" id="dataset-examples"></div></div></section>
+				</section>
+
+				<section class="page" id="page-evaluation">
+					<div class="page-heading"><div><div class="eyebrow">Held-out performance</div><h1>Model evaluation</h1><p class="subtitle">Only measured results on the official test split are shown. Unavailable scores stay unavailable.</p></div></div>
+					<div class="grid-3" id="model-cards"></div>
+					<div class="data-layout"><section class="panel"><div class="panel-head"><h2 class="panel-title">Per-class F1</h2><select id="metric-model-select" aria-label="Select evaluated model"></select></div><div class="panel-body"><div class="bar-list" id="f1-bars"></div><div id="f1-empty" class="tiny-note"></div></div></section><section class="panel"><div class="panel-head"><h2 class="panel-title">Runtime and evaluation</h2></div><div class="panel-body" id="runtime-summary"><span class="tiny-note">No evaluated model artifacts are available yet.</span></div></section></div>
+				</section>
+
+				<section class="page" id="page-errors">
+					<div class="page-heading"><div><div class="eyebrow">Prediction diagnostics</div><h1>Error analysis</h1><p class="subtitle">Explore genuine test-set confusions and the sentence context around them.</p></div></div>
+					<div class="grid-2"><section class="panel"><div class="panel-head"><h2 class="panel-title">Confusion matrix</h2><select id="error-model-select" aria-label="Select error model"></select></div><div class="panel-body"><div class="confusion" id="confusion-matrix"></div><div class="tiny-note" style="margin-top:10px">Rows: gold · columns: predicted. Select a nonzero cell to filter examples.</div></div></section><section class="panel"><div class="panel-head"><h2 class="panel-title">Confused examples</h2><input type="search" id="error-search" placeholder="Search token or context" aria-label="Search errors"></div><div class="panel-body"><div class="example-list" id="error-examples"></div></div></section></div>
+				</section>
+
+				<section class="page" id="page-method">
+					<div class="page-heading"><div><div class="eyebrow">Research protocol</div><h1>Methodology</h1><p class="subtitle">Definitions and implementation decisions for reproducible Persian POS tagging.</p></div></div>
+					<div class="panel"><div class="panel-body method-copy">
+						<h2>Part-of-speech tagging</h2><p>POS tagging assigns a grammatical category to each syntactic word using its form and sentence context. PersianMorph Studio predicts Universal Dependencies UPOS labels and keeps word-level alignment explicit.</p>
+						<h2>PerDT annotations</h2><p>The primary corpus is Universal Dependencies Persian-PerDT. Its CoNLL-U rows include surface form, lemma, UPOS, language-specific XPOS, morphological features, and dependency annotations. Multiword-token ranges and decimal empty nodes are retained in the parser but excluded from word-level POS sequences.</p>
+						<h2>Majority baseline</h2><p>The reference model predicts the most frequent UPOS label observed in the official training split for every input word. It establishes a deliberately simple lower benchmark.</p>
+						<h2>Conditional Random Field</h2><p>The CRF is a sequence model with current-word features, neighboring words, prefixes and suffixes, digit and length cues, and sentence boundary indicators. It models dependencies between adjacent labels. The implementation uses <code>sklearn-crfsuite</code>; its training command is explicit and is never run during application startup.</p>
+						<h2>Optional Transformer</h2><p>A Transformers token-classification configuration is provided separately. The intended source is ParsBERT, but model-card license and resource suitability must be checked before downloading weights. Word-to-subword alignment uses the first subword for supervision and masks continuation pieces; no Transformer weights are included or fetched by ordinary setup or tests.</p>
+						<h2>Persian normalization and alignment</h2><p>Normalization applies NFC, maps Arabic Yeh/Kaf variants to Persian forms, and converts Arabic and Persian digits to ASCII digits. ZWNJ, punctuation, and all other characters are preserved. Each input token keeps its original surface form and character offsets; normalization never changes token boundaries.</p>
+						<h2>Evaluation protocol</h2><p>Training uses only <code>train</code>. The official <code>dev</code> split is available for model selection. Final metrics and error examples are computed from <code>test</code>; this project does not tune on test data. Reported metrics include token accuracy, macro and per-class precision/recall/F1, confusion counts, sentence exact match, training time, and inference latency.</p>
+						<h2>Limitations</h2><p>Normalization is intentionally conservative and does not perform morphological segmentation. The regex tokenizer is suitable for the interactive baseline workflow but cannot replace corpus-specific segmentation conventions. A pretrained Transformer may tokenize subwords differently and remains unavailable unless explicitly installed and trained. Results depend on the exact upstream dataset revision recorded at download time.</p>
+						<div class="callout" style="margin-top:17px">Scientific status: corpus examples are gold annotations. Prediction metrics and scores are displayed only when produced by an evaluated checkpoint.</div>
+					</div></div>
+				</section>
+				<div class="footer-note">PersianMorph Studio · local research interface · no remote assets or online API calls</div>
+			</main>
+		</div>
+	</div>
+	<script id="embedded-data" type="application/json">__PERSIANMORPH_DATA__</script>
+	<script>
+		(() => {
+			"use strict";
+			const readData = () => {
+				try { return JSON.parse(document.getElementById("embedded-data").textContent); }
+				catch { return {}; }
+			};
+			const data = readData();
+			const dataset = data.dataset || {};
+			const examples = dataset.examples || [];
+			const tagCounts = dataset.tag_counts || {};
+			const modelData = data.models || [];
+			const UPOS = {
+				ADJ: "Adjective", ADP: "Adposition", ADV: "Adverb", AUX: "Auxiliary verb", CCONJ: "Coordinating conjunction",
+				DET: "Determiner", INTJ: "Interjection", NOUN: "Noun", NUM: "Numeral", PART: "Particle", PRON: "Pronoun",
+				PROPN: "Proper noun", PUNCT: "Punctuation", SCONJ: "Subordinating conjunction", SYM: "Symbol", VERB: "Verb", X: "Other"
+			};
+			const pages = { studio: "Tagging studio", upos: "UPOS explorer", dataset: "Dataset explorer", evaluation: "Model evaluation", errors: "Error analysis", method: "Methodology" };
+			const $ = (selector) => document.querySelector(selector);
+			let activeExample = null;
+			let currentTokens = [];
+			let selectedToken = -1;
+			let lastAnalysis = null;
+			let activeError = null;
+			const number = (value) => Number(value || 0).toLocaleString("en-US");
+			const escapeCsv = (value) => `"${String(value ?? "").replaceAll('"', '""')}"`;
+			const download = (name, content, type) => {
+				const url = URL.createObjectURL(new Blob([content], { type }));
+				const link = document.createElement("a"); link.href = url; link.download = name; link.click(); URL.revokeObjectURL(url);
+			};
+			const uposClass = (tag) => `tag-${String(tag || "X").replace(/[^A-Z]/g, "") || "X"}`;
+			const setPage = (name) => {
+				document.querySelectorAll(".page").forEach((page) => page.classList.toggle("active", page.id === `page-${name}`));
+				document.querySelectorAll(".nav-item").forEach((item) => item.classList.toggle("active", item.dataset.page === name));
+				$("#crumb-title").textContent = pages[name] || pages.studio;
+				$("#rail").classList.remove("open");
+			};
+			document.querySelectorAll(".nav-item").forEach((item) => item.addEventListener("click", () => setPage(item.dataset.page)));
+			$("#menu-button").addEventListener("click", () => $("#rail").classList.toggle("open"));
+
+			const availableModels = () => modelData.map((item) => ({ id: item.model_id, status: item.status || "NOT TRAINED", trained: ["TRAINED", "EVALUATED"].includes(item.status) || Boolean(item.metadata?.status === "TRAINED") }));
+			const updateModelSelects = async () => {
+				try {
+					if (location.protocol !== "file:") {
+						const response = await fetch("/api/models", { headers: { Accept: "application/json" } });
+						if (response.ok) {
+							const live = await response.json();
+							modelData.splice(0, modelData.length, ...(live.models || []));
+							$("#source-mode").textContent = "LOCAL API";
+							$("#local-state").textContent = "Local API reachable";
+						}
+					}
+				} catch { /* Offline data remains usable when the local API is absent. */ }
+				const labels = { majority: "Majority baseline", crf: "CRF", transformer: "Transformer" };
+				document.querySelectorAll("#model-select").forEach((select) => {
+					const current = select.value;
+					select.replaceChildren(...availableModels().map((model) => {
+						const option = document.createElement("option"); option.value = model.id; option.textContent = `${labels[model.id] || model.id} · ${model.status}`; return option;
+					}));
+					if ([...select.options].some((option) => option.value === current)) select.value = current;
+				});
+			};
+
+			const renderInspector = (index) => {
+				selectedToken = index;
+				document.querySelectorAll(".token-unit").forEach((button) => button.classList.toggle("selected", Number(button.dataset.index) === index));
+				const token = currentTokens[index];
+				if (!token) { $("#inspector").innerHTML = '<div class="inspect-empty">Choose an annotated word<br>to inspect its features.</div>'; $("#inspect-index").textContent = "No token"; return; }
+				$("#inspect-index").textContent = `Token ${index + 1}`;
+				const fields = [
+					["Surface form", token.surface || token.form], ["Normalized", token.normalized || token.form], ["Token index", index + 1],
+					["Predicted UPOS", token.predicted_upos || "Not predicted"], ["Gold UPOS", token.gold_upos || token.upos || "Not available"],
+					["Lemma", token.lemma || "Not available"], ["XPOS", token.xpos || "Not available"],
+					["FEATS", token.feats && Object.keys(token.feats).length ? Object.entries(token.feats).map(([key, value]) => `${key}=${value}`).join(" · ") : "Not available"],
+					["Model identifier", token.model_id || (token.upos ? "UD PerDT gold" : "Not available")], ["Prediction score", token.score == null ? "Not available" : token.score]
+				];
+				const container = document.createElement("div");
+				const word = document.createElement("div"); word.className = "inspect-word"; word.dir = "rtl"; word.textContent = token.surface || token.form || ""; container.append(word);
+				const norm = document.createElement("div"); norm.className = "inspect-translation"; norm.textContent = token.normalized || token.form || ""; container.append(norm);
+				const dl = document.createElement("dl"); dl.className = "inspect-grid";
+				fields.forEach(([label, value]) => { const wrapper = document.createElement("div"); wrapper.className = "inspect-field"; const dt = document.createElement("dt"); dt.textContent = label; const dd = document.createElement("dd"); dd.textContent = String(value); wrapper.append(dt, dd); dl.append(wrapper); });
+				container.append(dl); $("#inspector").replaceChildren(container);
+			};
+
+			const renderTokens = (tokens, source, modelId = null) => {
+				currentTokens = tokens; selectedToken = -1;
+				const flow = $("#token-flow"); flow.replaceChildren();
+				tokens.forEach((token, index) => {
+					const tag = token.predicted_upos || token.gold_upos || token.upos;
+					const button = document.createElement("button"); button.type = "button"; button.className = "token-unit"; button.dataset.index = index; button.setAttribute("aria-label", `${token.surface || token.form}, ${tag || "unlabeled"}`);
+					const word = document.createElement("span"); word.className = "token-word"; word.dir = "rtl"; word.textContent = token.surface || token.form || ""; button.append(word);
+					if (tag) { const badge = document.createElement("span"); badge.className = `upos-tag ${uposClass(tag)}`; badge.textContent = tag; button.append(badge); }
+					button.addEventListener("click", () => renderInspector(index)); flow.append(button);
+				});
+				$("#token-count").textContent = `${tokens.length} token${tokens.length === 1 ? "" : "s"}`;
+				$("#annotation-mode").className = `pill ${source === "live_prediction" ? "pred" : "gold"}`;
+				$("#annotation-mode").textContent = source === "live_prediction" ? "Prediction · local model" : "Gold · UD PerDT";
+				$("#annotation-model").textContent = modelId ? `Model: ${modelId}` : "Corpus annotation";
+				$("#alignment-note").textContent = source === "live_prediction" ? "Predictions aligned to original input-token offsets; confidence scores were not returned by this model." : "Gold labels shown from the official corpus; multiword-token and empty-node rows are excluded from this word sequence.";
+				$("#annotation-badges").innerHTML = `<span class="pill ${source === "live_prediction" ? "pred" : "gold"}">${source === "live_prediction" ? "LIVE PREDICTION" : "CORPUS GOLD"}</span>`;
+				const body = $("#token-table-body"); body.replaceChildren();
+				tokens.forEach((token, index) => {
+					const row = document.createElement("tr");
+					const values = [index + 1, token.surface || token.form, token.normalized || token.form, token.predicted_upos || token.gold_upos || token.upos || "—", source === "live_prediction" ? "Prediction" : "Gold"];
+					values.forEach((value, cellIndex) => { const cell = document.createElement("td"); cell.textContent = String(value); if (cellIndex === 1) cell.dir = "rtl"; row.append(cell); });
+					row.addEventListener("click", () => renderInspector(index)); body.append(row);
+				});
+				$("#inspector").innerHTML = '<div class="inspect-empty">Choose an annotated word<br>to inspect its features.</div>';
+				$("#inspect-index").textContent = "No token";
+			};
+
+			const chooseExample = (index) => {
+				activeExample = examples[index] || null;
+				if (!activeExample) return;
+				$("#sentence-input").value = activeExample.text || activeExample.tokens.map((token) => token.form).join(" ");
+				$("#input-source").textContent = `Corpus · ${activeExample.split} · ${activeExample.id || "sentence"}`;
+				$("#studio-message").textContent = "Gold annotation loaded from the local PerDT corpus.";
+				const tokens = activeExample.tokens.map((token, tokenIndex) => ({ ...token, surface: token.form, normalized: token.form, index: tokenIndex, gold_upos: token.upos, source: "gold" }));
+				lastAnalysis = { model_id: "UD PerDT gold", source: "gold_annotation", tokens };
+				renderTokens(tokens, "gold_annotation");
+			};
+
+			const populateExamples = () => {
+				const select = $("#example-select"); select.replaceChildren();
+				examples.forEach((example, index) => { const option = document.createElement("option"); option.value = index; option.textContent = `${example.split || "data"} · ${example.id || `sentence ${index + 1}`} · ${example.tokens.length} words`; select.append(option); });
+				select.addEventListener("change", () => chooseExample(Number(select.value)));
+				if (examples.length) chooseExample(0);
+				else { $("#studio-message").textContent = "No prepared corpus examples are embedded. Prepare data, then export the standalone page."; }
+			};
+
+			const analyzeLive = async () => {
+				const text = $("#sentence-input").value;
+				const modelId = $("#model-select").value;
+				if (!text.trim()) { $("#studio-message").textContent = "Enter a sentence or select a corpus example."; return; }
+				if (location.protocol === "file:") { $("#studio-message").textContent = "Live inference needs the local API. Corpus annotations remain available offline."; return; }
+				$("#analyze-button").disabled = true; $("#studio-message").textContent = "Requesting a local prediction…";
+				try {
+					const response = await fetch("/api/tag", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, model_id: modelId }) });
+					const payload = await response.json();
+					if (!response.ok) throw new Error(payload.detail?.message || payload.error?.message || "The selected model is unavailable.");
+					lastAnalysis = payload; activeExample = null;
+					const tokens = payload.tokens.map((token) => ({ ...token, model_id: payload.model_id }));
+					renderTokens(tokens, payload.source, payload.model_id);
+					$("#input-source").textContent = "User input · live result";
+					$("#studio-message").textContent = `${payload.tokens.length} aligned tokens · ${payload.latency_ms.toFixed(2)} ms · no confidence score available.`;
+				} catch (error) { $("#studio-message").textContent = error.message || "Local API unavailable. No prediction was created."; }
+				finally { $("#analyze-button").disabled = false; }
+			};
+			$("#analyze-button").addEventListener("click", analyzeLive);
+			$("#load-example").addEventListener("click", () => { const selected = Number($("#example-select").value); if (examples[selected]) chooseExample(selected); });
+			$("#sentence-input").addEventListener("input", () => { activeExample = null; lastAnalysis = null; $("#input-source").textContent = "User input · not annotated"; $("#studio-message").textContent = "Text changed. Analyze through the local API or load a real corpus annotation."; });
+			$("#copy-button").addEventListener("click", async () => { if (!lastAnalysis) { $("#studio-message").textContent = "There is no current annotation to copy."; return; } try { await navigator.clipboard.writeText(JSON.stringify(lastAnalysis, null, 2)); $("#studio-message").textContent = "Annotation JSON copied."; } catch { $("#studio-message").textContent = "Clipboard access is unavailable in this browser context."; } });
+			$("#json-button").addEventListener("click", () => { if (lastAnalysis) download("persianmorph-annotation.json", JSON.stringify(lastAnalysis, null, 2), "application/json"); });
+			$("#csv-button").addEventListener("click", () => { if (lastAnalysis) { const rows = [["index", "surface", "normalized", "predicted_upos", "gold_upos", "lemma", "xpos", "feats", "model_id"]]; currentTokens.forEach((token, index) => rows.push([index + 1, token.surface || token.form, token.normalized, token.predicted_upos || "", token.gold_upos || token.upos || "", token.lemma || "", token.xpos || "", JSON.stringify(token.feats || {}), token.model_id || lastAnalysis.model_id || ""])); download("persianmorph-annotation.csv", rows.map((row) => row.map(escapeCsv).join(",")).join("\r\n"), "text/csv;charset=utf-8"); } });
+
+			const renderStats = (target, items) => { const root = $(target); root.replaceChildren(); items.forEach(([label, value, detail]) => { const card = document.createElement("div"); card.className = "stat"; card.innerHTML = `<div class="stat-label"></div><div class="stat-value"></div><div class="stat-detail"></div>`; card.children[0].textContent = label; card.children[1].textContent = value; card.children[2].textContent = detail || ""; root.append(card); }); };
+			const renderBars = (target, rows, valueKey = "count") => {
+				const root = $(target); root.replaceChildren();
+				const max = Math.max(1, ...rows.map((row) => Number(row[valueKey] || 0)));
+				rows.forEach((row) => { const item = document.createElement("div"); item.className = "bar-row"; const label = document.createElement("span"); label.className = "bar-label"; label.textContent = row.label; const track = document.createElement("div"); track.className = "bar-track"; const fill = document.createElement("div"); fill.className = "bar-fill"; fill.style.width = `${Math.max(1, Number(row[valueKey] || 0) / max * 100)}%`; track.append(fill); const value = document.createElement("span"); value.className = "bar-value"; value.textContent = row.display ?? number(row[valueKey]); item.append(label, track, value); root.append(item); });
+			};
+			const tagExamples = (tag) => examples.flatMap((example) => example.tokens.filter((token) => token.upos === tag).map((token) => `${token.form} · ${example.id || example.split}`)).slice(0, 3);
+			const renderUpos = (query = "") => {
+				const inventory = dataset.tag_inventory || Object.keys(tagCounts).sort();
+				const list = $("#upos-list"); list.replaceChildren();
+				inventory.filter((tag) => `${tag} ${UPOS[tag] || ""} ${tagExamples(tag).join(" ")}`.toLowerCase().includes(query.toLowerCase())).forEach((tag) => {
+					const row = document.createElement("div"); row.className = "tag-row";
+					const code = document.createElement("span"); code.className = `tag-name upos-tag ${uposClass(tag)}`; code.textContent = tag;
+					const definition = document.createElement("div"); definition.className = "tag-description"; definition.textContent = `${UPOS[tag] || "Universal POS category"} · Examples: ${tagExamples(tag).join(", ") || "none in embedded examples"}`;
+					const count = document.createElement("span"); count.className = "tag-count"; count.textContent = `${number(tagCounts[tag])} tokens`;
+					row.append(code, definition, count); list.append(row);
+				});
+				renderStats("#upos-stats", [["UPOS labels", number(inventory.length), "Derived from loaded splits"], ["Annotated words", number(Object.values(tagCounts).reduce((sum, count) => sum + count, 0)), "Observed UPOS tokens"], ["Largest class", inventory.sort((a,b) => (tagCounts[b]||0) - (tagCounts[a]||0))[0] || "—", "By token frequency"]]);
+			};
+			$("#upos-search").addEventListener("input", (event) => renderUpos(event.target.value));
+
+			const renderDataset = (query = "") => {
+				const totals = dataset.totals || {};
+				renderStats("#dataset-stats", [["Sentences", number(totals.sentences), "Train + dev + test"], ["Words", number(totals.words), "Syntactic word rows"], ["UPOS labels", number(totals.upos_labels), "Dynamic inventory"]]);
+				const splits = dataset.splits || {}; const body = $("#split-table-body"); body.replaceChildren();
+				Object.entries(splits).forEach(([name, value]) => { const row = document.createElement("tr"); [name, number(value.sentences), number(value.words), String(Object.keys(value.tags || {}).length)].forEach((text) => { const cell = document.createElement("td"); cell.textContent = text; row.append(cell); }); body.append(row); });
+				const metadata = dataset.dataset || {}; $("#dataset-attribution").textContent = `${metadata.name || "UD Persian-PerDT"} · ${metadata.license || "CC BY-SA 4.0"} · ${metadata.source || "Official source"} · Revision: ${metadata.revision || "not recorded for pre-existing local files"}`;
+				renderBars("#dataset-bars", Object.entries(tagCounts).map(([label, count]) => ({ label, count })).sort((a,b) => b.count - a.count).slice(0, 12));
+				const root = $("#dataset-examples"); root.replaceChildren();
+				examples.filter((example) => `${example.text} ${example.id} ${example.split} ${example.tokens.map((token) => token.form).join(" ")}`.toLowerCase().includes(query.toLowerCase())).slice(0, 35).forEach((example) => {
+					const button = document.createElement("button"); button.className = "example-row"; button.type = "button";
+					const sentence = document.createElement("span"); sentence.className = "example-text"; sentence.dir = "rtl"; sentence.textContent = example.text;
+					const meta = document.createElement("span"); meta.className = "example-meta"; meta.textContent = `${example.split} · ${example.id || "sentence"} · ${example.tokens.length} words · gold`;
+					button.append(sentence, meta); button.addEventListener("click", () => { const index = examples.indexOf(example); $("#example-select").value = String(index); chooseExample(index); setPage("studio"); }); root.append(button);
+				});
+			};
+			$("#example-search").addEventListener("input", (event) => renderDataset(event.target.value));
+
+			const evaluatedModels = () => modelData.filter((model) => model.metrics && model.metrics.status === "EVALUATED");
+			const renderEvaluation = () => {
+				const cards = $("#model-cards"); cards.replaceChildren();
+				modelData.forEach((model) => {
+					const metrics = model.metrics && model.metrics.status === "EVALUATED" ? model.metrics : null;
+					const card = document.createElement("div"); card.className = "metric-card";
+					const head = document.createElement("div"); head.className = "metric-head"; const name = document.createElement("span"); name.className = "metric-name"; name.textContent = model.model_id; const status = document.createElement("span"); status.className = `status ${(metrics ? "evaluated" : String(model.status || "NOT TRAINED").toLowerCase().replaceAll(" ", "-"))}`; status.textContent = metrics ? "Evaluated" : model.status || "NOT TRAINED"; head.append(name, status);
+					const main = document.createElement("div"); main.className = "metric-main";
+					[[metrics ? `${(metrics.accuracy * 100).toFixed(2)}%` : "—", "Token accuracy"], [metrics ? `${(metrics.macro_f1 * 100).toFixed(2)}%` : "—", "Macro F1"]].forEach(([value, caption]) => { const wrap = document.createElement("div"); const numberEl = document.createElement("div"); numberEl.className = "metric-number"; numberEl.textContent = value; const label = document.createElement("div"); label.className = "metric-caption"; label.textContent = caption; wrap.append(numberEl, label); main.append(wrap); });
+					card.append(head, main); if (!metrics) { const note = document.createElement("div"); note.className = "tiny-note"; note.style.marginTop = "12px"; note.textContent = model.reason || "No test evaluation artifact is available."; card.append(note); } cards.append(card);
+				});
+				const selectTargets = ["#metric-model-select", "#error-model-select"];
+				selectTargets.forEach((selector) => { const select = $(selector); select.replaceChildren(); evaluatedModels().forEach((model) => { const option = document.createElement("option"); option.value = model.model_id; option.textContent = model.model_id; select.append(option); }); });
+				renderSelectedMetrics(); renderErrors();
+			};
+			const renderSelectedMetrics = () => {
+				const model = evaluatedModels().find((item) => item.model_id === $("#metric-model-select").value);
+				if (!model) { $("#f1-bars").replaceChildren(); $("#f1-empty").textContent = "Per-class scores appear only after a model has been evaluated on the official test split."; $("#runtime-summary").innerHTML = '<span class="tiny-note">No evaluated model artifacts are available yet.</span>'; return; }
+				const perClass = model.metrics.per_class || {};
+				renderBars("#f1-bars", Object.entries(perClass).map(([label, values]) => ({ label, f1: values.f1 * 100, display: `${(values.f1 * 100).toFixed(1)}%` })).sort((a,b) => b.f1 - a.f1), "f1");
+				$("#f1-empty").textContent = "";
+				$("#runtime-summary").innerHTML = "";
+				const info = [["Training duration", model.metrics.training_seconds == null ? "Not recorded" : `${model.metrics.training_seconds.toFixed(1)} s`], ["Test inference", model.metrics.inference_seconds == null ? "Not recorded" : `${model.metrics.inference_seconds.toFixed(2)} s`], ["Inference latency", model.metrics.inference_ms_per_token == null ? "Not recorded" : `${model.metrics.inference_ms_per_token.toFixed(4)} ms / token`], ["Sentence exact match", model.metrics.sentence_exact_match == null ? "Not recorded" : `${(model.metrics.sentence_exact_match * 100).toFixed(2)}%`], ["Test tokens", number(model.metrics.tokens)], ["Macro precision / recall", `${(model.metrics.macro_precision * 100).toFixed(2)}% / ${(model.metrics.macro_recall * 100).toFixed(2)}%`]];
+				info.forEach(([label, value]) => { const row = document.createElement("div"); row.style.cssText = "display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:10px"; const left = document.createElement("span"); left.style.color = "var(--muted)"; left.textContent = label; const right = document.createElement("strong"); right.textContent = value; row.append(left, right); $("#runtime-summary").append(row); });
+			};
+			$("#metric-model-select").addEventListener("change", renderSelectedMetrics);
+
+			const renderErrors = (query = "") => {
+				const model = evaluatedModels().find((item) => item.model_id === $("#error-model-select").value);
+				const root = $("#confusion-matrix"); root.replaceChildren(); const errorRoot = $("#error-examples"); errorRoot.replaceChildren();
+				if (!model?.metrics?.confusion_matrix || !model.errors) { root.innerHTML = '<span class="tiny-note">Confusion matrix unavailable until a test evaluation is saved.</span>'; errorRoot.innerHTML = '<span class="tiny-note">No real model error examples are available.</span>'; return; }
+				const matrix = model.metrics.confusion_matrix; const labels = matrix.labels || []; const values = matrix.values || [];
+				const max = Math.max(1, ...values.flat());
+				const header = document.createElement("div"); header.className = "confusion-row"; const blank = document.createElement("span"); blank.className = "confusion-cell head"; blank.textContent = "G\\P"; header.append(blank); labels.forEach((tag) => { const cell = document.createElement("span"); cell.className = "confusion-cell head"; cell.textContent = tag; header.append(cell); }); root.append(header);
+				labels.forEach((actual, rowIndex) => { const row = document.createElement("div"); row.className = "confusion-row"; const title = document.createElement("span"); title.className = "confusion-cell head"; title.textContent = actual; row.append(title); labels.forEach((guess, colIndex) => { const count = values[rowIndex]?.[colIndex] || 0; const cell = document.createElement("button"); cell.className = `confusion-cell ${count ? "interactive" : ""}`; cell.textContent = count ? number(count) : ""; cell.title = `${actual} → ${guess}: ${count}`; cell.style.background = count ? `rgba(154,140,255,${.13 + .75 * count / max})` : "#1c202c"; if (actual === guess && count) cell.style.background = `rgba(102,216,209,${.18 + .55 * count / max})`; cell.disabled = !count; cell.addEventListener("click", () => { activeError = actual === guess ? null : [actual, guess]; renderErrors($("#error-search").value); }); row.append(cell); }); root.append(row); });
+				const errors = model.errors.examples || [];
+				errors.filter((item) => (!activeError || (item.gold === activeError[0] && item.predicted === activeError[1])) && `${item.token} ${item.sentence} ${item.gold} ${item.predicted}`.toLowerCase().includes(query.toLowerCase())).slice(0, 80).forEach((item) => {
+					const card = document.createElement("div"); card.className = "example-row"; const sentence = document.createElement("span"); sentence.className = "example-text"; sentence.dir = "rtl"; sentence.textContent = item.sentence; const meta = document.createElement("span"); meta.className = "example-meta"; meta.textContent = `${item.token} · gold ${item.gold} → predicted ${item.predicted} · ${item.model_id}`; card.append(sentence, meta); errorRoot.append(card);
+				});
+				if (!errorRoot.children.length) errorRoot.innerHTML = '<span class="tiny-note">No examples match this filter.</span>';
+			};
+			$("#error-model-select").addEventListener("change", () => { activeError = null; renderErrors($("#error-search").value); });
+			$("#error-search").addEventListener("input", (event) => renderErrors(event.target.value));
+
+			const initialize = async () => {
+				if (!data.schema_version) { $("#studio-message").textContent = "No embedded research data. Prepare the corpus and export the standalone application."; }
+				populateExamples(); await updateModelSelects(); renderUpos(); renderDataset(); renderEvaluation();
+			};
+			initialize();
+		})();
+	</script>
+</body>
+</html>

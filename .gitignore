@@ -1,0 +1,74 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Testing and linting
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Datasets and generated models
+data/raw/
+data/processed/
+checkpoints/
+runs/
+*.pt
+*.pth
+*.safetensors
+*.onnx
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db
+
+@'
+
+# Python environments and caches
+.venv/
+.cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+
+# Local data and model artifacts
+data/raw/
+data/processed/
+checkpoints/
+.env
+.env.*
+!.env.example
+'@ | Add-Content -Path .gitignore -Encoding utf8
+@'
+
+# Cache and generated Python files
+.cache/
+.venv/
+*.egg-info/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Local data and models
+data/raw/
+data/processed/
+checkpoints/
+.env
+.env.*
+!.env.example
+'@ | Add-Content -Path .gitignore -Encoding utf8

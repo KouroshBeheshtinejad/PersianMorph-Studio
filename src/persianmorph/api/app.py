@@ -1,0 +1,162 @@
+from __future__ import annotations
+
+import json
+import time
+from pathlib import Path
+from threading import RLock
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse
+from pydantic import BaseModel, Field
+
+from persianmorph.models.baseline import MajorityBaseline
+from persianmorph.models.crf import CRFTagger
+from persianmorph.models.transformer import TransformerTagger
+from persianmorph.preprocessing.persian import tokenize
+
+ROOT = Path(__file__).resolve().parents[3]
+MODEL_DIR = ROOT / "checkpoints" / "models"
+METRIC_DIR = ROOT / "outputs" / "metrics"
+WEB_FILE = ROOT / "web" / "index.html"
+DIST_FILE = ROOT / "dist" / "PersianMorph-Studio.html"
+app = FastAPI(title="PersianMorph Studio API", version="1.0.0", docs_url=None, redoc_url=None)
+_model_cache: dict[str, object] = {}
+_cache_lock = RLock()
+
+
+class TagRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=5000)
+    model_id: str = Field(default="crf", pattern="^(majority|crf|transformer)$")
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error_handler(request: Request, error: RequestValidationError):
+    del request
+    return JSONResponse(
+        status_code=422,
+        content={
+            "error": {"code": "invalid_request", "message": "Request validation failed", "details": error.errors()}
+        },
+    )
+
+
+def model_status(model_id: str) -> dict:
+    metadata_path = MODEL_DIR / f"{model_id}.metadata.json"
+    metric_path = METRIC_DIR / f"{model_id}_test.json"
+    if metadata_path.is_file():
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        artifact = ROOT / metadata.get("artifact", "")
+        status = metadata.get("status", "NOT TRAINED") if artifact.is_file() or artifact.is_dir() else "NOT TRAINED"
+        reason = None if status == "TRAINED" else "Checkpoint artifact is missing."
+    else:
+        metadata = {}
+        status = "NOT TRAINED"
+        reason = "No trained checkpoint is available."
+    metrics = json.loads(metric_path.read_text(encoding="utf-8")) if metric_path.is_file() else None
+    error_path = ROOT / "outputs" / "reports" / f"{model_id}_errors.json"
+    errors = json.loads(error_path.read_text(encoding="utf-8")) if error_path.is_file() else None
+    if model_id == "transformer" and status != "TRAINED":
+        reason = "Optional Transformer weights are not installed or trained."
+    return {
+        "model_id": model_id,
+        "status": "EVALUATED" if metrics else status,
+        "trained": status == "TRAINED",
+        "metadata": metadata,
+        "metrics": metrics,
+        "errors": errors,
+        "reason": reason,
+    }
+
+
+def load_model(model_id: str):
+    with _cache_lock:
+        if model_id in _model_cache:
+            return _model_cache[model_id]
+        status = model_status(model_id)
+        if not status["trained"]:
+            raise HTTPException(
+                status_code=409,
+                detail={
+                    "code": "model_unavailable",
+                    "model_id": model_id,
+                    "status": status["status"],
+                    "message": status["reason"],
+                },
+            )
+        if model_id == "majority":
+            model = MajorityBaseline.load(MODEL_DIR / "majority.json")
+        elif model_id == "crf":
+            model = CRFTagger.load(MODEL_DIR / "crf.joblib")
+        else:
+            metadata = status["metadata"]
+            model = TransformerTagger.load(ROOT / metadata["artifact"], max_length=int(metadata.get("max_length", 256)))
+        _model_cache[model_id] = model
+        return model
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "service": "persianmorph-studio", "local_only": True}
+
+
+@app.get("/api/models")
+def models():
+    return {"models": [model_status(model_id) for model_id in ("majority", "crf", "transformer")]}
+
+
+@app.post("/api/tag")
+def tag(request: TagRequest):
+    tokens = tokenize(request.text)
+    if not tokens:
+        raise HTTPException(
+            status_code=422,
+            detail={"code": "empty_token_sequence", "message": "Enter at least one word or punctuation token."},
+        )
+    model = load_model(request.model_id)
+    started = time.perf_counter()
+    predictions = model.predict_one([token.normalized for token in tokens])
+    latency_ms = (time.perf_counter() - started) * 1000
+    if len(predictions) != len(tokens):
+        raise HTTPException(
+            status_code=500,
+            detail={"code": "alignment_error", "message": "Model output did not align with input tokens."},
+        )
+    return {
+        "model_id": request.model_id,
+        "source": "live_prediction",
+        "latency_ms": latency_ms,
+        "tokens": [
+            {
+                "index": token.index,
+                "surface": token.surface,
+                "normalized": token.normalized,
+                "start": token.start,
+                "end": token.end,
+                "predicted_upos": prediction,
+                "score": None,
+            }
+            for token, prediction in zip(tokens, predictions)
+        ],
+    }
+
+
+@app.get("/")
+def studio():
+    entry = DIST_FILE if DIST_FILE.is_file() else WEB_FILE
+    if not entry.is_file():
+        raise HTTPException(status_code=404, detail={"code": "studio_missing", "message": "web/index.html is missing."})
+    return FileResponse(entry, media_type="text/html; charset=utf-8")
+
+
+@app.get("/standalone")
+def standalone():
+    if not DIST_FILE.is_file():
+        raise HTTPException(
+            status_code=404,
+            detail={
+                "code": "export_missing",
+                "message": "Run scripts/export_site_data.py to generate the offline export.",
+            },
+        )
+    return FileResponse(DIST_FILE, media_type="text/html; charset=utf-8", filename="PersianMorph-Studio.html")
