@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import json
 from datetime import UTC, datetime
 from pathlib import Path
@@ -51,6 +52,39 @@ def build_payload() -> dict:
     return payload
 
 
+DEMO_SENTENCES = (
+    "دانشجوی کوشا کتاب‌های تازه را با دقت خواند.",
+    "مرد دانا هرگز از یادگیری نمی‌ترسد.",
+    "علی دیروز به تهران رفت و دوستش را دید.",
+)
+
+
+def build_demos() -> list:
+    """Record real CRF runs so the offline page can replay them. Empty when no checkpoint exists."""
+    if not (ROOT / "checkpoints" / "models" / "crf.joblib").is_file():
+        return []
+    try:
+        from persianmorph.api.app import ClassicRequest, TagRequest, classic, tag
+
+        demos = []
+        for text in DEMO_SENTENCES:
+            result = {**tag(TagRequest(text=text, model_id="crf")), "source": "recorded_run"}
+            try:
+                tokens = result["tokens"]
+                result["classic"] = classic(
+                    ClassicRequest(
+                        words=[t["normalized"] for t in tokens], tags=[t["predicted_upos"] for t in tokens]
+                    )
+                )
+            except Exception as error:
+                print(f"Textbook analysis skipped in the offline demo: {error}")
+            demos.append(result)
+        return demos
+    except Exception as error:  # the export must still work without a usable model
+        print(f"Offline demos skipped: {error}")
+        return []
+
+
 def validate_payload(payload: dict) -> None:
     if payload.get("schema_version") != 1:
         raise ValueError("Unsupported site-data schema")
@@ -75,6 +109,15 @@ def main() -> int:
     if html.count(marker) != 1:
         raise ValueError("Expected exactly one embedded-data marker in web/index.html")
     payload = build_payload()
+    payload["demos"] = build_demos()
+    font = ROOT / "web" / "vazirmatn.woff2"
+    if font.is_file():
+        data = base64.b64encode(font.read_bytes()).decode("ascii")
+        face = (
+            "@font-face{font-family:Vazirmatn;font-weight:100 900;"
+            f"src:url(data:font/woff2;base64,{data}) format('woff2')}}"
+        )
+        html = html.replace("/*__FONT__*/", face)
     encoded = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(

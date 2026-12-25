@@ -30,6 +30,7 @@ class ScientificUpgradeTests(unittest.TestCase):
         self.assertEqual(len(trace["predicted"]), 3)
         self.assertEqual(len(trace["features"]), 3)
         self.assertIn("model marginal distributions", trace["score_type"])
+        self.assertEqual([trace["labels"][i] for i in trace["viterbi"]["path"]], trace["predicted"])
 
     def test_api_tag_has_trace_for_backwards_compatible_request(self):
         client = TestClient(app)

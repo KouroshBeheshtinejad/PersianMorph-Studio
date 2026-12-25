@@ -104,3 +104,29 @@ The importer validates ZIP CRC, the official dataset revision and label mappings
 - Normalization is conservative and does not perform morphological segmentation.
 - The imported Transformer weights are local artifacts, ignored by Git, and are not embedded into the standalone HTML.
 - CRF inference currently has no calibrated per-token probability score.
+
+## Textbook lab and cinema mode
+
+The web app also illustrates chapters 1-7 of J. Allen, *Natural Language Understanding* (2nd ed.) on the input sentence:
+bigram HMM with forward/backward, finite-state affix analysis, top-down, chart and transition-network parsing,
+feature unification, verb frames and relative clauses, shift-reduce parsing, PCFG and best-first parsing.
+The grammars and verb lexicon are small and hand written, and the PCFG is counted on trees produced by the project's
+own parser. These views are teaching aids and do not change the tagger output. The HMM and PCFG are built from
+`data/raw` on first use and cached in `checkpoints/models/`.
+
+## Detailed evaluation and challenge set
+
+`data/challenge/persian_upos_challenge.jsonl` holds 117 hand-written sentences with reference UPOS tags that follow
+UD Persian-PerDT conventions. Debatable tokens are listed under `ambiguous`. The labels were not reviewed by a
+second annotator, and the set must never be used for training.
+
+```powershell
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe scripts\evaluate_detailed.py --data challenge
+.\.venv\Scripts\python.exe scripts\evaluate_detailed.py --data test
+```
+
+Majority, CRF and the local ParsBERT artifact are evaluated on the same tokens. Reports are written to
+`outputs/detailed/`; a model that cannot be loaded is reported as `NOT_EVALUATED`. Tokenization errors are reported
+separately, and unmatched gold tokens count as errors in the end-to-end score. The full analysis (in Persian) is in
+`docs/REPORT_FA.md`.

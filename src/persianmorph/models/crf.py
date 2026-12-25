@@ -72,6 +72,35 @@ def sentence_features(tokens: Sequence[str], *, profile: str = "baseline") -> li
     return [token_features(tokens, index) for index in range(len(tokens))]
 
 
+def _attributes(feature_row: dict[str, object]) -> list[tuple[str, float]]:
+    """Name and value each feature the way CRFsuite does internally."""
+    result = []
+    for name, value in feature_row.items():
+        if isinstance(value, str):
+            result.append((f"{name}:{value}", 1.0))
+        elif float(value) != 0.0:  # booleans and numbers keep their bare name
+            result.append((name, float(value)))
+    return result
+
+
+def viterbi(emissions: list[list[float]], transitions: list[list[float]]) -> dict:
+    """Max-sum decoding, keeping every intermediate value for visualisation."""
+    if not emissions or not emissions[0]:
+        return {"scores": [], "backpointers": [], "path": []}
+    size = len(emissions[0])
+    scores = [list(emissions[0])]
+    backpointers = [[-1] * size]
+    for row in emissions[1:]:
+        previous = scores[-1]
+        best = [max(range(size), key=lambda i: previous[i] + transitions[i][j]) for j in range(size)]
+        scores.append([previous[best[j]] + transitions[best[j]][j] + row[j] for j in range(size)])
+        backpointers.append(best)
+    path = [max(range(size), key=lambda j: scores[-1][j])]
+    for pointers in reversed(backpointers[1:]):
+        path.append(pointers[path[-1]])
+    return {"scores": scores, "backpointers": backpointers, "path": path[::-1]}
+
+
 class CRFTagger:
     model_id = "crf"
 
@@ -139,26 +168,39 @@ class CRFTagger:
         if marginals is not None:
             for row in marginals:
                 marginal_rows.append({str(label): float(score) for label, score in row.items()})
+        labels = [str(label) for label in getattr(self._estimator, "classes_", [])]
         active_state_weights = []
-        for index, feature_row in enumerate(features):
+        emissions = []
+        contributions = []
+        for feature_row in features:
             weights = []
-            for feature_name, feature_value in feature_row.items():
-                if feature_value is True:
-                    attribute = feature_name
-                elif feature_value is False:
-                    continue
-                else:
-                    attribute = f"{feature_name}:{feature_value}"
-                for prediction in predictions:
-                    weight = state_features.get((attribute, prediction))
-                    if weight is not None:
-                        weights.append({"label": prediction, "feature": attribute, "weight": float(weight)})
+            scores = dict.fromkeys(labels, 0.0)
+            per_label: dict[str, list] = {label: [] for label in labels}
+            for attribute, value in _attributes(feature_row):
+                for label in labels:
+                    weight = state_features.get((attribute, label))
+                    if weight is None:
+                        continue
+                    scores[label] += weight * value
+                    per_label[label].append([attribute, round(float(weight * value), 4)])
+                    if label in predictions:
+                        weights.append({"label": label, "feature": attribute, "weight": float(weight)})
             active_state_weights.append(weights)
+            emissions.append([float(scores[label]) for label in labels])
+            contributions.append(
+                {label: sorted(items, key=lambda item: -abs(item[1]))[:8] for label, items in per_label.items()}
+            )
+        transitions = [[float(transition_features.get((a, b), 0.0)) for b in labels] for a in labels]
         return {
             "model_id": self.model_id,
             "sequence_decoding": "Viterbi-style CRF sequence prediction",
             "predicted": predictions,
             "features": features,
+            "labels": labels,
+            "emissions": emissions,
+            "contributions": contributions,
+            "transitions": transitions,
+            "viterbi": viterbi(emissions, transitions),
             "marginal_distributions": marginal_rows,
             "active_state_weights": active_state_weights,
             "transition_weights": [

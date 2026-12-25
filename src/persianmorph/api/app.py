@@ -11,6 +11,9 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 
+from persianmorph.classic import book, chart, morphology
+from persianmorph.classic.hmm import HMMTagger
+from persianmorph.data.conllu import read_conllu, word_sequences
 from persianmorph.models.baseline import MajorityBaseline
 from persianmorph.models.crf import CRFTagger
 from persianmorph.models.transformer import TransformerTagger
@@ -188,6 +191,55 @@ def tag(request: TagRequest):
             }
             for token, prediction in zip(tokens, predictions)
         ],
+    }
+
+
+class ClassicRequest(BaseModel):
+    words: list[str] = Field(min_length=1, max_length=600)
+    tags: list[str] = Field(min_length=1, max_length=600)
+
+
+def load_hmm() -> HMMTagger:
+    """Load the textbook HMM, counting it from the train split the first time (a few seconds)."""
+    with _cache_lock:
+        if "hmm" not in _model_cache:
+            path = MODEL_DIR / "hmm.json"
+            train = ROOT / "data" / "raw" / "fa_perdt-ud-train.txt"
+            if path.is_file():
+                _model_cache["hmm"] = HMMTagger.load(path)
+            elif train.is_file():
+                model = HMMTagger.fit(*zip(*word_sequences(read_conllu(train))))
+                model.save(path)
+                _model_cache["hmm"] = model
+            else:
+                raise HTTPException(
+                    status_code=409,
+                    detail={"code": "model_unavailable", "message": "Run scripts/download_data.py first."},
+                )
+        return _model_cache["hmm"]
+
+
+def load_pcfg() -> list:
+    with _cache_lock:
+        if "pcfg" not in _model_cache:
+            train = ROOT / "data" / "raw" / "fa_perdt-ud-train.txt"
+            cache = MODEL_DIR / "pcfg.json"
+            sentences = word_sequences(read_conllu(train)) if train.is_file() and not cache.is_file() else []
+            _model_cache["pcfg"] = book.estimate_pcfg(sentences, cache)
+        return _model_cache["pcfg"]
+
+
+@app.post("/api/classic")
+def classic(request: ClassicRequest):
+    if len(request.words) != len(request.tags):
+        raise HTTPException(status_code=422, detail={"code": "alignment_error", "message": "words and tags differ."})
+    model = load_hmm()
+    words = [normalize_token(word) for word in request.words]
+    return {
+        "hmm": model.analyze(words[:80]),
+        "morphology": [morphology.analyze_word(word, model.emissions) for word in words],
+        "syntax": chart.parse(words, request.tags),
+        "book": book.analyze(words, request.tags, load_pcfg()),
     }
 
 

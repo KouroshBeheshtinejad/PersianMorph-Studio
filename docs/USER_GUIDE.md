@@ -21,7 +21,7 @@ For live predictions, run `run_local.ps1` and open `http://127.0.0.1:8000`. Sele
 - **UPOS explorer:** search official label names, definitions, examples, and token counts.
 - **Dataset explorer:** inspect official split sizes, frequency charts, and real sentence examples.
 - **Model evaluation:** compare only models with saved test evaluations; missing results are not shown as zero.
-- **Error analysis:** select confusion cells to filter actual gold/predicted examples.
+- **Error analysis:** select confusion cells to filter actual gold/predicted examples. ParsBERT's recorded test confusion matrix is shown from its saved evaluation; generate its contextual error examples without rewriting metrics with `python scripts/generate_error_analysis.py --model transformer --split test`.
 - **Methodology:** review data alignment, models, evaluation, and limitations.
 
 ## Imported ParsBERT Model

@@ -6,6 +6,12 @@ from persianmorph.models.baseline import MajorityBaseline
 from persianmorph.preprocessing.persian import collapse_whitespace, tokenize
 
 
+class DiacriticTokenizationTests(unittest.TestCase):
+    def test_diacritics_stay_attached_to_their_word(self):
+        text = "مثلاً خانهٔ ما حتّی"
+        self.assertEqual([token.surface for token in tokenize(text)], text.split())
+
+
 class PersianPreprocessingTests(unittest.TestCase):
     def test_normalizes_script_variants_and_digits_without_losing_alignment(self):
         text = "ي ك می‌روم، ۱۲٣!"

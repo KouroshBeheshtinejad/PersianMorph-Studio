@@ -1,0 +1,44 @@
+# Python environments and bytecode
+.venv/
+venv/
+.cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Testing and linting
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+
+# Datasets and local model artifacts
+data/raw/
+data/processed/
+checkpoints/
+artifacts/*.zip
+artifacts/PersianMorph-Transformer/
+artifacts/PersianMorph-Transformer.backup-*/
+runs/
+*.pt
+*.pth
+*.onnx
+*.safetensors
+
+# Build and temporary outputs
+build/
+dist/*.tmp
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Temporary Colab transfer bundle
+outputs/PersianMorph-Colab-Bundle.zip

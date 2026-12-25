@@ -22,6 +22,14 @@ class ExportSchemaTests(unittest.TestCase):
         marker = '<script id="embedded-data" type="application/json">__PERSIANMORPH_DATA__</script>'
         self.assertEqual(source.count(marker), 1)
 
+    def test_confusion_matrix_renders_without_error_examples(self):
+        html_path = Path(__file__).resolve().parents[1] / "web" / "index.html"
+        source = html_path.read_text(encoding="utf-8")
+        self.assertIn('if (!matrix) { $("#confusion")', source)
+        self.assertNotIn("if (!matrix || !m.errors)", source)
+        self.assertIn("const errorExamples = m.errors?.examples || []", source)
+        self.assertIn("ماتریس از ارزیابی ثبت‌شده نمایش داده شده", source)
+
 
 if __name__ == "__main__":
     unittest.main()

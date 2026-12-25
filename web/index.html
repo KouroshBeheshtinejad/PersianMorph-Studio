@@ -1,590 +1,1277 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="theme-color" content="#10131c">
-	<title>استودیو فارسی‌مورف | آزمایشگاه نقش دستوری فارسی</title>
-	<style>
-		:root {
-			color-scheme: dark;
-			--ink: #e8eaf2;
-			--muted: #9299ac;
-			--faint: #697184;
-			--bg: #10131c;
-			--panel: #171b27;
-			--panel-2: #1d2230;
-			--line: #2b3141;
-			--violet: #9a8cff;
-			--cyan: #66d8d1;
-			--green: #84d3a0;
-			--amber: #e9bd73;
-			--red: #ef8e91;
-			--radius: 7px;
-			--font: "Aptos", "Segoe UI", "Tahoma", sans-serif;
-		}
-		* { box-sizing: border-box; }
-		body { margin: 0; min-height: 100vh; color: var(--ink); background: radial-gradient(ellipse at 68% -12%, #25243b 0, transparent 38%), var(--bg); font: 14px/1.5 var(--font); }
-		button, select, textarea, input { color: inherit; font: inherit; }
-		button { cursor: pointer; }
-		.shell { display: grid; grid-template-columns: 226px minmax(0, 1fr); min-height: 100vh; }
-		.rail { position: sticky; top: 0; display: flex; flex-direction: column; height: 100vh; padding: 21px 14px 15px; border-right: 1px solid var(--line); background: #12151f; }
-		.brand { display: flex; align-items: center; gap: 11px; padding: 0 8px 24px; }
-		.brand-mark { display: grid; width: 35px; height: 35px; place-items: center; border: 1px solid #6b60a8; border-radius: 9px; color: #d7ceff; background: linear-gradient(145deg, #393253, #222637); font-size: 15px; font-weight: 700; }
-		.brand-name { font-size: 14px; font-weight: 700; letter-spacing: .3px; }
-		.brand-sub { color: var(--muted); font-size: 10px; }
-		.rail-label { padding: 10px 10px 7px; color: var(--faint); font-size: 10px; font-weight: 700; text-transform: uppercase; }
-		.nav { display: grid; gap: 4px; }
-		.nav-item { display: flex; align-items: center; gap: 11px; width: 100%; padding: 10px 11px; border: 1px solid transparent; border-radius: 6px; color: #aeb4c3; background: transparent; text-align: left; transition: background .16s ease, color .16s ease; }
-		.nav-item:hover { color: var(--ink); background: #1a1f2c; }
-		.nav-item.active { border-color: #3a3554; color: #e5e0ff; background: #242238; }
-		.nav-icon { display: grid; width: 19px; place-items: center; color: var(--cyan); font-size: 15px; }
-		.rail-bottom { margin-top: auto; padding: 12px 9px 0; border-top: 1px solid var(--line); }
-		.local-state { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; }
-		.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px #84d3a055; }
-		.rail-footnote { margin-top: 8px; color: var(--faint); font-size: 10px; }
-		.main { min-width: 0; }
-		.topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 66px; padding: 0 30px; border-bottom: 1px solid var(--line); background: #11141dc9; }
-		.crumb { color: var(--muted); font-size: 12px; }
-		.crumb strong { color: var(--ink); font-weight: 600; }
-		.top-meta { display: flex; align-items: center; gap: 16px; color: var(--muted); font-size: 11px; }
-		.source-chip { padding: 5px 8px; border: 1px solid #36515a; border-radius: 4px; color: #9ce5df; background: #18262b; font-size: 10px; }
-		.content { width: min(1380px, 100%); margin: 0 auto; padding: 26px 30px 60px; }
-		.page { display: none; animation: arrive .22s ease-out; }
-		.page.active { display: block; }
-		@keyframes arrive { from { opacity: .4; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-		.page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 21px; }
-		.eyebrow { margin-bottom: 5px; color: var(--cyan); font-size: 10px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
-		h1 { margin: 0; font-size: 23px; font-weight: 650; letter-spacing: 0; }
-		.subtitle { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
-		.panel { border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, #1a1e2a, #171b26); }
-		.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
-		.panel-title { margin: 0; font-size: 12px; font-weight: 650; }
-		.panel-body { padding: 16px; }
-		.toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
-		.field { display: grid; gap: 5px; min-width: 160px; }
-		.field label { color: var(--muted); font-size: 10px; }
-		select, input[type="search"], textarea { outline: none; border: 1px solid #353b4b; border-radius: 5px; background: #121620; }
-		select, input[type="search"] { height: 34px; padding: 0 10px; }
-		select:focus, input:focus, textarea:focus { border-color: #7466b4; box-shadow: 0 0 0 2px #7466b422; }
-		.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 34px; padding: 0 12px; border: 1px solid #4a426f; border-radius: 5px; color: #e3deff; background: #302b48; font-size: 11px; font-weight: 600; }
-		.btn:hover { background: #3c355a; }
-		.btn.secondary { border-color: #3a4050; color: #c2c7d4; background: #202532; }
-		.btn.secondary:hover { background: #2a3040; }
-		.btn:disabled { cursor: not-allowed; opacity: .5; }
-		.btn-icon { min-width: 34px; padding: 0 8px; }
-		.studio-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(265px, .8fr); gap: 14px; align-items: start; }
-		.studio-main { display: grid; gap: 14px; min-width: 0; }
-		.input-area { display: grid; gap: 12px; }
-		.input-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-		.input-topline span { color: var(--muted); font-size: 10px; }
-		textarea { width: 100%; min-height: 104px; resize: vertical; padding: 13px 15px; color: #f0edf8; font: 19px/1.9 "Tahoma", var(--font); }
-		textarea[dir="rtl"] { text-align: right; }
-		.actions-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-		.action-group { display: flex; flex-wrap: wrap; gap: 7px; }
-		.tiny-note { color: var(--faint); font-size: 10px; }
-		.message { min-height: 18px; color: var(--amber); font-size: 11px; }
-		.annotation-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-		.pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px solid #343a49; border-radius: 4px; color: #b6bdcc; font-size: 10px; }
-		.pill.gold { border-color: #71592f; color: #f0ce8e; background: #332a1b; }
-		.pill.pred { border-color: #376b68; color: #93e2dc; background: #1a2c2d; }
-		.token-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 95px; padding: 17px; border: 1px dashed #373d4d; border-radius: 5px; background: #121620; }
-		.token-unit { display: inline-grid; justify-items: center; gap: 4px; min-width: 48px; padding: 5px 6px; border: 1px solid transparent; border-radius: 5px; background: transparent; }
-		.token-unit:hover, .token-unit.selected { border-color: #60558d; background: #28243a; }
-		.token-word { color: #f1eff8; font: 17px/1.4 "Tahoma", var(--font); }
-		.upos-tag { padding: 2px 6px; border-radius: 3px; color: #12141b; font-size: 9px; font-weight: 700; direction: ltr; }
-		.tag-NOUN { background: #8ed3c1; }.tag-VERB { background: #f0a27d; }.tag-ADJ { background: #b8a2ef; }.tag-ADV { background: #f0cb78; }.tag-PRON { background: #85b7e5; }.tag-DET { background: #e79dc1; }.tag-ADP { background: #c0c6d6; }.tag-AUX { background: #82d6df; }.tag-CCONJ,.tag-SCONJ { background: #b4c77c; }.tag-PUNCT { background: #747d90; color: #f3f5fa; }.tag-NUM { background: #e7af6e; }.tag-PART { background: #d29ddc; }.tag-INTJ { background: #ed8e8e; }.tag-PROPN { background: #80c4a0; }.tag-SYM,.tag-X { background: #9ba2b2; }
-		.inspector { position: sticky; top: 18px; }
-		.inspect-empty { display: grid; min-height: 190px; place-items: center; color: var(--faint); text-align: center; font-size: 11px; }
-		.inspect-word { margin-bottom: 3px; color: #fff; font: 24px "Tahoma", var(--font); }
-		.inspect-translation { color: var(--muted); font-size: 10px; }
-		.inspect-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 12px; margin-top: 18px; }
-		.inspect-field { min-width: 0; }
-		.inspect-field dt { color: var(--faint); font-size: 9px; text-transform: uppercase; }
-		.inspect-field dd { margin: 2px 0 0; overflow-wrap: anywhere; color: #d7dae4; font-size: 11px; }
-		.token-table { width: 100%; border-collapse: collapse; font-size: 11px; }
-		.token-table th { padding: 8px; color: var(--muted); font-size: 9px; font-weight: 600; text-align: left; text-transform: uppercase; }
-		.token-table td { padding: 8px; border-top: 1px solid #2a3040; color: #d1d5df; }
-		.token-table td[dir="rtl"] { font: 14px "Tahoma", var(--font); text-align: right; }
-		.table-wrap { overflow: auto; max-height: 340px; }
-		.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
-		.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
-		.stat { padding: 14px; border: 1px solid var(--line); border-radius: 6px; background: #171b26; }
-		.stat-label { color: var(--muted); font-size: 10px; }
-		.stat-value { margin-top: 6px; color: #f2f1f8; font-size: 21px; font-weight: 650; font-variant-numeric: tabular-nums; }
-		.stat-detail { margin-top: 3px; color: var(--faint); font-size: 10px; }
-		.data-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 14px; margin-top: 14px; }
-		.bar-list { display: grid; gap: 9px; }
-		.bar-row { display: grid; grid-template-columns: 76px minmax(45px, 1fr) 68px; align-items: center; gap: 9px; font-size: 10px; }
-		.bar-label { color: #c5cad6; }
-		.bar-track { height: 7px; overflow: hidden; border-radius: 3px; background: #2b3040; }
-		.bar-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, #8173cf, #64d4ce); }
-		.bar-value { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
-		.search-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 13px; }
-		input[type="search"] { flex: 1; min-width: 180px; }
-		.tag-list { display: grid; gap: 8px; }
-		.tag-row { display: grid; grid-template-columns: 75px minmax(0,1fr) auto; align-items: center; gap: 13px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 5px; background: #171b26; }
-		.tag-name { font: 700 11px var(--font); direction: ltr; }
-		.tag-description { color: #c2c7d3; font-size: 11px; }
-		.tag-count { color: var(--muted); font-size: 10px; white-space: nowrap; }
-		.split-table { width: 100%; border-collapse: collapse; }
-		.split-table th,.split-table td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; }
-		.split-table th { color: var(--muted); font-size: 9px; text-transform: uppercase; }
-		.split-table td { font-size: 11px; }
-		.example-list { display: grid; gap: 8px; max-height: 420px; overflow: auto; }
-		.example-row { width: 100%; padding: 11px; border: 1px solid var(--line); border-radius: 5px; background: #141822; text-align: left; }
-		.example-row:hover { border-color: #554c7c; background: #201e30; }
-		.example-text { display: block; color: #e5e3ec; font: 13px/1.9 "Tahoma", var(--font); text-align: right; }
-		.example-meta { display: flex; gap: 8px; margin-top: 5px; color: var(--muted); font-size: 9px; }
-		.status { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 9px; text-transform: uppercase; }
-		.status::before { width: 6px; height: 6px; border-radius: 50%; background: #778092; content: ""; }
-		.status.evaluated::before,.status.trained::before { background: var(--green); }
-		.status.not-trained::before { background: var(--amber); }
-		.metric-card { padding: 14px; border: 1px solid var(--line); border-radius: 6px; background: #171b26; }
-		.metric-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-		.metric-name { font-size: 12px; font-weight: 700; }
-		.metric-main { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 13px; }
-		.metric-number { font-size: 20px; font-weight: 650; font-variant-numeric: tabular-nums; }
-		.metric-caption { color: var(--muted); font-size: 9px; }
-		.confusion { display: grid; gap: 2px; overflow: auto; }
-		.confusion-row { display: grid; grid-auto-columns: minmax(36px, 1fr); grid-auto-flow: column; gap: 2px; }
-		.confusion-cell { min-width: 34px; min-height: 30px; padding: 3px; border: 0; color: #12141b; font-size: 9px; text-align: center; }
-		.confusion-cell.head { color: var(--muted); background: transparent; font-weight: 700; }
-		.confusion-cell.interactive:hover { outline: 1px solid #fff; }
-		.method-copy { max-width: 850px; color: #c6cbd7; font-size: 12px; line-height: 1.8; }
-		.method-copy h2 { margin: 22px 0 5px; color: #f0eef7; font-size: 14px; }
-		.method-copy code { color: #a8e7e1; font-family: Consolas, monospace; }
-		.callout { padding: 11px 13px; border-left: 2px solid var(--amber); color: #d8c8a9; background: #282318; font-size: 11px; }
-		.footer-note { margin-top: 18px; color: var(--faint); font-size: 10px; }
-		.mobile-menu { display: none; }
-		.stage-controls { display: flex; flex-wrap: wrap; gap: 6px; }
-		.stage-list { display: grid; grid-template-columns: repeat(7, minmax(86px, 1fr)); gap: 6px; }
-		.stage-step { min-height: 58px; padding: 8px; border: 1px solid var(--line); border-radius: 5px; color: var(--muted); background: #141822; text-align: right; }
-		.stage-step.active { border-color: #7466b4; color: #f1eff8; background: #252238; }
-		.stage-step.done { border-color: #3f6864; color: #bfe8e3; }
-		.stage-number { display: block; color: var(--cyan); font-size: 9px; direction: ltr; }
-		.stage-detail { min-height: 120px; margin-top: 10px; padding: 14px; border: 1px dashed #373d4d; border-radius: 5px; background: #121620; }
-		.stage-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; }
-		.stage-kv { min-width: 0; }
-		.stage-kv b { display: block; color: var(--muted); font-size: 9px; }
-		.stage-kv span { display: block; margin-top: 3px; overflow-wrap: anywhere; }
-		.ltr { direction: ltr; text-align: left; }
-		@media (max-width: 760px) { .stage-list { grid-template-columns: repeat(2, minmax(100px, 1fr)); } }
-		@media (max-width: 1050px) {
-			.shell { grid-template-columns: 195px minmax(0,1fr); }
-			.content { padding: 23px 20px 45px; }
-			.studio-layout { grid-template-columns: minmax(0,1.4fr) minmax(235px,.8fr); }
-		}
-		@media (max-width: 760px) {
-			.shell { display: block; }
-			.rail { position: fixed; z-index: 20; left: 0; top: 0; width: 245px; transform: translateX(-101%); transition: transform .2s ease; box-shadow: 18px 0 40px #0008; }
-			.rail.open { transform: translateX(0); }
-			.mobile-menu { display: inline-grid; width: 34px; height: 34px; place-items: center; border: 1px solid var(--line); border-radius: 5px; color: var(--cyan); background: var(--panel); }
-			.topbar { height: 58px; padding: 0 14px; }
-			.top-meta { gap: 8px; }
-			.top-meta .runtime-label { display: none; }
-			.content { padding: 20px 14px 36px; }
-			.studio-layout,.data-layout { grid-template-columns: 1fr; }
-			.inspector { position: static; }
-			.grid-2 { grid-template-columns: 1fr; }
-			.grid-3 { grid-template-columns: repeat(2,minmax(0,1fr)); }
-			.page-heading { align-items: flex-start; }
-		}
-		@media (max-width: 430px) {
-			.page-heading { display: block; }
-			.toolbar .field { flex: 1; min-width: 135px; }
-			textarea { font-size: 17px; }
-			.grid-3 { grid-template-columns: 1fr 1fr; }
-			.tag-row { grid-template-columns: 60px minmax(0,1fr); }
-			.tag-count { grid-column: 2; }
-			.actions-row { align-items: flex-start; }
-			.action-group { width: 100%; }
-		}
-		@media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
-	</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e1a45">
+<title>فارسی‌مورف | آزمایشگاه نقش دستوری</title>
+<style>
+/*__FONT__*/
+:root{
+  color-scheme:dark;
+  --lapis:#0e1a45; --deep:#0a1336; --tile:#162560; --line:#2b3c82;
+  --paper:#f3f5fc; --mist:#a7b2da;
+  --turq:#35d0c0; --saffron:#ffbe3d; --anar:#ff6b81;
+  --font:Vazirmatn,"Segoe UI",Tahoma,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--lapis);color:var(--paper);font:15px/1.8 var(--font);min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit;max-width:100%}
+button{cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--saffron);outline-offset:2px}
+.wrap{width:min(1280px,100% - 32px);margin-inline:auto}
+header{border-bottom:1px solid var(--line);background:var(--deep)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px}
+.brand svg{width:38px;height:38px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--mist);line-height:1.4}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 11px;color:var(--mist);font-size:14px}
+nav button:hover{color:var(--paper)}
+nav button[aria-current=page]{color:var(--paper);border-color:var(--turq);font-weight:700}
+.status{font-size:12px;color:var(--mist);display:flex;gap:7px;align-items:center}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--saffron)}
+.status.live::before{background:var(--turq)}
+main{padding-block:28px 60px}
+.page:not(.active){display:none!important}
+h1{font-size:clamp(24px,3.4vw,36px);line-height:1.5;margin:0 0 4px;font-weight:850}
+h2{font-size:17px;margin:0 0 10px}
+p{margin:0 0 10px}
+.lead{color:var(--mist);max-width:68ch}
+.muted{color:var(--mist);font-size:13px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.box{background:var(--tile);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--deep);border-radius:9px;padding:6px 14px;font-size:14px}
+.btn:hover:not(:disabled){border-color:var(--turq)}
+.btn.go{background:var(--saffron);border-color:var(--saffron);color:#231600;font-weight:800;font-size:16px;padding:9px 26px}
+select,input[type=search],textarea{background:var(--deep);border:1px solid var(--line);border-radius:9px;padding:7px 12px}
+textarea{width:100%;font-size:clamp(19px,2.6vw,27px);line-height:2;resize:vertical;min-height:84px;padding:12px 18px}
+.btn.go.movie{background:var(--turq);border-color:var(--turq);color:#04201d}
+.message{color:var(--saffron);min-height:1.6em;font-size:14px}
+/* pipeline rail */
+.rail{display:flex;gap:0;overflow-x:auto;padding:4px 0 12px;counter-reset:s}
+.rail button{flex:1 0 76px;background:none;border:0;border-top:3px solid var(--line);padding:8px 6px 0;text-align:center;color:var(--mist);font-size:13px;transition:border-color .3s,color .3s}
+.rail button b{display:block;font-size:12px;font-weight:400}
+.rail button.done{border-color:var(--turq);color:var(--paper)}
+.rail button[aria-current=step]{border-color:var(--saffron);color:var(--saffron);font-weight:800}
+.stage{min-height:430px;background:var(--deep);border:1px solid var(--line);border-radius:18px;padding:22px;overflow:hidden}
+.stage h2{font-size:21px}
+.stage>p{color:var(--mist);max-width:80ch}
+.player{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:12px}
+.progress{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:12px}
+.progress i{display:block;height:100%;width:0;background:var(--saffron)}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin:20px 0}
+.tok{background:var(--tile);border:1px solid var(--line);border-radius:12px;padding:6px 16px;text-align:center;font-size:21px}
+button.tok.sel{border-color:var(--saffron);box-shadow:0 0 0 1px var(--saffron)}
+.tok small{display:block;font-size:11px;color:var(--mist)}
+.tok .tag{margin-top:4px}
+.tag{display:inline-block;border-radius:6px;padding:0 9px;font:700 12px/1.9 var(--font);color:#0b1232;direction:ltr}
+.chars{display:flex;flex-wrap:wrap;gap:4px;margin:22px 0;font-size:24px}
+.ch{min-width:30px;height:46px;display:grid;place-items:center;background:var(--tile);border-radius:7px;padding:0 4px}
+.ch.changed{background:var(--saffron);color:#231600}
+.ch.gap{background:none;border:1px dashed var(--line)}
+.in{animation:in .45s both;animation-delay:calc(var(--i,0)*var(--step,60ms))}
+.flip{animation:flip .7s both;animation-delay:calc(var(--i,0)*var(--step,60ms))}
+.cut{animation:cut .8s both cubic-bezier(.2,.8,.2,1);animation-delay:calc(var(--i,0)*var(--step,90ms))}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+@keyframes flip{from{transform:rotateX(90deg);opacity:0}}
+@keyframes cut{from{margin-inline-start:-14px;border-radius:0;border-color:transparent;transform:scale(1.08)}}
+.scroll{overflow:auto;max-width:100%}
+.feats{display:flex;flex-wrap:wrap;gap:8px}
+.feat{border:1px solid var(--line);border-radius:8px;padding:2px 10px;font-size:13px;background:var(--tile)}
+.feat b{color:var(--turq);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:start}
+th{color:var(--mist);font-weight:500}
+.heat{width:auto;font-size:11px;text-align:center}
+.heat th,.heat td{border:2px solid var(--deep);text-align:center;padding:2px 4px;min-width:46px;white-space:nowrap}
+.heat th.side{position:sticky;inset-inline-start:0;background:var(--deep);z-index:1}
+.heat td.top{outline:2px solid var(--saffron);outline-offset:-2px}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(64px,max-content) 1fr 76px;gap:10px;align-items:center;font-size:13px}
+.bar .track{height:11px;background:var(--tile);border-radius:6px;overflow:hidden}
+.bar .fill{display:block;height:100%;background:var(--turq);border-radius:6px;transform-origin:right;animation:grow .8s both cubic-bezier(.2,.8,.2,1)}
+.bar.best .fill{background:var(--saffron)}
+@keyframes grow{from{transform:scaleX(0)}}
+.num{direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+svg.trellis{display:block;direction:ltr;font-family:var(--font)}
+.trellis .edge{fill:none;stroke:#566ac0;stroke-width:1;opacity:.45}
+.trellis .best{fill:none;stroke:var(--saffron);stroke-width:4;stroke-linecap:round}
+.trellis .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .5s forwards linear;animation-delay:var(--d)}
+.trellis .pop{opacity:0;animation:pop .35s forwards;animation-delay:var(--d)}
+.trellis g.node{cursor:pointer}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1}}
+.paused *{animation-play-state:paused!important}
+.sub{display:grid;justify-items:center;gap:6px}
+.pieces{display:flex;gap:3px}
+.piece{font-size:14px;border:1px dashed var(--turq);border-radius:7px;padding:2px 8px}
+.wrong{border-color:var(--anar)}
+.stat b{display:block;font-size:30px;font-weight:850;line-height:1.4}
+.cell{border:0;min-width:40px;height:32px;font-size:11px;border-radius:4px}
+.examples{display:grid;gap:8px;max-height:520px;overflow:auto}
+.example{display:block;width:100%;text-align:start;background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.example mark{background:var(--anar);color:#2b0008;border-radius:4px;padding:0 4px}
+footer{color:var(--mist);font-size:12px;border-top:1px solid var(--line);padding-block:16px}
+body{background:var(--lapis) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23536cc8' stroke-opacity='.13'%3E%3Cpath d='M60 8l15 37 37 15-37 15-15 37-15-37L8 60l37-15z'/%3E%3Cpath d='M23 23h74v74H23zM60 8L8 60l52 52 52-52z'/%3E%3C/svg%3E")}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding-block:14px}
+.hero h1{font-size:clamp(28px,4.2vw,50px);line-height:1.45}
+.demo{min-height:230px;display:flex;flex-wrap:wrap;gap:10px;align-content:center;justify-content:center}
+.demo span{background:var(--deep);border:1px solid var(--line);border-radius:14px;padding:8px 16px;font-size:22px;text-align:center;animation:demo 7s infinite both;animation-delay:calc(var(--i)*.22s)}
+.demo i{display:block;font:700 11px/1.8 var(--font);font-style:normal;border-radius:5px;color:#0b1232;animation:demotag 7s infinite both;animation-delay:calc(var(--i)*.22s)}
+@keyframes demo{0%{opacity:0;transform:translateY(30px) scale(.8)}12%,86%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-16px)}}
+@keyframes demotag{0%,30%{opacity:0;transform:scaleX(0)}42%,100%{opacity:1;transform:none}}
+.composer{background:var(--tile);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 24px 60px #040a2a80}
+.history{display:flex;gap:8px;flex-wrap:wrap}
+.history button{font-size:12px;border-radius:99px;max-width:260px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.acts{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mist)}
+.acts span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;background:var(--c)}
+.rail button{border-top-color:color-mix(in srgb,var(--c,#2b3c82) 35%,var(--line))}
+.rail button.done{border-color:var(--c)}
+.stage{position:relative;background:radial-gradient(circle at 50% 0,#14235a,var(--deep) 60%)}
+.stage:fullscreen{overflow:auto;border-radius:0;padding:4vw}
+.stage>.fs{position:absolute;inset-inline-end:14px;top:14px;font-size:12px}
+.stage>div,.stage>p,.stage>h2{position:relative}
+.stepper{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.stepper input{flex:1;min-width:140px;accent-color:var(--saffron);direction:rtl}
+.calc{background:#070e2b;border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-height:190px;font-size:13px}
+.calc .line{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding:3px 6px}
+.calc .line.win{background:#ffbe3d22;border-radius:6px;color:var(--saffron);font-weight:700}
+.formula{direction:ltr;text-align:center;font-size:14px;color:var(--turq)}
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:14px;align-items:start}
+svg.g{display:block;direction:ltr;font-family:var(--font);margin-inline:auto}
+.g text{text-anchor:middle;fill:#f3f5fc}
+.g .e{fill:none;stroke:#6178c8;stroke-linecap:round}
+.g .hot{stroke:var(--saffron);filter:drop-shadow(0 0 6px var(--saffron))}
+.g .d{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .6s forwards;animation-delay:var(--d,0ms)}
+.g .p{opacity:0;animation:pop .4s forwards;animation-delay:var(--d,0ms)}
+.g .spark{fill:#fff;filter:drop-shadow(0 0 8px var(--saffron))}
+.trellis .best{filter:drop-shadow(0 0 7px var(--saffron))}
+.phrase,.phrase .sym{--step:70ms}
+.sym{display:inline-block;border:2px solid var(--c);border-radius:10px;padding:2px 12px;background:var(--deep);transition:transform .3s}
+.phrase{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;border:2px solid var(--c);border-radius:14px;padding:18px 10px 8px;position:relative;margin-top:8px}
+.phrase>small{position:absolute;top:-11px;inset-inline-start:12px;background:var(--deep);color:var(--c);padding:0 8px;border-radius:6px;font-size:11px;white-space:nowrap}
+.level{border-inline-start:3px solid var(--turq);padding-inline-start:14px;margin-bottom:8px}
+#chapters{display:flex;gap:8px;flex-wrap:wrap}
+#chapters [aria-current]{background:var(--saffron);border-color:var(--saffron);color:#231600;font-weight:800}
+.stackrow{display:flex;gap:8px;flex-wrap:wrap;direction:ltr;min-height:40px;margin-block:8px}
+.unify{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;padding:16px}
+.fm{border-inline:3px solid var(--turq);border-radius:10px;padding:8px 16px;min-width:150px;background:var(--deep)}
+.fm div{display:flex;justify-content:space-between;gap:20px}.fm .clash,.fm.clash{color:var(--anar);border-color:var(--anar)}
+.fm.from-r{animation:fromr 1.2s both}.fm.from-l{animation:froml 1.2s both}.fm.result{animation:in .6s 1.2s both;border-color:var(--saffron)}
+@keyframes fromr{from{transform:translateX(90px);opacity:0}}@keyframes froml{from{transform:translateX(-90px);opacity:0}}
+.op{font-size:34px;color:var(--saffron)}
+.slot{border:2px solid var(--turq);border-radius:10px;padding:4px 16px;display:grid;text-align:center}.slot.empty{border-style:dashed;border-color:var(--line);color:var(--mist)}
+#cinema{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 40%,#1a2b70,#050a22 75%);overflow:hidden}
+#cinema[hidden]{display:none}
+#sky{position:absolute;inset:0}
+#screen{position:absolute;left:50%;top:calc(50% + 24px);width:1200px;height:640px;direction:ltr}
+#words,#fx{position:absolute;inset:0}
+#fx{direction:rtl}
+.fw{position:absolute;left:0;top:0;direction:rtl;font-size:24px;font-weight:700;white-space:nowrap;padding:2px 12px;border-radius:12px;background:#162560;border:1px solid var(--line);opacity:0;z-index:2;transform:translate(600px,320px);transition:transform .9s cubic-bezier(.7,0,.2,1),opacity .5s;box-shadow:0 0 24px #35d0c040}
+#cap{position:absolute;top:14px;inset-inline:0;text-align:center;padding-inline:16px;z-index:3}
+#cap h2{font-size:clamp(20px,3vw,34px);margin:0}#cap p{color:var(--turq);margin:0;font-size:clamp(13px,1.6vw,18px)}
+.big{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:54px;font-weight:800;line-height:1.8;padding:60px;animation:big 2.4s both}
+@keyframes big{from{opacity:0;clip-path:inset(0 0 0 100%);filter:blur(10px)}60%{clip-path:inset(0 0 0 0);filter:none}}
+.slash{position:absolute;left:0;top:268px;height:3px;width:100%;background:linear-gradient(90deg,transparent,#ffbe3d,transparent);animation:slash 1.1s both}
+@keyframes slash{from{transform:scaleX(0);opacity:1}60%{transform:scaleX(1);opacity:1}to{opacity:0}}
+.col,.probe{position:absolute;display:flex;flex-direction:column;align-items:center;gap:6px;direction:rtl;width:max-content}
+.col{transform:translateX(-50%)}
+.probe{visibility:hidden;left:0;top:0}
+.shard{font-size:18px;line-height:1.5;text-align:center;border:1px dashed var(--turq);border-radius:8px;padding:0 10px;background:#0a1336;animation:shard .8s calc(var(--i)*60ms + .5s) both cubic-bezier(.2,1.4,.4,1);white-space:nowrap}
+.shard small{display:block;font-size:9px;color:var(--mist);line-height:1.3}
+@keyframes shard{from{transform:translateY(-30px) scale(.3);opacity:0}}
+.orbit{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);direction:ltr;font-size:13px;line-height:1.6;max-width:330px;overflow:hidden;text-overflow:ellipsis;border:1px solid var(--line);background:#0a1336;border-radius:99px;padding:3px 12px;white-space:nowrap;animation:orbit 1s calc(var(--i)*80ms + .4s) both}
+@keyframes orbit{from{left:600px;top:320px;opacity:0}}
+.sheet{position:absolute;top:230px;width:500px;background:#070e2bdd;border:1px solid var(--line);border-radius:14px;padding:14px}
+.sheet .line,.calc .line{gap:10px}.sheet .line{display:flex;justify-content:space-between;font-size:15px;border-bottom:1px dashed var(--line);padding:4px}.sheet .win{color:var(--saffron);font-weight:800}
+.line.win{color:var(--saffron)}
+.math{position:absolute;top:200px;inset-inline:100px;direction:ltr;text-align:center;font-size:30px;line-height:2.4}.math .win{color:var(--saffron);font-weight:850;font-size:38px}
+.hmm{display:grid;justify-items:center;background:#0a1336;border:2px solid;border-radius:12px;padding:6px 8px;min-width:104px}.hmm small{font-size:10px;color:var(--mist)}.hmm b{direction:ltr;font-size:13px}
+.drop{color:#0b1232;font:800 14px/1.7 var(--font);border-radius:9px;padding:2px 12px;text-align:center;white-space:nowrap;animation:drop .7s calc(var(--i)*70ms + .6s) both cubic-bezier(.3,1.5,.5,1)}
+.drop small{display:block;font-size:10px}
+@keyframes drop{from{transform:translateY(-240px) rotate(-20deg);opacity:0}}
+.reel{position:absolute;bottom:12px;inset-inline:16px;z-index:3;display:grid;gap:8px;justify-items:center}
+#ticks{display:flex;gap:4px;width:min(700px,100%)}#ticks button{flex:1;height:6px;border:0;padding:0;border-radius:3px;background:var(--line)}#ticks button.done{background:var(--saffron)}
+@media(max-width:860px){.hero,.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){body{font-size:14px}.stage{padding:14px}.tok{font-size:18px;padding:4px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-	<div class="shell">
-		<aside class="rail" id="rail">
-			<div class="brand"><div class="brand-mark" aria-hidden="true">م</div><div><div class="brand-name">PersianMorph</div><div class="brand-sub">POS tagging laboratory</div></div></div>
-			<div class="rail-label">Research workspace</div>
-			<nav class="nav" aria-label="Main navigation">
-				<button class="nav-item active" data-page="studio"><span class="nav-icon">⌁</span>آزمایشگاه برچسب‌گذاری</button>
-				<button class="nav-item" data-page="upos"><span class="nav-icon">نقش</span>کاوشگر نقش‌های دستوری</button>
-				<button class="nav-item" data-page="dataset"><span class="nav-icon">▤</span>کاوشگر پیکره</button>
-				<button class="nav-item" data-page="evaluation"><span class="nav-icon">◫</span>ارزیابی مدل‌ها</button>
-				<button class="nav-item" data-page="errors"><span class="nav-icon">⌕</span>تحلیل خطاها</button>
-				<button class="nav-item" data-page="method"><span class="nav-icon">∑</span>روش‌شناسی</button>
-			</nav>
-			<div class="rail-bottom"><div class="local-state"><span class="dot"></span><span id="local-state">Offline research data</span></div><div class="rail-footnote">UD Persian-PerDT · UPOS · local-first</div></div>
-		</aside>
-		<div class="main">
-			<header class="topbar">
-				<div style="display:flex;align-items:center;gap:11px"><button class="mobile-menu" id="menu-button" aria-label="Open navigation">☰</button><div class="crumb">PersianMorph Studio <span style="color:var(--faint)">/</span> <strong id="crumb-title">Tagging studio</strong></div></div>
-				<div class="top-meta"><span class="runtime-label">Research build</span><span class="source-chip" id="source-mode">OFFLINE DATA</span></div>
-			</header>
-			<main class="content">
-				<section class="page active" id="page-studio">
-					<div class="page-heading"><div><div class="eyebrow">برچسب‌گذاری تعاملی</div><h1>آزمایشگاه برچسب‌گذاری</h1><p class="subtitle">روند کامل دریافت جمله تا انتخاب نقش دستوری را در هر مرحله بررسی کنید.</p></div><div class="annotation-meta" id="annotation-badges"></div></div>
-					<section class="panel laboratory-timeline" id="laboratory-timeline">
-						<div class="panel-head"><h2 class="panel-title">آزمایشگاه گام‌به‌گام NLP</h2><div class="stage-controls"><button class="btn secondary" id="stage-prev">مرحله قبل</button><button class="btn" id="stage-next">مرحله بعد</button><button class="btn secondary" id="stage-auto">اجرای خودکار</button><button class="btn secondary btn-icon" id="stage-stop" title="توقف">■</button><button class="btn secondary btn-icon" id="stage-reset" title="شروع مجدد">↺</button></div></div>
-						<div class="panel-body"><div class="stage-list" id="stage-list"></div><div class="stage-detail" id="stage-detail"></div></div>
-					</section>
-					<div class="studio-layout">
-						<div class="studio-main">
-							<section class="panel">
-								<div class="panel-head"><h2 class="panel-title">Sentence input</h2><span class="tiny-note" id="input-source">Corpus example</span></div>
-								<div class="panel-body input-area">
-									<div class="toolbar">
-										<div class="field" style="flex:1"><label for="example-select">Real PerDT example</label><select id="example-select"></select></div>
-										<div class="field"><label for="model-select">Model</label><select id="model-select"><option value="crf">CRF</option><option value="majority">Majority baseline</option><option value="transformer">Transformer</option></select></div>
-									</div>
-									<div class="input-topline"><span>Input sentence</span><span id="token-count">0 tokens</span></div>
-									<textarea id="sentence-input" dir="rtl" lang="fa" placeholder="یک جمله فارسی وارد کنید"></textarea>
-									<div class="actions-row"><div class="action-group"><button class="btn" id="analyze-button"><span>▶</span>Analyze with local model</button><button class="btn secondary" id="load-example">Load corpus annotation</button></div><span class="tiny-note">Live inference requires a trained local checkpoint.</span></div>
-									<div class="message" id="studio-message" role="status" aria-live="polite"></div>
-								</div>
-							</section>
-							<section class="panel">
-								<div class="panel-head"><h2 class="panel-title">Annotated sentence</h2><div class="annotation-meta"><span class="pill gold" id="annotation-mode">Gold · UD PerDT</span><span class="tiny-note" id="annotation-model"></span></div></div>
-								<div class="panel-body"><div class="token-flow" id="token-flow" dir="rtl" aria-label="Clickable annotated tokens"></div><p class="tiny-note" id="alignment-note" style="margin:10px 0 0">Select a token to inspect its annotation.</p></div>
-							</section>
-							<section class="panel">
-								<div class="panel-head"><h2 class="panel-title">Word-level table</h2><div class="action-group"><button class="btn secondary btn-icon" id="copy-button" title="Copy current annotation as JSON" aria-label="Copy annotation">⧉</button><button class="btn secondary" id="json-button">JSON export</button><button class="btn secondary" id="csv-button">CSV export</button></div></div>
-								<div class="table-wrap"><table class="token-table"><thead><tr><th>#</th><th>Surface</th><th>Normalized</th><th>UPOS</th><th>Source</th></tr></thead><tbody id="token-table-body"></tbody></table></div>
-							</section>
-						</div>
-						<aside class="panel inspector" id="inspector-panel"><div class="panel-head"><h2 class="panel-title">Token inspector</h2><span class="tiny-note" id="inspect-index">No token</span></div><div class="panel-body" id="inspector"><div class="inspect-empty">Choose an annotated word<br>to inspect its features.</div></div></aside>
-					</div>
-				</section>
+<header><div class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#35d0c0" d="M20 1l5.6 8.4L35 5l-4.4 9.4L39 20l-8.4 5.600 4.4 9.4-9.4-4.400L20 39l-5.600-8.400L5 35l4.400-9.400L1 20l8.4-5.600L5 5l9.4 4.400z"/><circle cx="20" cy="20" r="7" fill="#ffbe3d"/></svg>
+    <div>فارسی‌مورف<small>آزمایشگاه نقش دستوری</small></div>
+  </div>
+  <nav aria-label="بخش‌ها">
+    <button data-page="lab" aria-current="page">آزمایشگاه برچسب‌گذاری</button>
+    <button data-page="book">آزمایشگاه کتاب</button>
+    <button data-page="upos">کاوشگر نقش‌های دستوری</button>
+    <button data-page="data">کاوشگر پیکره</button>
+    <button data-page="eval">ارزیابی مدل‌ها</button>
+    <button data-page="errors">تحلیل خطاها</button>
+    <button data-page="method">روش‌شناسی</button>
+  </nav>
+  <div class="status" id="status">حالت آفلاین</div>
+</div></header>
 
-				<section class="page" id="page-upos">
-					<div class="page-heading"><div><div class="eyebrow">Label reference</div><h1>UPOS explorer</h1><p class="subtitle">Universal POS labels derived from the loaded PerDT corpus.</p></div></div>
-					<div class="grid-3" id="upos-stats"></div>
-					<div class="panel" style="margin-top:14px"><div class="panel-head"><h2 class="panel-title">Universal POS inventory</h2><span class="tiny-note">Official UPOS descriptions · corpus frequencies</span></div><div class="panel-body"><div class="search-row"><input type="search" id="upos-search" placeholder="Search labels, definitions, or examples" aria-label="Search UPOS inventory"></div><div class="tag-list" id="upos-list"></div></div></div>
-				</section>
+<main class="wrap">
+<section class="page active stack" id="page-lab">
+  <div class="hero">
+    <div>
+      <h1>جمله بنویسید، فکر کردن مدل را تماشا کنید</h1>
+      <p class="lead">از نویسه‌ها تا صرف، ویژگی‌ها، زنجیره‌ی مارکوف، Viterbi و درخت نحوی. هر عدد از محاسبه روی همین جمله می‌آید.</p>
+    </div>
+    <div class="demo" id="demo" aria-hidden="true"></div>
+  </div>
+  <div class="composer stack">
+    <textarea id="text" lang="fa" maxlength="5000" aria-label="جمله‌ی ورودی">دانشجوی کوشا کتاب‌های تازه را با دقت خواند.</textarea>
+    <div class="row">
+      <button class="btn go" id="run">تحلیل کن</button>
+      <button class="btn go movie" id="movie">نمایش سینمایی</button>
+      <select id="model" aria-label="مدل"><option value="crf">CRF</option><option value="transformer">ParsBERT</option><option value="majority">خط پایه (اکثریت)</option></select>
+      <select id="sample" aria-label="نمونه‌ها"></select>
+      <button class="btn" id="share">کپی پیوند این جمله</button>
+    </div>
+    <div class="message" id="message" role="status" aria-live="polite"></div>
+    <div class="history" id="history"></div>
+  </div>
+  <div class="acts" id="acts"></div>
+  <div>
+    <div class="rail" id="rail"></div>
+    <div class="stage" id="stage-detail"><p class="muted">جمله را بنویسید و «تحلیل کن» را بزنید. کلید فاصله پخش و توقف است و کلیدهای جهت‌دار مرحله را عوض می‌کنند.</p></div>
+    <div class="progress"><i id="progress"></i></div>
+    <div class="player">
+      <button class="btn" id="prev">مرحله قبل</button>
+      <button class="btn" id="play">پخش</button>
+      <button class="btn" id="next">مرحله بعد</button>
+      <button class="btn" id="replay">تکرار همین مرحله</button>
+      <select id="speed" aria-label="سرعت پخش"><option value="0.5">آهسته</option><option value="1" selected>معمولی</option><option value="2">سریع</option></select>
+    </div>
+  </div>
+  <div class="box" id="result-box" hidden>
+    <div class="row" style="justify-content:space-between"><h2>جدول نتیجه</h2>
+      <div class="row"><button class="btn" id="copy">کپی JSON</button><button class="btn" id="json">دانلود JSON</button><button class="btn" id="csv">دانلود CSV</button></div></div>
+    <div class="scroll" style="max-height:380px"><table><thead><tr><th>#</th><th>واژه</th><th>نرمال‌شده</th><th>برچسب مدل</th><th>برچسب پیکره</th></tr></thead><tbody id="result"></tbody></table></div>
+  </div>
+</section>
 
-				<section class="page" id="page-dataset">
-					<div class="page-heading"><div><div class="eyebrow">Corpus audit</div><h1>Dataset explorer</h1><p class="subtitle">Statistics and examples calculated from the local official split files.</p></div></div>
-					<div class="grid-3" id="dataset-stats"></div>
-					<div class="data-layout"><section class="panel"><div class="panel-head"><h2 class="panel-title">Official split distribution</h2></div><div class="panel-body"><table class="split-table"><thead><tr><th>Split</th><th>Sentences</th><th>Words</th><th>UPOS labels</th></tr></thead><tbody id="split-table-body"></tbody></table><div class="footer-note" id="dataset-attribution"></div></div></section><section class="panel"><div class="panel-head"><h2 class="panel-title">Token frequency by UPOS</h2></div><div class="panel-body"><div class="bar-list" id="dataset-bars"></div></div></section></div>
-					<section class="panel" style="margin-top:14px"><div class="panel-head"><h2 class="panel-title">Corpus examples</h2><span class="tiny-note">Gold annotations · actual sentences</span></div><div class="panel-body"><div class="search-row"><input type="search" id="example-search" placeholder="Search Persian examples or token forms" aria-label="Search corpus examples"></div><div class="example-list" id="dataset-examples"></div></div></section>
-				</section>
+<section class="page stack" id="page-book">
+  <div><h1>آزمایشگاه کتاب</h1><p class="lead">مباحث فصل‌های ۱ تا ۷ کتاب Natural Language Understanding (James Allen) روی جمله‌ی خودتان. دستورهای زبان کوچک و دست‌نویس‌اند.</p></div>
+  <div id="chapters"></div>
+  <div class="stack" id="book-body"></div>
+</section>
 
-				<section class="page" id="page-evaluation">
-					<div class="page-heading"><div><div class="eyebrow">Held-out performance</div><h1>Model evaluation</h1><p class="subtitle">Only measured results on the official test split are shown. Unavailable scores stay unavailable.</p></div></div>
-					<div class="grid-3" id="model-cards"></div>
-					<div class="data-layout"><section class="panel"><div class="panel-head"><h2 class="panel-title">Per-class F1</h2><select id="metric-model-select" aria-label="Select evaluated model"></select></div><div class="panel-body"><div class="bar-list" id="f1-bars"></div><div id="f1-empty" class="tiny-note"></div></div></section><section class="panel"><div class="panel-head"><h2 class="panel-title">Runtime and evaluation</h2></div><div class="panel-body" id="runtime-summary"><span class="tiny-note">No evaluated model artifacts are available yet.</span></div></section></div>
-				</section>
+<section class="page stack" id="page-upos">
+  <h1>کاوشگر نقش‌های دستوری</h1>
+  <input type="search" id="upos-search" placeholder="جست‌وجوی برچسب" aria-label="جست‌وجوی برچسب">
+  <div class="grid" id="upos-list"></div>
+</section>
 
-				<section class="page" id="page-errors">
-					<div class="page-heading"><div><div class="eyebrow">Prediction diagnostics</div><h1>Error analysis</h1><p class="subtitle">Explore genuine test-set confusions and the sentence context around them.</p></div></div>
-					<div class="grid-2"><section class="panel"><div class="panel-head"><h2 class="panel-title">Confusion matrix</h2><select id="error-model-select" aria-label="Select error model"></select></div><div class="panel-body"><div class="confusion" id="confusion-matrix"></div><div class="tiny-note" style="margin-top:10px">Rows: gold · columns: predicted. Select a nonzero cell to filter examples.</div></div></section><section class="panel"><div class="panel-head"><h2 class="panel-title">Confused examples</h2><input type="search" id="error-search" placeholder="Search token or context" aria-label="Search errors"></div><div class="panel-body"><div class="example-list" id="error-examples"></div></div></section></div>
-				</section>
+<section class="page stack" id="page-data">
+  <h1>کاوشگر پیکره</h1>
+  <p class="lead" id="attribution"></p>
+  <div class="grid" id="data-stats"></div>
+  <div class="grid"><div class="box"><h2>تقسیم‌های رسمی</h2><div class="scroll"><table><thead><tr><th>بخش</th><th>جمله</th><th>واژه</th></tr></thead><tbody id="splits"></tbody></table></div></div>
+  <div class="box"><h2>فراوانی برچسب‌ها</h2><div class="bars" id="freq"></div></div></div>
+  <div class="box"><h2>جمله‌های پیکره</h2><input type="search" id="example-search" placeholder="جست‌وجو در جمله‌ها" aria-label="جست‌وجو در جمله‌ها" style="width:100%;margin-bottom:12px"><div class="examples" id="data-examples"></div></div>
+</section>
 
-				<section class="page" id="page-method">
-					<div class="page-heading"><div><div class="eyebrow">Research protocol</div><h1>Methodology</h1><p class="subtitle">Definitions and implementation decisions for reproducible Persian POS tagging.</p></div></div>
-					<div class="panel"><div class="panel-body method-copy">
-						<h2>Part-of-speech tagging</h2><p>POS tagging assigns a grammatical category to each syntactic word using its form and sentence context. PersianMorph Studio predicts Universal Dependencies UPOS labels and keeps word-level alignment explicit.</p>
-						<h2>PerDT annotations</h2><p>The primary corpus is Universal Dependencies Persian-PerDT. Its CoNLL-U rows include surface form, lemma, UPOS, language-specific XPOS, morphological features, and dependency annotations. Multiword-token ranges and decimal empty nodes are retained in the parser but excluded from word-level POS sequences.</p>
-						<h2>Majority baseline</h2><p>The reference model predicts the most frequent UPOS label observed in the official training split for every input word. It establishes a deliberately simple lower benchmark.</p>
-						<h2>Conditional Random Field</h2><p>The CRF is a sequence model with current-word features, neighboring words, prefixes and suffixes, digit and length cues, and sentence boundary indicators. It models dependencies between adjacent labels. The implementation uses <code>sklearn-crfsuite</code>; its training command is explicit and is never run during application startup.</p>
-						<h2>Optional Transformer</h2><p>A Transformers token-classification configuration is provided separately. The intended source is ParsBERT, but model-card license and resource suitability must be checked before downloading weights. Word-to-subword alignment uses the first subword for supervision and masks continuation pieces; no Transformer weights are included or fetched by ordinary setup or tests.</p>
-						<h2>Persian normalization and alignment</h2><p>Normalization applies NFC, maps Arabic Yeh/Kaf variants to Persian forms, and converts Arabic and Persian digits to ASCII digits. ZWNJ, punctuation, and all other characters are preserved. Each input token keeps its original surface form and character offsets; normalization never changes token boundaries.</p>
-						<h2>Evaluation protocol</h2><p>Training uses only <code>train</code>. The official <code>dev</code> split is available for model selection. Final metrics and error examples are computed from <code>test</code>; this project does not tune on test data. Reported metrics include token accuracy, macro and per-class precision/recall/F1, confusion counts, sentence exact match, training time, and inference latency.</p>
-						<h2>Limitations</h2><p>Normalization is intentionally conservative and does not perform morphological segmentation. The regex tokenizer is suitable for the interactive baseline workflow but cannot replace corpus-specific segmentation conventions. A pretrained Transformer may tokenize subwords differently and remains unavailable unless explicitly installed and trained. Results depend on the exact upstream dataset revision recorded at download time.</p>
-						<div class="callout" style="margin-top:17px">Scientific status: corpus examples are gold annotations. Prediction metrics and scores are displayed only when produced by an evaluated checkpoint.</div>
-					</div></div>
-				</section>
-				<div class="footer-note">PersianMorph Studio · local research interface · no remote assets or online API calls</div>
-			</main>
-		</div>
-	</div>
-	<script id="embedded-data" type="application/json">__PERSIANMORPH_DATA__</script>
-	<script>
-		(() => {
-			"use strict";
-			const readData = () => {
-				try { return JSON.parse(document.getElementById("embedded-data").textContent); }
-				catch { return {}; }
-			};
-			const data = readData();
-			const dataset = data.dataset || {};
-			const examples = dataset.examples || [];
-			const tagCounts = dataset.tag_counts || {};
-			const modelData = data.models || [];
-			const UPOS = {
-				ADJ: "صفت", ADP: "حرف اضافه / وابسته‌نما", ADV: "قید", AUX: "فعل کمکی", CCONJ: "حرف ربط هم‌پایه",
-				DET: "تعیین‌گر", INTJ: "صوت", NOUN: "اسم", NUM: "عدد", PART: "جزئی‌نما", PRON: "ضمیر",
-				PROPN: "اسم خاص", PUNCT: "نشانه نگارشی", SCONJ: "حرف ربط وابسته‌ساز", SYM: "نماد", VERB: "فعل", X: "سایر"
-			};
-			const pages = { studio: "آزمایشگاه برچسب‌گذاری", upos: "کاوشگر نقش‌های دستوری", dataset: "کاوشگر پیکره", evaluation: "ارزیابی مدل‌ها", errors: "تحلیل خطاها", method: "روش‌شناسی" };
-			const $ = (selector) => document.querySelector(selector);
-			let activeExample = null;
-			let currentTokens = [];
-			let selectedToken = -1;
-			let lastAnalysis = null;
-			let activeError = null;
-			let stageIndex = 0;
-			let stageTimer = null;
-			let traceData = null;
-			const stageNames = ["دریافت جمله", "نرمال‌سازی فارسی", "توکن‌سازی", "استخراج ویژگی‌ها", "محاسبات مدل", "انتخاب برچسب نهایی", "تحلیل نهایی"];
-			const number = (value) => Number(value || 0).toLocaleString("en-US");
-			const escapeCsv = (value) => `"${String(value ?? "").replaceAll('"', '""')}"`;
-			const download = (name, content, type) => {
-				const url = URL.createObjectURL(new Blob([content], { type }));
-				const link = document.createElement("a"); link.href = url; link.download = name; link.click(); URL.revokeObjectURL(url);
-			};
-			const uposClass = (tag) => `tag-${String(tag || "X").replace(/[^A-Z]/g, "") || "X"}`;
-			const setPage = (name) => {
-				document.querySelectorAll(".page").forEach((page) => page.classList.toggle("active", page.id === `page-${name}`));
-				document.querySelectorAll(".nav-item").forEach((item) => item.classList.toggle("active", item.dataset.page === name));
-				$("#crumb-title").textContent = pages[name] || pages.studio;
-				$("#rail").classList.remove("open");
-			};
-			document.querySelectorAll(".nav-item").forEach((item) => item.addEventListener("click", () => setPage(item.dataset.page)));
-			$("#menu-button").addEventListener("click", () => $("#rail").classList.toggle("open"));
+<section class="page stack" id="page-eval">
+  <h1>ارزیابی مدل‌ها</h1>
+  <p class="lead">نتایج روی بخش رسمی test. مدلی که ارزیابی نشده عددی ندارد.</p>
+  <div class="grid" id="model-cards"></div>
+  <div class="box"><div class="row" style="justify-content:space-between"><h2>F1 هر برچسب</h2><select id="f1-model" aria-label="مدل"></select></div><div class="bars" id="f1"></div></div>
+</section>
 
-			const availableModels = () => modelData.map((item) => ({ id: item.model_id, status: item.status || "NOT TRAINED", inferenceAvailable: item.inference_available !== false, trained: ["TRAINED", "EVALUATED"].includes(item.status) || Boolean(item.metadata?.status === "TRAINED") }));
-			const updateModelSelects = async () => {
-				try {
-					if (location.protocol !== "file:") {
-						const response = await fetch("/api/models", { headers: { Accept: "application/json" } });
-						if (response.ok) {
-							const live = await response.json();
-							modelData.splice(0, modelData.length, ...(live.models || []));
-							$("#source-mode").textContent = "LOCAL API";
-							$("#local-state").textContent = "Local API reachable";
-						}
-					}
-				} catch { /* Offline data remains usable when the local API is absent. */ }
-				const labels = { majority: "Majority baseline", crf: "CRF", transformer: "Transformer" };
-				document.querySelectorAll("#model-select").forEach((select) => {
-					const current = select.value;
-					select.replaceChildren(...availableModels().map((model) => {
-							const option = document.createElement("option"); option.value = model.id; option.textContent = `${labels[model.id] || model.id} · ${model.status}${model.inferenceAvailable ? "" : " · runtime missing"}`; return option;
-					}));
-					if ([...select.options].some((option) => option.value === current)) select.value = current;
-				});
-			};
+<section class="page stack" id="page-errors">
+  <h1>تحلیل خطاها</h1>
+  <div class="row"><select id="error-model" aria-label="مدل"></select><input type="search" id="error-search" placeholder="جست‌وجوی واژه یا جمله" aria-label="جست‌وجوی خطا"><button class="btn" id="error-clear">نمایش همه</button></div>
+  <div class="box"><h2>ماتریس درهم‌ریختگی</h2><p class="muted">سطرها برچسب درست و ستون‌ها پیش‌بینی مدل‌اند. روی خانه بزنید تا نمونه‌ها فیلتر شوند.</p><div class="scroll" id="confusion"></div></div>
+  <div class="box"><h2>نمونه‌های خطا</h2><div class="examples" id="errors"></div></div>
+</section>
 
-			const renderInspector = (index) => {
-				selectedToken = index;
-				document.querySelectorAll(".token-unit").forEach((button) => button.classList.toggle("selected", Number(button.dataset.index) === index));
-				const token = currentTokens[index];
-				if (!token) { $("#inspector").innerHTML = '<div class="inspect-empty">Choose an annotated word<br>to inspect its features.</div>'; $("#inspect-index").textContent = "No token"; return; }
-				$("#inspect-index").textContent = `Token ${index + 1}`;
-				const fields = [
-					["Surface form", token.surface || token.form], ["Normalized", token.normalized || token.form], ["Token index", index + 1],
-					["Predicted UPOS", token.predicted_upos || "Not predicted"], ["Gold UPOS", token.gold_upos || token.upos || "Not available"],
-					["Lemma", token.lemma || "Not available"], ["XPOS", token.xpos || "Not available"],
-					["FEATS", token.feats && Object.keys(token.feats).length ? Object.entries(token.feats).map(([key, value]) => `${key}=${value}`).join(" · ") : "Not available"],
-					["Model identifier", token.model_id || (token.upos ? "UD PerDT gold" : "Not available")], ["Prediction score", token.score == null ? "Not available" : token.score]
-				];
-				const container = document.createElement("div");
-				const word = document.createElement("div"); word.className = "inspect-word"; word.dir = "rtl"; word.textContent = token.surface || token.form || ""; container.append(word);
-				const norm = document.createElement("div"); norm.className = "inspect-translation"; norm.textContent = token.normalized || token.form || ""; container.append(norm);
-				const dl = document.createElement("dl"); dl.className = "inspect-grid";
-				fields.forEach(([label, value]) => { const wrapper = document.createElement("div"); wrapper.className = "inspect-field"; const dt = document.createElement("dt"); dt.textContent = label; const dd = document.createElement("dd"); dd.textContent = String(value); wrapper.append(dt, dd); dl.append(wrapper); });
-				container.append(dl); $("#inspector").replaceChildren(container);
-			};
+<section class="page stack" id="page-method">
+  <h1>روش‌شناسی</h1>
+  <div class="box" style="max-width:860px">
+    <h2>داده</h2><p>پیکره‌ی Universal Dependencies Persian-PerDT با تقسیم‌های رسمی train و dev و test. آموزش فقط روی train، انتخاب مدل روی dev و گزارش نهایی روی test انجام می‌شود. ردیف‌های چندواژه‌ای و گره‌های تهی در دنباله‌ی واژه‌ها نمی‌آیند.</p>
+    <h2>یکسان‌سازی و توکن‌سازی</h2><p>یونیکد NFC، تبدیل «ی» و «ک» عربی و ارقام فارسی و عربی. نیم‌فاصله و اعراب حفظ می‌شوند. توکن‌ساز زنده ساده است و ضمیرهای چسبیده را مثل پیکره جدا نمی‌کند.</p>
+    <h2>مدل‌ها</h2><p>خط پایه پرتکرارترین برچسب train را به همه می‌دهد. CRF ویژگی‌های واژه و همسایه‌ها را با وزن‌های گذار ترکیب و با Viterbi رمزگشایی می‌کند. ParsBERT روی train تنظیم دقیق شده و برچسب هر واژه را از اولین زیرواژه‌اش می‌خواند.</p>
+    <h2>تحلیل‌های کتاب James Allen</h2><p>در کنار مدل اصلی: HMM دوتایی (احتمال گذار در احتمال واژگانی، رمزگشایی Viterbi) که از train شمرده می‌شود (دقت ۹۵٫۲۸٪ و Macro-F1 ۸۷٫۲۶٪ روی test)؛ تجزیه‌گر Chart پایین‌به‌بالا با دستور کوچک دست‌نویس؛ و شبکه‌ی صرفی قاعده‌مند. دو مورد آخر فقط توضیحی‌اند و روی برچسب مدل اثری ندارند.</p>
+    <h2>معیارها و احتیاط</h2><p>دقت، Macro-F1، F1 هر برچسب و دقت کامل جمله. احتمال‌های نمایش‌داده‌شده خروجی مدل‌اند و کالیبره نشده‌اند.</p>
+  </div>
+</section>
+</main>
+<div id="cinema" hidden role="dialog" aria-modal="true" aria-label="نمایش سینمایی">
+  <canvas id="sky"></canvas><div id="cap" aria-live="polite"></div>
+  <div id="screen"><div id="fx"></div><div id="words"></div></div>
+  <div class="reel"><div id="ticks"></div><div class="row"><button class="btn" id="back">صحنه قبل</button><button class="btn" id="pause">توقف</button><button class="btn" id="forward">صحنه بعد</button><button class="btn" id="full">تمام‌صفحه</button><button class="btn" id="close">بستن</button></div></div>
+</div>
+<footer><div class="wrap">UD Persian-PerDT · CC BY-SA 4.0 · قلم وزیرمتن (OFL) · اجرای محلی</div></footer>
 
-			const renderTokens = (tokens, source, modelId = null) => {
-				currentTokens = tokens; selectedToken = -1;
-				const flow = $("#token-flow"); flow.replaceChildren();
-				tokens.forEach((token, index) => {
-					const tag = token.predicted_upos || token.gold_upos || token.upos;
-					const button = document.createElement("button"); button.type = "button"; button.className = "token-unit"; button.dataset.index = index; button.setAttribute("aria-label", `${token.surface || token.form}, ${tag || "unlabeled"}`);
-					const word = document.createElement("span"); word.className = "token-word"; word.dir = "rtl"; word.textContent = token.surface || token.form || ""; button.append(word);
-					if (tag) { const badge = document.createElement("span"); badge.className = `upos-tag ${uposClass(tag)}`; badge.textContent = tag; button.append(badge); }
-					button.addEventListener("click", () => renderInspector(index)); flow.append(button);
-				});
-				$("#token-count").textContent = `${tokens.length} token${tokens.length === 1 ? "" : "s"}`;
-				$("#annotation-mode").className = `pill ${source === "live_prediction" ? "pred" : "gold"}`;
-				$("#annotation-mode").textContent = source === "live_prediction" ? "Prediction · local model" : "Gold · UD PerDT";
-				$("#annotation-model").textContent = modelId ? `Model: ${modelId}` : "Corpus annotation";
-				$("#alignment-note").textContent = source === "live_prediction" ? "Predictions aligned to original input-token offsets; confidence scores were not returned by this model." : "Gold labels shown from the official corpus; multiword-token and empty-node rows are excluded from this word sequence.";
-				$("#annotation-badges").innerHTML = `<span class="pill ${source === "live_prediction" ? "pred" : "gold"}">${source === "live_prediction" ? "LIVE PREDICTION" : "CORPUS GOLD"}</span>`;
-				const body = $("#token-table-body"); body.replaceChildren();
-				tokens.forEach((token, index) => {
-					const row = document.createElement("tr");
-					const values = [index + 1, token.surface || token.form, token.normalized || token.form, token.predicted_upos || token.gold_upos || token.upos || "—", source === "live_prediction" ? "Prediction" : "Gold"];
-					values.forEach((value, cellIndex) => { const cell = document.createElement("td"); cell.textContent = String(value); if (cellIndex === 1) cell.dir = "rtl"; row.append(cell); });
-					row.addEventListener("click", () => renderInspector(index)); body.append(row);
-				});
-				$("#inspector").innerHTML = '<div class="inspect-empty">Choose an annotated word<br>to inspect its features.</div>';
-				$("#inspect-index").textContent = "No token";
-			};
+<script id="embedded-data" type="application/json">__PERSIANMORPH_DATA__</script>
+<script>
+(() => {
+"use strict";
+let data = {};
+try { data = JSON.parse(document.getElementById("embedded-data").textContent); } catch {}
+const ds = data.dataset || {}, examples = ds.examples || [], demos = data.demos || [], models = data.models || [];
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fa = n => Number(n ?? 0).toLocaleString("fa-IR");
+const fix = (n, d = 3) => Number(n).toFixed(d);
+const pct = n => n == null ? "—" : (n * 100).toLocaleString("fa-IR", {maximumFractionDigits: 2}) + "٪";
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-			const chooseExample = (index) => {
-				activeExample = examples[index] || null;
-				if (!activeExample) return;
-				$("#sentence-input").value = activeExample.text || activeExample.tokens.map((token) => token.form).join(" ");
-				$("#input-source").textContent = `Corpus · ${activeExample.split} · ${activeExample.id || "sentence"}`;
-				$("#studio-message").textContent = "Gold annotation loaded from the local PerDT corpus.";
-				const tokens = activeExample.tokens.map((token, tokenIndex) => ({ ...token, surface: token.form, normalized: token.form, index: tokenIndex, gold_upos: token.upos, source: "gold" }));
-				lastAnalysis = { model_id: "UD PerDT gold", source: "gold_annotation", tokens };
-				traceData = { model_id: "UD PerDT gold", source: "gold_annotation", trace: { original_text: activeExample.text, normalized_text: activeExample.text, model: null } };
-				stageIndex = 0;
-				renderStages();
-				renderTokens(tokens, "gold_annotation");
-			};
+const TAGS = {
+  NOUN:["اسم","#5fe0c8"], PROPN:["اسم خاص","#8ee38a"], VERB:["فعل","#ff9d6c"], AUX:["فعل کمکی","#ffc2a1"],
+  ADJ:["صفت","#c3a6ff"], ADV:["قید","#ffd166"], PRON:["ضمیر","#7cc4ff"], DET:["وابسته‌ی پیشین","#ff9fcf"],
+  ADP:["حرف اضافه","#cfd8f5"], CCONJ:["حرف ربط همپایه","#d5e070"], SCONJ:["حرف ربط وابسته","#b3d66a"],
+  NUM:["عدد","#ffb35c"], PART:["ادات","#e3a6f0"], INTJ:["صوت","#ff8e9e"], PUNCT:["نشانه‌گذاری","#8f9bc7"],
+  SYM:["نماد","#b7bfd8"], X:["سایر","#b7bfd8"]
+};
+const color = t => (TAGS[t] || TAGS.X)[1];
+const name = t => (TAGS[t] || TAGS.X)[0];
+const chip = t => t ? `<span class="tag" style="background:${color(t)}" title="${esc(name(t))}">${esc(t)}</span>` : "—";
 
-			const populateExamples = () => {
-				const select = $("#example-select"); select.replaceChildren();
-				examples.forEach((example, index) => { const option = document.createElement("option"); option.value = index; option.textContent = `${example.split || "data"} · ${example.id || `sentence ${index + 1}`} · ${example.tokens.length} words`; select.append(option); });
-				select.addEventListener("change", () => chooseExample(Number(select.value)));
-				if (examples.length) chooseExample(0);
-				else { $("#studio-message").textContent = "No prepared corpus examples are embedded. Prepare data, then export the standalone page."; }
-			};
+/* ───────── pages ───────── */
+$$("nav button").forEach(b => b.onclick = () => {
+  stop();
+  $$("nav button").forEach(x => x.removeAttribute("aria-current")); b.setAttribute("aria-current", "page");
+  $$(".page").forEach(p => p.classList.toggle("active", p.id === "page-" + b.dataset.page));
+  stopPlayers(); if (b.dataset.page === "book") renderBook();
+});
 
-			const analyzeLive = async () => {
-				const text = $("#sentence-input").value;
-				const modelId = $("#model-select").value;
-				if (!text.trim()) { $("#studio-message").textContent = "Enter a sentence or select a corpus example."; return; }
-				if (location.protocol === "file:") { $("#studio-message").textContent = "Live inference needs the local API. Corpus annotations remain available offline."; return; }
-				$("#analyze-button").disabled = true; $("#studio-message").textContent = "Requesting a local prediction…";
-				try {
-					const response = await fetch("/api/tag", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, model_id: modelId }) });
-					const payload = await response.json();
-					if (!response.ok) throw new Error(payload.detail?.message || payload.error?.message || "The selected model is unavailable.");
-					lastAnalysis = payload; traceData = payload; activeExample = null; stageIndex = 0;
-					const tokens = payload.tokens.map((token) => ({ ...token, model_id: payload.model_id }));
-					renderStages();
-					renderTokens(tokens, payload.source, payload.model_id);
-					$("#input-source").textContent = "User input · live result";
-					$("#studio-message").textContent = `${payload.tokens.length} aligned tokens · ${payload.latency_ms.toFixed(2)} ms · no confidence score available.`;
-				} catch (error) { $("#studio-message").textContent = error.message || "Local API unavailable. No prediction was created."; }
-				finally { $("#analyze-button").disabled = false; }
-			};
-			$("#analyze-button").addEventListener("click", analyzeLive);
-			$("#load-example").addEventListener("click", () => { const selected = Number($("#example-select").value); if (examples[selected]) chooseExample(selected); });
-			$("#sentence-input").addEventListener("input", () => { activeExample = null; lastAnalysis = null; $("#input-source").textContent = "User input · not annotated"; $("#studio-message").textContent = "Text changed. Analyze through the local API or load a real corpus annotation."; });
-			$("#copy-button").addEventListener("click", async () => { if (!lastAnalysis) { $("#studio-message").textContent = "There is no current annotation to copy."; return; } try { await navigator.clipboard.writeText(JSON.stringify(lastAnalysis, null, 2)); $("#studio-message").textContent = "Annotation JSON copied."; } catch { $("#studio-message").textContent = "Clipboard access is unavailable in this browser context."; } });
-			$("#json-button").addEventListener("click", () => { if (lastAnalysis) download("persianmorph-annotation.json", JSON.stringify(lastAnalysis, null, 2), "application/json"); });
-			$("#csv-button").addEventListener("click", () => { if (lastAnalysis) { const rows = [["index", "surface", "normalized", "predicted_upos", "gold_upos", "lemma", "xpos", "feats", "model_id"]]; currentTokens.forEach((token, index) => rows.push([index + 1, token.surface || token.form, token.normalized, token.predicted_upos || "", token.gold_upos || token.upos || "", token.lemma || "", token.xpos || "", JSON.stringify(token.feats || {}), token.model_id || lastAnalysis.model_id || ""])); download("persianmorph-annotation.csv", rows.map((row) => row.map(escapeCsv).join(",")).join("\r\n"), "text/csv;charset=utf-8"); } });
+/* ───────── pipeline ───────── */
+let run = null, stage = 0, sel = 0, playing = false, timer = 0;
 
-			const renderStats = (target, items) => { const root = $(target); root.replaceChildren(); items.forEach(([label, value, detail]) => { const card = document.createElement("div"); card.className = "stat"; card.innerHTML = `<div class="stat-label"></div><div class="stat-value"></div><div class="stat-detail"></div>`; card.children[0].textContent = label; card.children[1].textContent = value; card.children[2].textContent = detail || ""; root.append(card); }); };
-			const renderBars = (target, rows, valueKey = "count") => {
-				const root = $(target); root.replaceChildren();
-				const max = Math.max(1, ...rows.map((row) => Number(row[valueKey] || 0)));
-				rows.forEach((row) => { const item = document.createElement("div"); item.className = "bar-row"; const label = document.createElement("span"); label.className = "bar-label"; label.textContent = row.label; const track = document.createElement("div"); track.className = "bar-track"; const fill = document.createElement("div"); fill.className = "bar-fill"; fill.style.width = `${Math.max(1, Number(row[valueKey] || 0) / max * 100)}%`; track.append(fill); const value = document.createElement("span"); value.className = "bar-value"; value.textContent = row.display ?? number(row[valueKey]); item.append(label, track, value); root.append(item); });
-			};
-			const tagExamples = (tag) => examples.flatMap((example) => example.tokens.filter((token) => token.upos === tag).map((token) => `${token.form} · ${example.id || example.split}`)).slice(0, 3);
-			const renderUpos = (query = "") => {
-				const inventory = dataset.tag_inventory || Object.keys(tagCounts).sort();
-				const list = $("#upos-list"); list.replaceChildren();
-				inventory.filter((tag) => `${tag} ${UPOS[tag] || ""} ${tagExamples(tag).join(" ")}`.toLowerCase().includes(query.toLowerCase())).forEach((tag) => {
-					const row = document.createElement("div"); row.className = "tag-row";
-					const code = document.createElement("span"); code.className = `tag-name upos-tag ${uposClass(tag)}`; code.textContent = tag;
-					const definition = document.createElement("div"); definition.className = "tag-description"; definition.textContent = `${UPOS[tag] || "Universal POS category"} · Examples: ${tagExamples(tag).join(", ") || "none in embedded examples"}`;
-					const count = document.createElement("span"); count.className = "tag-count"; count.textContent = `${number(tagCounts[tag])} tokens`;
-					row.append(code, definition, count); list.append(row);
-				});
-				renderStats("#upos-stats", [["UPOS labels", number(inventory.length), "Derived from loaded splits"], ["Annotated words", number(Object.values(tagCounts).reduce((sum, count) => sum + count, 0)), "Observed UPOS tokens"], ["Largest class", inventory.sort((a,b) => (tagCounts[b]||0) - (tagCounts[a]||0))[0] || "—", "By token frequency"]]);
-			};
-			$("#upos-search").addEventListener("input", (event) => renderUpos(event.target.value));
+const SCREENS = {
+  raw: ["متن خام", "رایانه جمله را به شکل رشته‌ای از نویسه‌ها می‌بیند. هر خانه یک نویسه است."],
+  norm: ["یکسان‌سازی", "شکل‌های متفاوت یک نویسه یکی می‌شوند. خانه‌های زعفرانی تغییر کرده‌اند."],
+  tok: ["توکن‌سازی", "رشته به واژه‌ها و نشانه‌ها بریده می‌شود. عدد زیر هر توکن جای آن در متن است."],
+  feat: ["ویژگی‌ها", "مدل معنی واژه را نمی‌داند. از خود واژه، پیشوند و پسوند و همسایه‌هایش سرنخ می‌سازد. روی هر واژه بزنید."],
+  emit: ["امتیاز هر برچسب", "وزن ویژگی‌های فعال برای هر برچسب جمع می‌شود. خانه‌ی روشن‌تر یعنی امتیاز بیشتر و کادر زعفرانی بیشترین امتیاز هر واژه است."],
+  trans: ["گذار بین برچسب‌ها", "مدل آموخته کدام برچسب بعد از کدام محتمل‌تر است. سطر برچسب قبلی و ستون برچسب بعدی است. فیروزه‌ای تشویق و اناری جریمه است."],
+  vit: ["گراف Viterbi", "از راست به چپ، هر گره بهترین مسیری را که به آن می‌رسد نگه می‌دارد. در پایان از بهترین گره آخر به عقب برمی‌گردیم: مسیر زعفرانی."],
+  marg: ["احتمال برچسب‌ها", "احتمال حاشیه‌ای هر برچسب با در نظر گرفتن همه‌ی مسیرها. کالیبره نشده است."],
+  sub: ["زیرواژه‌ها", "ParsBERT هر واژه را به قطعه‌هایی از واژگان خودش می‌شکند. برچسب از قطعه‌ی اول خوانده می‌شود."],
+  soft: ["توزیع Softmax", "خروجی شبکه برای اولین زیرواژه‌ی هر واژه. روی واژه‌ها بزنید. این عددها کالیبره نشده‌اند."],
+  count: ["شمارش در داده‌ی آموزش", "خط پایه اصلاً به جمله نگاه نمی‌کند و پرتکرارترین برچسب را به همه می‌دهد."],
+  out: ["برچسب‌های نهایی", "نتیجه‌ی مدل برای جمله‌ی شما."]
+};
+const PIPE = {crf:["raw","norm","tok","feat","emit","trans","vit","marg","out"], transformer:["raw","norm","tok","sub","soft","out"], majority:["raw","norm","tok","count","out"]};
+const steps = () => PIPE[run ? run.model_id : $("#model").value].filter(k => !NEEDS_CLASSIC.has(k) || !run || run.classic);
 
-			const renderDataset = (query = "") => {
-				const totals = dataset.totals || {};
-				renderStats("#dataset-stats", [["Sentences", number(totals.sentences), "Train + dev + test"], ["Words", number(totals.words), "Syntactic word rows"], ["UPOS labels", number(totals.upos_labels), "Dynamic inventory"]]);
-				const splits = dataset.splits || {}; const body = $("#split-table-body"); body.replaceChildren();
-				Object.entries(splits).forEach(([name, value]) => { const row = document.createElement("tr"); [name, number(value.sentences), number(value.words), String(Object.keys(value.tags || {}).length)].forEach((text) => { const cell = document.createElement("td"); cell.textContent = text; row.append(cell); }); body.append(row); });
-				const metadata = dataset.dataset || {}; $("#dataset-attribution").textContent = `${metadata.name || "UD Persian-PerDT"} · ${metadata.license || "CC BY-SA 4.0"} · ${metadata.source || "Official source"} · Revision: ${metadata.revision || "not recorded for pre-existing local files"}`;
-				renderBars("#dataset-bars", Object.entries(tagCounts).map(([label, count]) => ({ label, count })).sort((a,b) => b.count - a.count).slice(0, 12));
-				const root = $("#dataset-examples"); root.replaceChildren();
-				examples.filter((example) => `${example.text} ${example.id} ${example.split} ${example.tokens.map((token) => token.form).join(" ")}`.toLowerCase().includes(query.toLowerCase())).slice(0, 35).forEach((example) => {
-					const button = document.createElement("button"); button.className = "example-row"; button.type = "button";
-					const sentence = document.createElement("span"); sentence.className = "example-text"; sentence.dir = "rtl"; sentence.textContent = example.text;
-					const meta = document.createElement("span"); meta.className = "example-meta"; meta.textContent = `${example.split} · ${example.id || "sentence"} · ${example.tokens.length} words · gold`;
-					button.append(sentence, meta); button.addEventListener("click", () => { const index = examples.indexOf(example); $("#example-select").value = String(index); chooseExample(index); setPage("studio"); }); root.append(button);
-				});
-			};
-			$("#example-search").addEventListener("input", (event) => renderDataset(event.target.value));
+const words = () => run.tokens;
+const picker = (withTag = false) => `<div class="flow">${words().map((t, i) =>
+  `<button class="tok ${i === sel ? "sel" : ""}" data-sel="${i}" style="--i:${Math.min(i, 25)}">${esc(t.normalized)}${withTag ? `<br>${chip(t.predicted_upos)}` : ""}</button>`).join("")}</div>`;
+const bars = (rows, best, format) => {
+  const max = Math.max(...rows.map(r => Math.abs(r[1])), 1e-9);
+  return `<div class="bars">${rows.map(([k, v]) => `<div class="bar ${k === best ? "best" : ""}"><span title="${esc(name(k))}" class="ltr">${esc(k)}</span><span class="track"><span class="fill" style="width:${Math.abs(v) / max * 100}%"></span></span><span class="num">${format(v)}</span></div>`).join("")}</div>`;
+};
+const shade = (v, max) => v >= 0 ? `rgba(53,208,192,${(v / max) * .85})` : `rgba(255,107,129,${(-v / max) * .65})`;
+const maxAbs = m => Math.max(...m.flat().map(Math.abs), 1e-9);
 
-			const evaluatedModels = () => modelData.filter((model) => model.metrics && model.metrics.status === "EVALUATED");
-			const renderEvaluation = () => {
-				const cards = $("#model-cards"); cards.replaceChildren();
-				modelData.forEach((model) => {
-					const metrics = model.metrics && model.metrics.status === "EVALUATED" ? model.metrics : null;
-					const card = document.createElement("div"); card.className = "metric-card";
-					const head = document.createElement("div"); head.className = "metric-head"; const name = document.createElement("span"); name.className = "metric-name"; name.textContent = model.model_id; const status = document.createElement("span"); status.className = `status ${(metrics ? "evaluated" : String(model.status || "NOT TRAINED").toLowerCase().replaceAll(" ", "-"))}`; status.textContent = metrics ? "Evaluated" : model.status || "NOT TRAINED"; head.append(name, status);
-					const main = document.createElement("div"); main.className = "metric-main";
-					[[metrics ? `${(metrics.accuracy * 100).toFixed(2)}%` : "—", "Token accuracy"], [metrics ? `${(metrics.macro_f1 * 100).toFixed(2)}%` : "—", "Macro F1"]].forEach(([value, caption]) => { const wrap = document.createElement("div"); const numberEl = document.createElement("div"); numberEl.className = "metric-number"; numberEl.textContent = value; const label = document.createElement("div"); label.className = "metric-caption"; label.textContent = caption; wrap.append(numberEl, label); main.append(wrap); });
-					card.append(head, main); if (!metrics) { const note = document.createElement("div"); note.className = "tiny-note"; note.style.marginTop = "12px"; note.textContent = model.reason || "No test evaluation artifact is available."; card.append(note); } cards.append(card);
-				});
-				const selectTargets = ["#metric-model-select", "#error-model-select"];
-				selectTargets.forEach((selector) => { const select = $(selector); select.replaceChildren(); evaluatedModels().forEach((model) => { const option = document.createElement("option"); option.value = model.model_id; option.textContent = model.model_id; select.append(option); }); });
-				renderSelectedMetrics(); renderErrors();
-			};
-			const renderSelectedMetrics = () => {
-				const model = evaluatedModels().find((item) => item.model_id === $("#metric-model-select").value);
-				if (!model) { $("#f1-bars").replaceChildren(); $("#f1-empty").textContent = "Per-class scores appear only after a model has been evaluated on the official test split."; $("#runtime-summary").innerHTML = '<span class="tiny-note">No evaluated model artifacts are available yet.</span>'; return; }
-				const perClass = model.metrics.per_class || {};
-				renderBars("#f1-bars", Object.entries(perClass).map(([label, values]) => ({ label, f1: values.f1 * 100, display: `${(values.f1 * 100).toFixed(1)}%` })).sort((a,b) => b.f1 - a.f1), "f1");
-				$("#f1-empty").textContent = "";
-				$("#runtime-summary").innerHTML = "";
-				const info = [["Training duration", model.metrics.training_seconds == null ? "Not recorded" : `${model.metrics.training_seconds.toFixed(1)} s`], ["Test inference", model.metrics.inference_seconds == null ? "Not recorded" : `${model.metrics.inference_seconds.toFixed(2)} s`], ["Inference latency", model.metrics.inference_ms_per_token == null ? "Not recorded" : `${model.metrics.inference_ms_per_token.toFixed(4)} ms / token`], ["Sentence exact match", model.metrics.sentence_exact_match == null ? "Not recorded" : `${(model.metrics.sentence_exact_match * 100).toFixed(2)}%`], ["Test tokens", number(model.metrics.tokens)], ["Macro precision / recall", `${(model.metrics.macro_precision * 100).toFixed(2)}% / ${(model.metrics.macro_recall * 100).toFixed(2)}%`]];
-				info.forEach(([label, value]) => { const row = document.createElement("div"); row.style.cssText = "display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:10px"; const left = document.createElement("span"); left.style.color = "var(--muted)"; left.textContent = label; const right = document.createElement("strong"); right.textContent = value; row.append(left, right); $("#runtime-summary").append(row); });
-			};
-			$("#metric-model-select").addEventListener("change", renderSelectedMetrics);
+const VIEW = {
+  raw() {
+    const chars = [...run.trace.original_text].slice(0, 600);
+    return `<div class="chars" style="--step:${Math.min(45, 1800 / chars.length)}ms">${chars.map((c, i) => c === "\u200c"
+      ? `<span class="ch gap in" style="--i:${i}" title="نیم‌فاصله">⁞</span>` : c.trim()
+      ? `<span class="ch in" style="--i:${i}" title="U+${c.codePointAt(0).toString(16).toUpperCase().padStart(4, "0")}">${esc(c)}</span>`
+      : `<span class="ch gap in" style="--i:${i}" title="فاصله">␣</span>`).join("")}</div>
+      <p class="muted">${fa([...run.trace.original_text].length)} نویسه${run.trace.original_text.length > 600 ? " (۶۰۰ نویسه‌ی اول)" : ""}</p>`;
+  },
+  norm() {
+    const before = [...run.trace.original_text], after = [...run.trace.normalized_text];
+    const same = before.length === after.length;
+    const list = after.slice(0, 600);
+    const changed = list.filter((c, i) => same && c !== before[i]).length;
+    return `<div class="chars" style="--step:${Math.min(40, 1600 / list.length)}ms">${list.map((c, i) => {
+      const diff = same && c !== before[i];
+      return `<span class="ch ${diff ? "changed flip" : "in"} ${c.trim() ? "" : "gap"}" style="--i:${i}" ${diff ? `title="قبلاً: ${esc(before[i])}"` : ""}>${c === "\u200c" ? "⁞" : esc(c)}</span>`;
+    }).join("")}</div><p class="muted">${!same ? "ترکیب یونیکد طول متن را تغییر داد." : changed ? fa(changed) + " نویسه تغییر کرد." : "این متن از قبل یکدست بود و چیزی تغییر نکرد."}</p>`;
+  },
+  tok() {
+    return `<div class="flow" style="--step:${Math.min(90, 2000 / words().length)}ms">${words().map((t, i) =>
+      `<span class="tok cut" style="--i:${i}">${esc(t.surface)}<small class="ltr">${t.start}–${t.end}</small></span>`).join("")}</div><p class="muted">${fa(words().length)} توکن</p>`;
+  },
+  feat() {
+    const row = run.trace.model.features[sel];
+    const label = k => k.replace("word.lower", "خود واژه").replace("word.length", "طول").replace("word.isdigit", "عدد است؟")
+      .replace("position.start", "اول جمله؟").replace("position.end", "آخر جمله؟").replace("prefix.", "پیشوند ").replace("suffix.", "پسوند ")
+      .replace("-1:word", "واژه‌ی قبل").replace("+1:word", "واژه‌ی بعد").replace("BOS", "آغاز جمله").replace("EOS", "پایان جمله").replace("bias", "سوگیری");
+    const items = Object.entries(row).filter(([k]) => !/^[+-]\d:word\.lower$/.test(k) && k !== "word");
+    return picker() + `<div class="feats">${items.map(([k, v], i) =>
+      `<span class="feat in" style="--i:${i}"><b>${esc(label(k))}</b> ${v === true ? "بله" : v === false ? "خیر" : esc(v)}</span>`).join("")}</div>`;
+  },
+  emit() {
+    const m = run.trace.model, rows = m.emissions.slice(0, 40), max = maxAbs(rows);
+    const top = m.contributions[sel][m.predicted[sel]];
+    return `<div class="scroll"><table class="heat"><thead><tr><th class="side">واژه</th>${m.labels.map(l => `<th title="${esc(name(l))}" class="ltr">${l}</th>`).join("")}</tr></thead><tbody>${rows.map((r, i) => {
+      const best = r.indexOf(Math.max(...r));
+      return `<tr class="in" style="--i:${i}"><th class="side"><button class="btn" data-sel="${i}">${esc(words()[i].normalized)}</button></th>${r.map((v, j) => `<td class="num ${j === best ? "top" : ""}" style="background:${shade(v, max)}">${fix(v, 1)}</td>`).join("")}</tr>`;
+    }).join("")}</tbody></table></div>
+    <h2 style="margin-top:20px">چرا «${esc(words()[sel].normalized)}» برچسب ${chip(m.predicted[sel])} گرفت؟</h2>
+    <p class="muted">بزرگ‌ترین وزن‌ها برای این برچسب (فیروزه‌ای موافق، اناری مخالف؛ طول میله اندازه است)</p>
+    <div class="bars">${top.map(([f, w]) => `<div class="bar" style="grid-template-columns:minmax(150px,max-content) 1fr 76px"><span class="ltr">${esc(f)}</span><span class="track"><span class="fill" style="width:${Math.abs(w) / Math.abs(top[0][1]) * 100}%;${w < 0 ? "background:var(--anar)" : ""}"></span></span><span class="num">${fix(w)}</span></div>`).join("")}</div>`;
+  },
+  trans() {
+    const m = run.trace.model, max = maxAbs(m.transitions);
+    return `<div class="scroll"><table class="heat"><thead><tr><th class="side">قبلی ↓</th>${m.labels.map(l => `<th class="ltr">${l}</th>`).join("")}</tr></thead><tbody>${m.transitions.map((r, i) =>
+      `<tr class="in" style="--i:${i}"><th class="side ltr">${m.labels[i]}</th>${r.map((v, j) => `<td class="num" style="background:${shade(v, max)}" title="${m.labels[i]} → ${m.labels[j]}">${fix(v, 1)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  },
+  vit() {
+    const m = run.trace.model, {scores, backpointers, path} = m.viterbi;
+    const n = Math.min(scores.length, 60), L = m.labels.length;
+    const dx = 108, dy = 30, left = 40, width = n * dx + left + 70, height = L * dy + 74;
+    const x = i => width - 70 - i * dx - dx / 2 + 16;           // first word on the right
+    const y = j => 62 + j * dy;
+    const col = Math.min(520, 6000 / n);                       // milliseconds per column
+    const curve = (i, a, b) => `M${x(i - 1) - 13},${y(a)} C${x(i - 1) - dx / 2},${y(a)} ${x(i) + dx / 2},${y(b)} ${x(i) + 13},${y(b)}`;
+    let edges = "", nodes = "", best = "";
+    for (let i = 0; i < n; i++) {
+      const lo = Math.min(...scores[i]), span = Math.max(...scores[i]) - lo || 1;
+      for (let j = 0; j < L; j++) {
+        const d = `--d:${i * col + j * 8}ms`, q = (scores[i][j] - lo) / span;
+        if (i) edges += `<path class="edge draw" pathLength="1" style="--d:${(i - .7) * col}ms" d="${curve(i, backpointers[i][j], j)}"/>`;
+        nodes += `<g class="node pop" data-sel="${i}" style="${d}"><title>${esc(words()[i].normalized)} · ${m.labels[j]}: ${fix(scores[i][j], 2)}${i ? " (از " + m.labels[backpointers[i][j]] + ")" : ""}</title><circle cx="${x(i)}" cy="${y(j)}" r="${7 + q * 6}" fill="${color(m.labels[j])}" fill-opacity="${.12 + q * q * .88}"/></g>`;
+      }
+      nodes += `<text class="pop" style="--d:${i * col}ms" x="${x(i)}" y="24" text-anchor="middle" fill="#f3f5fc" font-size="16" direction="rtl">${esc(words()[i].normalized.slice(0, 12))}</text>`;
+    }
+    for (let k = n - 1; k >= 0; k--) {                          // backtrace, last word first
+      const d = n * col + 200 + (n - 1 - k) * col * .7;
+      if (k) best += `<path class="best draw" pathLength="1" style="--d:${d}ms" d="M${x(k) + 13},${y(path[k])} C${x(k) + dx / 2},${y(path[k])} ${x(k - 1) - dx / 2},${y(path[k - 1])} ${x(k - 1) - 13},${y(path[k - 1])}"/>`;
+      best += `<g class="pop" style="--d:${d}ms" pointer-events="none"><circle cx="${x(k)}" cy="${y(path[k])}" r="14" fill="${color(m.labels[path[k]])}" stroke="#ffbe3d" stroke-width="3"/><text x="${x(k)}" y="${y(path[k]) + 4}" font-size="9" font-weight="800" text-anchor="middle" fill="#0b1232">${m.labels[path[k]]}</text></g>`;
+    }
+    const route = path.slice(0, n).map((j, k) => `${k ? "L" : "M"}${x(k)},${y(j)}`).join("");
+    if (!reduced && n > 1) best += `<circle r="6" fill="#fff" opacity="0"><set attributeName="opacity" to="1" begin="${(n * col + 200 + n * col * .7) / 1000}s"/><animateMotion dur="${n * .45}s" repeatCount="indefinite" begin="${(n * col + 200 + n * col * .7) / 1000}s" path="${route}"/></circle>`;
+    const axis = m.labels.map((l, j) => `<text x="${width - 8}" y="${y(j) + 4}" text-anchor="end" font-size="11" fill="${color(l)}">${l}</text>`).join("");
+    return `<div class="scroll" id="vit-scroll"><svg class="trellis" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="گراف Viterbi">${edges}${axis}${nodes}${best}</svg></div>
+    <p class="muted">امتیاز کل بهترین مسیر: <span class="ltr">${fix(Math.max(...scores[scores.length - 1]), 2)}</span>${scores.length > n ? " · فقط ۶۰ توکن اول رسم شده" : ""} · نگه‌داشتن نشانگر روی هر گره امتیاز و مبدأ آن را نشان می‌دهد.</p>`;
+  },
+  marg() {
+    const row = run.trace.model.marginal_distributions[sel];
+    return picker(true) + bars(Object.entries(row).sort((a, b) => b[1] - a[1]).slice(0, 6), words()[sel].predicted_upos, pct);
+  },
+  sub() {
+    return `<div class="flow" style="--step:${Math.min(110, 2200 / words().length)}ms">${run.trace.model.word_to_subword_alignment.map((a, i) =>
+      `<div class="sub in" style="--i:${i}"><span class="tok">${esc(a.word)}</span><div class="pieces">${a.subword_tokens.map((p, k) => `<span class="piece cut" style="--i:${i + k + 3}${k ? ";opacity:.65" : ""}">${esc(p)}</span>`).join("")}</div></div>`).join("")}</div>`;
+  },
+  soft() {
+    const row = run.trace.model.per_word_distributions[sel];
+    return picker(true) + bars(Object.entries(row).sort((a, b) => b[1] - a[1]).slice(0, 6), words()[sel].predicted_upos, pct);
+  },
+  count() {
+    const counts = ds.tag_counts || {};
+    return `<p class="muted">فراوانی در کل پیکره</p>` + bars(Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 8), words()[0].predicted_upos, fa);
+  },
+  out() {
+    const gold = goldFor(run);
+    const good = gold && words().filter((t, i) => t.predicted_upos === gold[i]).length;
+    return `<div class="flow" style="--step:${Math.min(110, 2200 / words().length)}ms">${words().map((t, i) =>
+      `<span class="tok flip ${gold && gold[i] !== t.predicted_upos ? "wrong" : ""}" style="--i:${i};border-bottom:5px solid ${color(t.predicted_upos)}">${esc(t.surface)}<br>${chip(t.predicted_upos)}<small>${esc(name(t.predicted_upos))}${gold && gold[i] !== t.predicted_upos ? `<br>درست: ${esc(gold[i])}` : ""}</small></span>`).join("")}</div>
+      ${gold ? `<p>در مقایسه با برچسب پیکره: ${fa(good)} از ${fa(gold.length)} درست.</p>` : ""}
+      <p class="muted">${run.latency_ms != null ? `زمان اجرای مدل: <span class="ltr">${fix(run.latency_ms, 1)} ms</span>` : ""}</p>`;
+  }
+};
 
-			const renderErrors = (query = "") => {
-				const model = evaluatedModels().find((item) => item.model_id === $("#error-model-select").value);
-				const root = $("#confusion-matrix"); root.replaceChildren(); const errorRoot = $("#error-examples"); errorRoot.replaceChildren();
-				if (!model?.metrics?.confusion_matrix || !model.errors) { root.innerHTML = '<span class="tiny-note">Confusion matrix unavailable until a test evaluation is saved.</span>'; errorRoot.innerHTML = '<span class="tiny-note">No real model error examples are available.</span>'; return; }
-				const matrix = model.metrics.confusion_matrix; const labels = matrix.labels || []; const values = matrix.values || [];
-				const max = Math.max(1, ...values.flat());
-				const header = document.createElement("div"); header.className = "confusion-row"; const blank = document.createElement("span"); blank.className = "confusion-cell head"; blank.textContent = "G\\P"; header.append(blank); labels.forEach((tag) => { const cell = document.createElement("span"); cell.className = "confusion-cell head"; cell.textContent = tag; header.append(cell); }); root.append(header);
-				labels.forEach((actual, rowIndex) => { const row = document.createElement("div"); row.className = "confusion-row"; const title = document.createElement("span"); title.className = "confusion-cell head"; title.textContent = actual; row.append(title); labels.forEach((guess, colIndex) => { const count = values[rowIndex]?.[colIndex] || 0; const cell = document.createElement("button"); cell.className = `confusion-cell ${count ? "interactive" : ""}`; cell.textContent = count ? number(count) : ""; cell.title = `${actual} → ${guess}: ${count}`; cell.style.background = count ? `rgba(154,140,255,${.13 + .75 * count / max})` : "#1c202c"; if (actual === guess && count) cell.style.background = `rgba(102,216,209,${.18 + .55 * count / max})`; cell.disabled = !count; cell.addEventListener("click", () => { activeError = actual === guess ? null : [actual, guess]; renderErrors($("#error-search").value); }); row.append(cell); }); root.append(row); });
-				const errors = model.errors.examples || [];
-				errors.filter((item) => (!activeError || (item.gold === activeError[0] && item.predicted === activeError[1])) && `${item.token} ${item.sentence} ${item.gold} ${item.predicted}`.toLowerCase().includes(query.toLowerCase())).slice(0, 80).forEach((item) => {
-					const card = document.createElement("div"); card.className = "example-row"; const sentence = document.createElement("span"); sentence.className = "example-text"; sentence.dir = "rtl"; sentence.textContent = item.sentence; const meta = document.createElement("span"); meta.className = "example-meta"; meta.textContent = `${item.token} · gold ${item.gold} → predicted ${item.predicted} · ${item.model_id}`; card.append(sentence, meta); errorRoot.append(card);
-				});
-				if (!errorRoot.children.length) errorRoot.innerHTML = '<span class="tiny-note">No examples match this filter.</span>';
-			};
-			$("#error-model-select").addEventListener("change", () => { activeError = null; renderErrors($("#error-search").value); });
-			$("#error-search").addEventListener("input", (event) => renderErrors(event.target.value));
+function goldFor(r) {
+  const ex = examples.find(e => e.text === r.trace.original_text);
+  return ex && ex.tokens.length === r.tokens.length && ex.tokens.every((t, i) => t.form === r.tokens[i].surface) ? ex.tokens.map(t => t.upos) : null;
+}
 
-			const stageDetailContent = () => {
-				const model = traceData?.trace?.model;
-				const trace = traceData?.trace;
-				const addGrid = (items) => `<div class="stage-detail-grid">${items.map(([k,v]) => `<div class="stage-kv"><b>${k}</b><span>${String(v ?? "در دسترس نیست")}</span></div>`).join("")}</div>`;
-				if (stageIndex === 0) return addGrid([["متن اصلی", $("#sentence-input")?.value || ""], ["منبع", activeExample ? "مثال واقعی پیکره" : "ورودی کاربر"]]);
-				if (stageIndex === 1) return addGrid([["متن نرمال‌شده", trace?.normalized_text || $("#sentence-input")?.value || ""], ["تغییر یونیکد", trace?.normalization_changes?.unicode_normalization ? "رخ داده" : "رخ نداده"], ["نگاشت ی/ک", trace?.normalization_changes?.arabic_persian_character_mapping ? "رخ داده" : "مشاهد نشده"], ["نیم‌فاصله", trace?.normalization_changes?.zwnj_preserved ? "حفظ شده" : "وجود ندارد"]]);
-				if (stageIndex === 2) return `<div class="token-flow" dir="rtl">${currentTokens.map((t,i) => `<button class="token-unit" data-stage-token="${i}"><span class="token-word">${t.surface || t.form}</span><span class="tiny-note ltr">${i+1} · ${t.start ?? "-"}:${t.end ?? "-"}</span></button>`).join("")}</div>`;
-				if (stageIndex === 3) {
-					if (model?.features) return addGrid(model.features.flatMap((row,i) => [[`توکن ${i+1} ویژگی`, Object.entries(row).slice(0,12).map(([k,v]) => `${k}=${v}`).join(" | ")]]));
-					if (model?.word_to_subword_alignment) return model.word_to_subword_alignment.map((row)=>`<div><b>${row.word_index+1}. ${row.word}</b><div class="ltr">${row.subword_tokens.join(" · ")}</div></div>`).join("");
-					return "ویژگی یا قطعه‌بندی زیرواژه برای این مدل در دسترس نیست.";
-				}
-				if (stageIndex === 4) {
-					const distributions = model?.marginal_distributions || model?.per_word_distributions;
-					if (distributions) return distributions.map((row,i) => `<div style="margin:6px 0"><b>توکن ${i+1}</b><div class="ltr">${Object.entries(row).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([tag,score])=>`${tag}:${Number(score).toFixed(4)}`).join(" · ")}</div></div>`).join("");
-					return "توزیع واقعی مدل در این مدل یا این نسخه موجود نیست. امتیاز ساختگی نمایش داده نمی‌شود.";
-				}
-				if (stageIndex === 5) return addGrid([["مدل", traceData?.model_id || model?.model_id || ""], ["برچسب‌های نهایی", currentTokens.map(t=>t.predicted_upos||t.upos||"-").join(" · ")], ["ملاحظات", "CRF یک تصمیم‌گیری دنباله‌ای انجام می‌دهد؛ marginalها احتمال‌های کالیبره‌شده نیستند."]]);
-				return addGrid([["مدل استفاده‌شده", traceData?.model_id || model?.model_id || ""], ["برچسب نهایی", currentTokens.map(t=>t.predicted_upos||t.upos||"-").join(" · ")], ["Latency", traceData?.latency_ms == null ? "در دسترس نیست" : `${traceData.latency_ms.toFixed(3)} ms`], ["منبع", traceData?.source || "gold_annotation"]]);
-			};
-			const renderStages = () => {
-				const list = $("#stage-list"); if (!list) return;
-				list.innerHTML = stageNames.map((name,i)=>`<button class="stage-step ${i===stageIndex?"active":i<stageIndex?"done":""}" data-stage="${i}"><span class="stage-number">مرحله ${i+1}</span>${name}</button>`).join("");
-				list.querySelectorAll(".stage-step").forEach(button=>button.addEventListener("click",()=>{stageIndex=Number(button.dataset.stage); renderStages();}));
-				$("#stage-detail").innerHTML = stageDetailContent();
-				$("#stage-detail").querySelectorAll("[data-stage-token]").forEach(button=>button.addEventListener("click",()=>renderInspector(Number(button.dataset.stageToken))));
-			};
-			$("#stage-prev")?.addEventListener("click",()=>{stageIndex=Math.max(0,stageIndex-1);renderStages();});
-			$("#stage-next")?.addEventListener("click",()=>{stageIndex=Math.min(stageNames.length-1,stageIndex+1);renderStages();});
-			$("#stage-reset")?.addEventListener("click",()=>{clearInterval(stageTimer);stageIndex=0;renderStages();});
-			$("#stage-stop")?.addEventListener("click",()=>clearInterval(stageTimer));
-			$("#stage-auto")?.addEventListener("click",()=>{clearInterval(stageTimer);stageIndex=0;renderStages();stageTimer=setInterval(()=>{if(stageIndex>=stageNames.length-1){clearInterval(stageTimer);return;}stageIndex++;renderStages();},700);});
+function render() {
+  const list = steps();
+  $("#rail").innerHTML = list.map((k, i) => `<button style="--c:${actOf(k)[1]}" data-step="${i}" class="${run && i < stage ? "done" : ""}" ${run && i === stage ? 'aria-current="step"' : ""} ${run ? "" : "disabled"}><b>${fa(i + 1)}</b>${SHORT[k] || SCREENS[k][0]}</button>`).join("");
+  const now = $("#rail [aria-current]"), rail = $("#rail");
+  if (now) rail.scrollLeft += now.getBoundingClientRect().left + now.offsetWidth / 2 - rail.getBoundingClientRect().left - rail.clientWidth / 2;
+  ["prev", "play", "next", "replay"].forEach(id => $("#" + id).disabled = !run);
+  $("#play").textContent = playing ? "توقف" : "پخش";
+  if (!run) return;
+  $("#prev").disabled = stage === 0; $("#next").disabled = stage === list.length - 1;
+  draw();
+}
+function draw() {
+  const key = steps()[stage], box = $("#stage-detail");
+  stepper = null;
+  box.classList.remove("paused");
+  box.innerHTML = `<button class="btn fs" data-full>تمام‌صفحه</button><h2>${SCREENS[key][0]}</h2><p>${SCREENS[key][1]}</p><div>${VIEW[key]()}</div>`;
+  if (stepper) stepper.show(reduced ? stepper.n - 1 : 0);
+  if (key === "vit") { const s = $("#vit-scroll"); s.scrollLeft = s.scrollWidth; }
+  $("#progress").style.width = ((stage + 1) / steps().length * 100) + "%";
+}
+/* autoplay waits for the current stage's animation to finish, then holds */
+function schedule() {
+  clearTimeout(timer);
+  if (!playing) return;
+  if (stepper && stepper.at < stepper.n - 1) { timer = setTimeout(() => { if (!stepper) return schedule(); stepper.show(stepper.at + 1); schedule(); }, stepper.ms / Number($("#speed").value)); return; }
+  const ends = $("#stage-detail").getAnimations({subtree: true}).map(a => a.effect.getComputedTiming().endTime - (a.currentTime || 0));
+  const speed = Number($("#speed").value);
+  $("#stage-detail").getAnimations({subtree: true}).forEach(a => a.playbackRate = speed);
+  timer = setTimeout(() => {
+    if (stage >= steps().length - 1) { playing = false; render(); return; }
+    stage++; render(); schedule();
+  }, (Math.max(0, ...ends) + 2600) / speed);
+}
+function go(i) { if (!run) return; stage = Math.max(0, Math.min(steps().length - 1, i)); render(); schedule(); }
+function stop() { playing = false; clearTimeout(timer); if (run) { $("#play").textContent = "پخش"; $("#stage-detail").classList.add("paused"); } }
 
-			const initialize = async () => {
-				if (!data.schema_version) { $("#studio-message").textContent = "No embedded research data. Prepare the corpus and export the standalone application."; }
-				populateExamples(); await updateModelSelects(); renderUpos(); renderDataset(); renderEvaluation(); renderStages();
-			};
-			initialize();
-		})();
-	</script>
+$("#rail").onclick = e => { const b = e.target.closest("[data-step]"); if (b) go(Number(b.dataset.step)); };
+$("#prev").onclick = () => go(stage - 1);
+$("#next").onclick = () => go(stage + 1);
+$("#replay").onclick = () => go(stage);
+$("#speed").onchange = () => schedule();
+$("#play").onclick = () => {
+  if (playing) return stop();
+  playing = true;
+  if (stage === steps().length - 1) stage = 0;
+  render(); schedule();
+};
+$("#stage-detail").onclick = e => {
+  if (e.target.closest("[data-full]")) { const s = $("#stage-detail"); document.fullscreenElement ? document.exitFullscreen() : s.requestFullscreen?.(); return; }
+  const move = e.target.closest("[data-move]");
+  if (move && stepper) { stop(); stepper.show(stepper.at + Number(move.dataset.move)); return; }
+  const b = e.target.closest("[data-sel]"); if (!b) return;
+  sel = Number(b.dataset.sel);
+  if (steps()[stage] === "vit") return;
+  stop(); draw();
+};
+addEventListener("keydown", e => {
+  if (!run || !$("#page-lab").classList.contains("active") || /TEXTAREA|SELECT|INPUT|BUTTON/.test(e.target.tagName)) return;
+  if (e.key === "ArrowLeft") go(stage + 1);
+  else if (e.key === "ArrowRight") go(stage - 1);
+  else if (e.key === " ") $("#play").click();
+  else return;
+  e.preventDefault();
+});
+
+/* ───────── running the model ───────── */
+function show(result) {
+  run = result; stage = 0; sel = 0; playing = !reduced;
+  const gold = goldFor(run);
+  $("#result-box").hidden = false;
+  $("#result").innerHTML = run.tokens.map((t, i) => `<tr><td>${fa(i + 1)}</td><td>${esc(t.surface)}</td><td>${esc(t.normalized)}</td><td>${chip(t.predicted_upos)}</td><td>${gold ? chip(gold[i]) : "—"}</td></tr>`).join("");
+  render(); schedule(); remember(run.trace.original_text);
+  $("#rail").scrollIntoView({block: "start"});
+}
+let request = 0;
+$("#run").onclick = async () => {
+  const text = $("#text").value.trim(), model = $("#model").value, id = ++request;
+  if (!text) { $("#message").textContent = "اول یک جمله بنویسید."; return; }
+  stop(); $("#run").disabled = true; $("#message").textContent = "در حال اجرای مدل…";
+  try {
+    if (location.protocol === "file:") throw new TypeError("offline");
+    const response = await fetch("/api/tag", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({text, model_id: model})});
+    const body = await response.json();
+    if (id !== request) return;
+    if (!response.ok) throw new Error(body.detail?.message || body.error?.message || "خطای سرور");
+    await addClassic(body);
+    if (id !== request) return;
+    $("#message").textContent = ""; show(body); playMovie();
+  } catch (error) {
+    const demo = demos.find(d => d.trace.original_text === text && d.model_id === model);
+    if (error instanceof TypeError && demo) { $("#message").textContent = "بازپخش یک اجرای ضبط‌شده‌ی CRF (سرور روشن نیست)."; show(demo); playMovie(); }
+    else $("#message").textContent = error instanceof TypeError
+      ? "سرور محلی در دسترس نیست. run_local.ps1 را اجرا کنید و http://127.0.0.1:8000 را باز کنید. بدون سرور فقط جمله‌های ضبط‌شده پخش می‌شوند."
+      : "اجرا نشد: " + error.message;
+  } finally { $("#run").disabled = false; film.wanted = false; }
+};
+$("#text").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) $("#run").click(); });
+$("#model").onchange = () => { stop(); run = null; stage = 0; $("#result-box").hidden = true; $("#progress").style.width = "0"; $("#stage-detail").innerHTML = '<p class="muted">برای دیدن مسیر این مدل «تحلیل کن» را بزنید.</p>'; render(); };
+
+const sampleTexts = [...demos.map(d => d.trace.original_text), ...examples.filter(e => e.tokens.length <= 30).concat(examples).slice(0, 40).map(e => e.text)];
+$("#sample").innerHTML = '<option value="">انتخاب جمله‌ی نمونه</option>' + sampleTexts.map((t, i) => `<option value="${i}">${i < demos.length ? "" : "پیکره: "}${esc(t.slice(0, 60))}</option>`).join("");
+$("#sample").onchange = e => { if (e.target.value !== "") $("#text").value = sampleTexts[e.target.value]; };
+
+/* ───────── textbook analyses (J. Allen) ───────── */
+let stepper = null;
+const SHORT = {morph: "صرف", emit: "امتیازها", trans: "گذارها", vit: "Viterbi مدل", marg: "احتمال‌ها", lex: "واژگانی", chain: "مارکوف", hmm: "Viterbi کتاب", chart: "Chart", tree: "درخت", out: "نتیجه"};
+const NEEDS_CLASSIC = new Set(["morph", "lex", "chain", "hmm", "chart", "tree"]);
+const ACTS = [["آماده‌سازی متن", "#35d0c0", ["raw", "norm", "tok", "morph"]], ["مدل اصلی", "#c3a6ff", ["feat", "emit", "trans", "vit", "marg", "sub", "soft", "count"]],
+  ["روش احتمالاتی کتاب", "#ffbe3d", ["lex", "chain", "hmm"]], ["نحو", "#ff8fa3", ["chart", "tree"]], ["نتیجه", "#f3f5fc", ["out"]]];
+const actOf = k => ACTS.find(a => a[2].includes(k));
+$("#acts").innerHTML = ACTS.map(a => `<span style="--c:${a[1]}">${a[0]}</span>`).join("");
+
+Object.assign(SCREENS, {
+  morph: ["صرف: شبکه‌ی حالت متناهی", "هر واژه از میان حالت‌ها رد می‌شود و تکه‌هایش جدا می‌شود. این تحلیل قاعده‌مند و توضیحی است و مدل از آن استفاده نمی‌کند. روی واژه‌ها بزنید."],
+  lex: ["احتمال واژگانی", "P(واژه | برچسب): از بین همه‌ی دفعه‌هایی که یک برچسب در داده‌ی آموزش آمده، چند بار همین واژه بوده است."],
+  chain: ["زنجیره‌ی مارکوف برچسب‌ها", "هر گره یک برچسب و ضخامت هر یال P(برچسب بعدی | برچسب فعلی) است. نقطه‌ی روشن مسیر جمله‌ی شما را می‌پیماید."],
+  hmm: ["Viterbi به روش کتاب، خانه به خانه", "امتیاز هر خانه = بزرگ‌ترین (امتیاز قبلی × احتمال گذار) × احتمال واژگانی. قدم به قدم جلو بروید."],
+  chart: ["Chart Parser پایین به بالا", "هر طاق یک سازه‌ی کامل روی همان واژه‌هاست. طاق کوتاه فیروزه‌ای کمان فعالی است که هنوز منتظر ادامه‌ی قانون است. در قدم آخر، سازه‌های درخت نهایی روشن می‌مانند."],
+  tree: ["درخت تجزیه", "سازه‌هایی که Chart ساخته، از برگ تا ریشه. دستور زبان کوچک و دست‌نویس است و جمله‌های پیچیده ممکن است ناقص بمانند."]
+});
+PIPE.crf = ["raw", "norm", "tok", "morph", "feat", "emit", "trans", "vit", "marg", "lex", "chain", "hmm", "chart", "tree", "out"];
+PIPE.transformer = ["raw", "norm", "tok", "morph", "sub", "soft", "lex", "chain", "hmm", "chart", "tree", "out"];
+PIPE.majority = ["raw", "norm", "tok", "morph", "count", "lex", "chain", "hmm", "chart", "tree", "out"];
+
+async function addClassic(result) {
+  try {
+    const response = await fetch("/api/classic", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({words: result.tokens.map(t => t.normalized), tags: result.tokens.map(t => t.predicted_upos)})});
+    const extra = response.ok ? await response.json() : null;
+    if (extra?.hmm && extra.syntax) result.classic = extra;
+  } catch {}
+}
+const sci = ln => { if (!isFinite(ln)) return "0"; const l = ln / Math.LN10, e = Math.floor(l); return e >= -3 ? Math.exp(ln).toFixed(4) : `${(10 ** (l - e)).toFixed(2)}×10<sup>${e}</sup>`; };
+const prob = p => sci(Math.log(p));
+const makeStepper = (n, ms, paint) => {
+  stepper = {n, ms, at: 0, show(i) {
+    this.at = Math.max(0, Math.min(n - 1, i)); paint(this.at);
+    const r = $("#step-range"); if (r) { r.value = this.at; $("#step-count").textContent = `${fa(this.at + 1)} از ${fa(n)}`; }
+  }};
+  return `<div class="stepper"><button class="btn" data-move="-1">قدم قبل</button><button class="btn" data-move="1">قدم بعد</button><input type="range" id="step-range" min="0" max="${n - 1}" value="0" aria-label="قدم"><span class="muted" id="step-count"></span></div>`;
+};
+$("#stage-detail").addEventListener("input", e => { if (e.target.id === "step-range" && stepper) { stop(); stepper.show(Number(e.target.value)); } });
+
+VIEW.morph = () => {
+  const all = run.classic.morphology, parts = all[sel] || all[0];
+  const slots = ["پیشوند فعلی", "ریشه", "جمع", "تفضیلی", "نکره / میانجی", "ضمیر / فعل ربطی", "شناسه"];
+  const W = 960, x = i => W - 90 - i * ((W - 180) / (slots.length + 1));
+  const at = slot => slots.indexOf(slot) + 1;
+  const path = [0, ...parts.map(p => at(p.slot)), slots.length + 1];
+  const arc = (a, b) => `M${x(a)},130 Q${(x(a) + x(b)) / 2},${b - a > 1 ? 130 - 34 * (b - a) : 130} ${x(b)},130`;
+  let svg = "";
+  for (let i = 0; i <= slots.length; i++) svg += `<path class="e" stroke-width="1" opacity=".5" d="${arc(i, i + 1)}"/>`;
+  path.slice(1).forEach((to, k) => { svg += `<path class="e hot d" pathLength="1" stroke-width="3" style="--d:${k * 550}ms" d="${arc(path[k], to)}"/>`; });
+  ["شروع", ...slots, "پایان"].forEach((label, i) => {
+    const hit = parts.find(p => at(p.slot) === i), k = path.indexOf(i);
+    svg += `<circle cx="${x(i)}" cy="130" r="17" fill="#162560" stroke="${k >= 0 ? "#ffbe3d" : "#6178c8"}" stroke-width="2"/><text x="${x(i)}" y="168" font-size="12" direction="rtl" opacity=".75">${label}</text>`;
+    if (hit) svg += `<g class="p" style="--d:${k * 550}ms"><rect x="${x(i) - 48}" y="188" width="96" height="42" rx="10" fill="#35d0c0"/><text x="${x(i)}" y="216" font-size="20" direction="rtl" style="fill:#0b1232">${esc(hit.text)}</text></g>`;
+  });
+  if (!reduced) svg += `<circle class="spark" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" path="${path.slice(1).map((to, k) => k ? arc(path[k], to).replace(/^M[^Q]+/, "") : arc(path[k], to)).join(" ")}"/></circle>`;
+  return picker() + `<div class="scroll"><svg class="g" width="${W}" height="245" viewBox="0 0 ${W} 245">${svg}</svg></div>
+    <div class="flow">${all.map((p, i) => `<span class="feat in" style="--i:${i}">${p.map(m => esc(m.text)).join(" + ")}</span>`).join("")}</div>`;
+};
+
+VIEW.lex = () => {
+  const h = run.classic.hmm;
+  const i = Math.min(sel, h.words.length - 1), row = h.lexical[i];
+  const best = row.map((v, j) => [h.tags[j], v]).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const source = h.sources[i];
+  const note = source === "known" ? "این واژه در داده‌ی آموزش دیده شده است." : source.startsWith("suffix:") ? `واژه‌ی دیده‌نشده است. احتمال از پایانه‌ی «${esc(source.slice(7))}» در واژه‌های کم‌یاب تخمین زده شد.` : "عدد و نشانه با قاعده شناخته می‌شوند.";
+  return picker() + `<p class="muted">${note}</p>` + bars(best, best[0][0], v => v.toExponential(2)) + `<div class="flow">${best.filter(([t]) => h.counts[i][t]).map(([t, v], k) =>
+    `<div class="feat in ltr" style="--i:${k + 4}">P(${esc(h.words[i])} | ${t}) = ${h.counts[i][t]} / ${h.tag_counts[h.tags.indexOf(t)]} ≈ ${v.toExponential(2)}</div>`).join("")}</div>`;
+};
+
+VIEW.chain = () => {
+  const h = run.classic.hmm, n = h.tags.length, W = 660, c = W / 2;
+  const pos = i => [c + 270 * Math.cos(i / n * 2 * Math.PI - Math.PI / 2), c + 270 * Math.sin(i / n * 2 * Math.PI - Math.PI / 2)];
+  const curve = (i, j) => { const [a, b] = pos(i), [d, e] = pos(j); if (i === j) return `M${a - 8},${b - 12} C${a - 50},${b - 62} ${a + 50},${b - 62} ${a + 8},${b - 12}`; return `M${a},${b} Q${c + ((a + d) / 2 - c) * .28 + (e - b) * .08},${c + ((b + e) / 2 - c) * .28 - (d - a) * .08} ${d},${e}`; };
+  let base = "";
+  h.transitions.forEach((r, i) => r.forEach((p, j) => { if (p > .07) base += `<path class="e" d="${curve(i, j)}" stroke-width="${p * 9}" opacity="${.12 + p * .7}"><title>P(${h.tags[j]} | ${h.tags[i]}) = ${p.toFixed(3)}</title></path>`; }));
+  const nodes = h.tags.map((t, i) => { const [a, b] = pos(i), on = h.path.includes(i); return `<g id="mk${i}"><circle cx="${a}" cy="${b}" r="${on ? 25 : 19}" fill="${color(t)}" fill-opacity="${on ? 1 : .35}"/><text x="${a}" y="${b + 4}" font-size="9.5" font-weight="800" style="fill:#0b1232">${t}</text></g>`; }).join("");
+  const controls = makeStepper(h.path.length, 1100, k => {
+    const to = h.path[k], from = k ? h.path[k - 1] : -1;
+    $("#mk-hot").innerHTML = h.path.slice(1, k + 1).map((j, m) => `<path class="e hot" d="${curve(h.path[m], j)}" stroke-width="3" opacity="${m === k - 1 ? 1 : .45}"/>`).join("")
+      + (k && !reduced ? `<circle class="spark" r="7"><animateMotion dur="0.9s" fill="freeze" begin="indefinite" path="${curve(from, to)}"/></circle>` : "");
+    $("#mk-hot animateMotion")?.beginElement();
+    $("#mk-note").innerHTML = `<div style="font-size:26px">${esc(h.words[k])}</div>${chip(h.tags[to])}<p class="formula">P(${h.tags[to]} | ${k ? h.tags[from] : "START"}) = ${(k ? h.transitions[from][to] : h.start[to]).toFixed(4)}</p>`;
+  });
+  return controls + `<div class="split"><div class="scroll"><svg class="g" width="${W}" height="${W}" viewBox="0 0 ${W} ${W}">${base}<g id="mk-hot"></g>${nodes}</svg></div><div class="calc" id="mk-note" style="text-align:center"></div></div>`;
+};
+
+VIEW.hmm = () => {
+  const h = run.classic.hmm, n = Math.min(h.words.length, 30), K = 5;
+  const cols = Array.from({length: n}, (_, i) => {          // five strongest tags per word, always including the winner
+    const top = h.tags.map((_, j) => j).sort((a, b) => h.log_scores[i][b] - h.log_scores[i][a]).slice(0, K);
+    if (!top.includes(h.path[i])) top[K - 1] = h.path[i];
+    return top;
+  });
+  const dx = 128, dy = 66, W = n * dx + 20, H = K * dy + 70;
+  const x = i => W - 10 - i * dx - dx / 2, y = r => 72 + r * dy;
+  const cells = cols.flatMap((c, i) => c.map((j, r) => ({i, j, r})));
+  const total = cells.length + n;                           // cells first, then the backtrace
+  const paint = k => {
+    const done = cells.slice(0, Math.min(k + 1, cells.length));
+    const back = Math.max(0, k - cells.length + 1);
+    const current = k < cells.length ? cells[k] : null;
+    let svg = h.words.slice(0, n).map((w, i) => `<text x="${x(i)}" y="24" font-size="16" direction="rtl">${esc(w.slice(0, 12))}</text>`).join("");
+    const rowOf = (i, j) => cols[i].indexOf(j);
+    done.forEach(({i, j, r}) => {
+      const from = h.backpointers[i][j];
+      if (i && rowOf(i - 1, from) >= 0) svg += `<path class="e" stroke-width="1.2" opacity=".55" d="M${x(i - 1) - 48},${y(rowOf(i - 1, from))} L${x(i) + 48},${y(r)}"/>`;
+    });
+    if (current?.i) cols[current.i - 1].forEach((p, r) => { svg += `<path class="e d" pathLength="1" stroke="#35d0c0" style="stroke:#35d0c0" stroke-width="2" d="M${x(current.i - 1) - 48},${y(r)} L${x(current.i) + 48},${y(current.r)}"/>`; });
+    for (let b = 0; b < back; b++) { const i = n - 1 - b; if (i) svg += `<path class="e hot ${b === back - 1 ? "d" : ""}" pathLength="1" stroke-width="4" d="M${x(i) + 48},${y(rowOf(i, h.path[i]))} L${x(i - 1) - 48},${y(rowOf(i - 1, h.path[i - 1]))}"/>`; }
+    cells.forEach(({i, j, r}, c) => {
+      const filled = c <= k, win = back && i >= n - back && h.path[i] === j, now = current && current.i === i && current.j === j;
+      svg += `<g opacity="${filled ? 1 : .25}"><rect x="${x(i) - 48}" y="${y(r) - 22}" width="96" height="44" rx="10" fill="${now ? "#35d0c0" : "#162560"}" stroke="${win ? "#ffbe3d" : color(h.tags[j])}" stroke-width="${win ? 4 : 1.5}"/>
+        <text x="${x(i)}" y="${y(r) - 4}" font-size="11" font-weight="800" style="fill:${now ? "#0b1232" : color(h.tags[j])}">${h.tags[j]}</text>${filled ? `<text x="${x(i)}" y="${y(r) + 14}" font-size="11" style="fill:${now ? "#0b1232" : "#f3f5fc"}">${(h.log_scores[i][j] / Math.LN10).toFixed(2)}</text>` : ""}</g>`;
+    });
+    $("#hmm-svg").innerHTML = svg;
+    const scroll = $("#hmm-scroll"), col = current ? current.i : Math.max(0, n - back);
+    scroll.scrollLeft = x(col) - scroll.clientWidth / 2;
+    let text;
+    if (current) {
+      const {i, j} = current, tag = h.tags[j], lex = h.lexical[i][j];
+      const lines = i ? cols[i - 1].map(p => [p, h.log_scores[i - 1][p] + Math.log(h.transitions[p][j])]).sort((a, b) => b[1] - a[1]) : [];
+      const best = i ? h.log_scores[i - 1][h.backpointers[i][j]] + Math.log(h.transitions[h.backpointers[i][j]][j]) : Math.log(h.start[j]);
+      text = `<div class="formula">SEQSCORE(${tag}, ${i + 1}) ${i ? "= max( SEQSCORE(prev) × P(" + tag + " | prev) )" : "= P(" + tag + " | START)"} × P(${esc(h.words[i])} | ${tag})</div>`
+        + lines.map(([p, v]) => `<div class="line ${p === h.backpointers[i][j] ? "win" : ""} ltr"><span>${h.tags[p]}</span><span>${sci(h.log_scores[i - 1][p])} × ${prob(h.transitions[p][j])}</span><span>= ${sci(v)}</span></div>`).join("")
+        + `<div class="line win ltr"><span>${tag}</span><span>${sci(best)} × ${prob(lex)}</span><span>= ${sci(h.log_scores[i][j])}</span></div><p class="muted">احتمال پیشرو (forward) نرمال‌شده‌ی این خانه: <span class="ltr">${h.forward[i][j].toFixed(4)}</span> · عدد داخل خانه‌ها log₁₀ است.</p>`;
+    } else {
+      const differ = run.tokens.slice(0, n).filter((t, i) => t.predicted_upos !== h.predicted[i]);
+      text = `<div class="formula">BACKTRACE: C(T) = argmax SEQSCORE, C(i) = BACKPTR(C(i+1), i+1)</div><div class="flow">${h.words.slice(0, n).map((w, i) => `<span class="tok">${esc(w)}<br>${i >= n - back ? chip(h.predicted[i]) : "…"}</span>`).join("")}</div>
+        <p>${differ.length ? "اختلاف با مدل اصلی: " + differ.map(t => `«${esc(t.normalized)}» (مدل اصلی ${esc(t.predicted_upos)})`).join("، ") : "HMM و مدل اصلی روی همه‌ی واژه‌ها هم‌نظرند."}</p>`;
+    }
+    $("#hmm-calc").innerHTML = text;
+  };
+  return makeStepper(total, 850, paint) + `<div class="stack"><div class="scroll" id="hmm-scroll"><svg class="g" id="hmm-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"></svg></div><div class="calc" id="hmm-calc"></div></div>
+    ${h.words.length > n ? '<p class="muted">فقط ۳۰ واژه‌ی اول رسم شده است.</p>' : ""}`;
+};
+
+const LABELS = {S: "جمله", NP: "گروه اسمی", NOM: "هسته‌ی اسمی", VP: "گروه فعلی", V: "فعل", PP: "گروه حرف‌اضافه‌ای", OBJ: "مفعول با «را»", COMP: "متمم", SBAR: "بند وابسته", RA: "را"};
+const nodeColor = l => TAGS[l] ? color(l) : {S: "#ffbe3d", VP: "#ff9d6c", NP: "#5fe0c8", PP: "#cfd8f5", OBJ: "#ff8fa3"}[l] || "#b9c3ee";
+const ruleText = (r, dot) => `${r.lhs} → ${[...r.rhs.slice(0, dot), "•", ...r.rhs.slice(dot)].join(" ")}`;
+function geometry(dx) {
+  const words = run.tokens.map(t => t.normalized), n = words.length, W = n * dx + 30;
+  return {words, n, W, x: p => W - 15 - p * dx};             // position 0 is the right edge
+}
+
+VIEW.chart = () => {
+  const s = run.classic.syntax;
+  if (s.skipped) return `<p>${esc(s.skipped)}</p>`;
+  const {words, n, W, x} = geometry(112);
+  const H = n * 40 + 130, base = H - 60;                     // one arch per span, taller for longer spans
+  const inTree = new Set();
+  const mark = id => { inTree.add(id); s.constituents[id].children.forEach(mark); };
+  s.roots.forEach(mark);
+  const paint = k => {
+    let svg = words.map((w, i) => `<text x="${(x(i) + x(i + 1)) / 2}" y="${base + 34}" font-size="17" direction="rtl">${esc(w.slice(0, 11))}</text>`).join("");
+    for (let p = 0; p <= n; p++) svg += `<circle cx="${x(p)}" cy="${base}" r="4" fill="#6178c8"/><text x="${x(p)}" y="${base + 54}" font-size="9" opacity=".5">${p}</text>`;
+    const spans = new Map();
+    s.events.slice(0, k + 1).forEach((e, m) => {
+      if (e.type !== "constituent") return;
+      const c = s.constituents[e.id], key = c.start + "-" + c.end;
+      const item = spans.get(key) || {c, labels: [], now: false, tree: false};
+      item.labels.push(c.label); item.c = c; item.now = item.now || m === k; item.tree = item.tree || inTree.has(e.id);
+      spans.set(key, item);
+    });
+    const last = k === s.events.length - 1;
+    [...spans.values()].sort((a, b) => a.now - b.now).forEach(({c, labels, now, tree}) => {
+      const len = c.end - c.start, a = x(c.start) - 8, b = x(c.end) + 8, y = base - 4 - len * 40, mid = (a + b) / 2;
+      const text = labels.slice(-3).join(" · "), w = text.length * 6.6 + 16, stroke = now || (last && tree) ? "#ffbe3d" : nodeColor(c.label);
+      svg += `<g opacity="${now || (last && tree) ? 1 : last ? .13 : .42}"><path class="e ${now ? "hot d" : ""}" pathLength="1" style="stroke:${stroke}" stroke-width="${now || (last && tree) ? 3.5 : 1.8}" d="M${a},${base} C${a},${y} ${a + 26},${y} ${mid},${y} C${b - 26},${y} ${b},${y} ${b},${base}"/><rect x="${mid - w / 2}" y="${y - 10}" width="${w}" height="20" rx="7" fill="${nodeColor(c.label)}"/><text x="${mid}" y="${y + 4}" font-size="10" font-weight="800" style="fill:#0b1232">${text}</text></g>`;
+    });
+    const active = s.events[k];
+    if (active.type === "arc") svg += `<path class="e d" pathLength="1" stroke-width="3" style="stroke:#35d0c0" d="M${x(active.start)},${base - 6} Q${(x(active.start) + x(active.end)) / 2},${base - 56} ${x(active.end)},${base - 6}"/>`;
+    $("#chart-svg").innerHTML = svg;
+    const e = s.events[k], c = e.type === "constituent" ? s.constituents[e.id] : null;
+    const scroll = $("#chart-scroll"); scroll.scrollLeft = x(c ? c.start : e.start) - scroll.clientWidth * .7;
+    $("#chart-log").innerHTML = c
+      ? `<div class="line win"><span>سازه‌ی کامل شد: <b class="ltr">${c.label}</b> ${esc(LABELS[c.label] || name(c.label))}</span><span>«${esc(words.slice(c.start, c.end).join(" "))}»</span></div>${c.rule != null ? `<p class="formula">${ruleText(s.rules[c.rule], s.rules[c.rule].rhs.length)}</p>` : '<p class="muted">برچسب واژه مستقیم وارد Chart می‌شود.</p>'}`
+      : `<div class="line"><span>کمان فعال از ${fa(e.start)} تا ${fa(e.end)}</span></div><p class="formula">${ruleText(s.rules[e.rule], e.dot)}</p><p class="muted">نقطه نشان می‌دهد قانون تا کجا دیده شده است.</p>`;
+  };
+  return makeStepper(s.events.length, 520, paint) + `<div class="calc" id="chart-log" style="min-height:96px"></div><div class="scroll" id="chart-scroll"><svg class="g" id="chart-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"></svg></div>
+    <p class="muted">${fa(s.constituents.length)} سازه و ${fa(s.arc_count)} کمان فعال ساخته شد.</p>`;
+};
+
+VIEW.tree = () => {
+  const s = run.classic.syntax;
+  if (s.skipped) return `<p>${esc(s.skipped)}</p>`;
+  const {words, n, W, x} = geometry(100);
+  const nodes = [], edges = [];
+  const height = id => { const c = s.constituents[id]; return c.children.length ? 1 + Math.max(...c.children.map(height)) : 1; };
+  const top = Math.max(...s.roots.map(height)), H = top * 58 + 90, base = H - 34;
+  const place = id => {
+    const c = s.constituents[id], h = height(id), px = (x(c.start) + x(c.end)) / 2, py = base - 20 - h * 58 + 18;
+    const kids = c.children.map(place);
+    kids.forEach(k => edges.push({a: [px, py], b: [k.x, k.y], d: (h - 1) * 260}));
+    if (!kids.length) edges.push({a: [px, py], b: [px, base - 22], d: 0});
+    nodes.push({x: px, y: py, label: c.label, ways: c.ways, d: (h - 1) * 260 + 160});
+    return {x: px, y: py};
+  };
+  s.roots.forEach(place);
+  const svg = edges.map(e => `<path class="e d" pathLength="1" style="--d:${e.d}ms" stroke-width="1.6" d="M${e.b[0]},${e.b[1] - 12} C${e.b[0]},${(e.a[1] + e.b[1]) / 2} ${e.a[0]},${(e.a[1] + e.b[1]) / 2} ${e.a[0]},${e.a[1] + 13}"/>`).join("")
+    + nodes.map(v => `<g class="p" style="--d:${v.d}ms"><title>${esc(LABELS[v.label] || name(v.label))}${v.ways > 1 ? " · " + v.ways + " راه ساخت (ابهام نحوی)" : ""}</title><rect x="${v.x - 30}" y="${v.y - 13}" width="60" height="26" rx="8" fill="${nodeColor(v.label)}"/><text x="${v.x}" y="${v.y + 4}" font-size="11" font-weight="800" style="fill:#0b1232">${v.label}${v.ways > 1 ? " *" : ""}</text></g>`).join("")
+    + words.map((w, i) => `<text x="${(x(i) + x(i + 1)) / 2}" y="${base}" font-size="17" direction="rtl">${esc(w.slice(0, 11))}</text>`).join("");
+  return `<p class="${s.complete ? "" : "muted"}">${s.complete ? "کل جمله به‌صورت یک S تجزیه شد." : "دستور زبان کوچک نتوانست کل جمله را یک S کند؛ این‌ها بزرگ‌ترین تکه‌های ساخته‌شده‌اند."} ستاره یعنی سازه بیش از یک راه ساخت دارد.</p><div class="scroll"><svg class="g" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${svg}</svg></div>`;
+};
+
+/* ───────── product touches: hero loop, history, shareable link ───────── */
+{
+  const d = demos[0];
+  const sample = d ? d.tokens.map(t => [t.surface, t.predicted_upos]) : (examples.find(e => e.tokens.length > 4 && e.tokens.length < 10)?.tokens || []).map(t => [t.form, t.upos]);
+  $("#demo").innerHTML = sample.map(([w, t], i) => `<span style="--i:${i}">${esc(w)}<i style="background:${color(t)};--i:${i}">${esc(t)}</i></span>`).join("");
+}
+function history_() { try { return JSON.parse(localStorage.getItem("pm-history")) || []; } catch { return []; } }
+function paintHistory() { $("#history").innerHTML = history_().map((t, i) => `<button class="btn" data-old="${i}">${esc(t)}</button>`).join(""); }
+function remember(text) { try { localStorage.setItem("pm-history", JSON.stringify([text, ...history_().filter(t => t !== text)].slice(0, 5))); } catch {} paintHistory(); }
+$("#history").onclick = e => { const b = e.target.closest("[data-old]"); if (b) $("#text").value = history_()[b.dataset.old]; };
+$("#share").onclick = async () => {
+  const link = location.href.split("#")[0] + "#q=" + encodeURIComponent($("#text").value.trim());
+  try { await navigator.clipboard.writeText(link); $("#message").textContent = "پیوند کپی شد. روی همین رایانه و با سرور روشن باز می‌شود."; } catch { $("#message").textContent = link; }
+};
+if (location.hash.startsWith("#q=")) { try { $("#text").value = decodeURIComponent(location.hash.slice(3)).slice(0, 5000); } catch {} }
+paintHistory();
+
+/* ───────── book lab: chapters 1–7 of J. Allen ───────── */
+let chapter = 1, players = [];
+const stopPlayers = () => { players.forEach(p => clearInterval(p.timer)); players = []; };
+const CHAPTERS = ["مقدمه: سطوح تحلیل", "مبانی زبان‌شناسی", "دستور و تجزیه", "ویژگی‌ها", "دستور زبان طبیعی", "تجزیه‌ی کارآمد", "رفع ابهام آماری"];
+const card = (title, note, body = "") => `<div class="box"><h2>${title}</h2><p class="muted">${note}</p>${body}</div>`;
+function player(host, n, ms, paint) {
+  host.innerHTML = `<div class="stepper"><button class="btn" data-a="play">پخش</button><button class="btn" data-a="prev">قدم قبل</button><button class="btn" data-a="next">قدم بعد</button><input type="range" min="0" max="${n - 1}" value="0" aria-label="قدم"><span class="muted"></span></div><div class="body"></div>`;
+  const body = host.querySelector(".body"), range = host.querySelector("input"), label = host.querySelector("span"), button = host.querySelector("[data-a=play]");
+  const p = {at: 0, timer: 0,
+    show(i) { this.at = Math.max(0, Math.min(n - 1, i)); range.value = this.at; label.textContent = `${fa(this.at + 1)} از ${fa(n)}`; paint(this.at, body); },
+    pause() { clearInterval(this.timer); this.timer = 0; button.textContent = "پخش"; },
+    play() { if (this.at === n - 1) this.show(0); button.textContent = "توقف"; this.timer = setInterval(() => this.at < n - 1 ? this.show(this.at + 1) : this.pause(), ms); }};
+  host.onclick = e => { const a = e.target.closest("[data-a]")?.dataset.a; if (!a) return;
+    if (a === "play") return p.timer ? p.pause() : p.play(); p.pause(); p.show(p.at + (a === "next" ? 1 : -1)); };
+  range.oninput = () => { p.pause(); p.show(Number(range.value)); };
+  players.push(p); p.show(0); return p;
+}
+const wordRow = (at = -1, done = 0) => `<div class="flow">${run.tokens.map((t, i) => `<span class="tok ${i === at ? "sel" : ""}" style="${i < done ? "opacity:.4" : ""}">${esc(t.normalized)}<br>${chip(t.predicted_upos)}</span>`).join("")}</div>`;
+const symbol = (s, extra = "") => `<span class="sym" style="--c:${nodeColor(s)};${extra}">${esc(s)}</span>`;
+
+/* bracketed phrase boxes from the parse */
+function phraseBoxes(id, depth = 0) {
+  const s = run.classic.syntax, c = s.constituents[id];
+  if (!c.children.length) return `<span class="sym in" style="--c:${nodeColor(c.label)};--i:${c.start + 4}">${esc(run.tokens[c.start].normalized)}</span>`;
+  if (c.children.length === 1) return phraseBoxes(c.children[0], depth);
+  return `<span class="phrase in" style="--c:${nodeColor(c.label)};--i:${depth}"><small>${c.label} · ${esc(LABELS[c.label] || "")}</small>${c.children.map(k => phraseBoxes(k, depth + 1)).join("")}</span>`;
+}
+
+/* shared chart drawing: one arch per span */
+function archChart(host, chart) {
+  const {words, n, W, x} = geometry(100), H = n * 34 + 110, base = H - 55;
+  player(host, chart.events.length, 260, (k, body) => {
+    const spans = new Map();
+    chart.events.slice(0, k + 1).forEach(e => { if (e.type !== "constituent") return; const c = chart.constituents[e.id], key = c.start + "-" + c.end;
+      const item = spans.get(key) || {c, labels: []}; item.labels.push(c.label); item.c = c; spans.set(key, item); });
+    const e = chart.events[k];
+    let svg = words.map((w, i) => `<text x="${(x(i) + x(i + 1)) / 2}" y="${base + 30}" font-size="15" direction="rtl">${esc(w.slice(0, 10))}</text>`).join("");
+    spans.forEach(({c, labels}) => { const a = x(c.start) - 7, b = x(c.end) + 7, y = base - (c.end - c.start) * 34, mid = (a + b) / 2;
+      svg += `<path class="e" style="stroke:${nodeColor(c.label)}" stroke-width="1.8" opacity=".6" d="M${a},${base} C${a},${y} ${a + 22},${y} ${mid},${y} C${b - 22},${y} ${b},${y} ${b},${base}"/><text x="${mid}" y="${y - 4}" font-size="10" style="fill:${nodeColor(c.label)}">${labels.slice(-3).join(" · ")}</text>`; });
+    if (e.type === "arc") svg += `<path class="e d" pathLength="1" stroke-width="3" style="stroke:#35d0c0" d="M${x(e.start)},${base - 4} Q${(x(e.start) + x(e.end)) / 2},${base - 50} ${x(e.end) - (e.start === e.end ? 26 : 0)},${base - 4}"/>`;
+    const info = e.type === "arc" ? `${e.dot ? "کمان فعال" : "پیش‌بینی"} در ${e.start}: <span class="ltr">${ruleText(chart.rules[e.rule], e.dot)}</span>` : `سازه‌ی کامل: <span class="ltr">${chart.constituents[e.id].label}</span>`;
+    body.innerHTML = `<div class="line">${info}</div><div class="scroll"><svg class="g" width="${W}" height="${H}">${svg}</svg></div>`;
+  });
+}
+
+function networkSvg(name, net, active) {
+  const n = net.states.length, W = n * 190, H = 190, x = i => W - 80 - i * 185, pos = s => x(net.states.indexOf(s));
+  const groups = {};
+  net.arcs.forEach(([a, b, label], i) => (groups[a + ">" + b] ||= {a, b, list: []}).list.push({label, i}));
+  let svg = "";
+  Object.values(groups).forEach(({a, b, list}) => {
+    const hit = list.find(l => active && active.net === name && active.arc === l.i);
+    const self = a === b, x1 = pos(a), x2 = pos(b), back = x2 > x1;
+    const d = self ? `M${x1 + 12},78 C${x1 + 55},10 ${x1 - 55},10 ${x1 - 12},78` : `M${x1},${back ? 112 : 92} Q${(x1 + x2) / 2},${back ? 172 : Math.abs(x1 - x2) > 200 ? 20 : 55} ${x2},${back ? 112 : 92}`;
+    const ty = self ? 20 : back ? 156 : Math.abs(x1 - x2) > 200 ? 48 : 66;
+    const text = hit ? hit.label : list.length > 2 ? list[0].label + " …" + list.length : list.map(l => l.label).join(" / ");
+    svg += `<path class="e ${hit ? "hot d" : ""}" pathLength="1" stroke-width="${hit ? 3.5 : 1.3}" d="${d}"><title>${list.map(l => l.label).join(" , ")}</title></path><text x="${(x1 + x2) / 2}" y="${ty}" font-size="11" style="fill:${hit ? "#ffbe3d" : "#a7b2da"}">${text}</text>`;
+  });
+  net.states.forEach(s => svg += `<circle cx="${pos(s)}" cy="100" r="22" fill="#162560" stroke="${active?.net === name && active.to === s ? "#ffbe3d" : "#6178c8"}" stroke-width="${net.final.includes(s) ? 5 : 2}"/><text x="${pos(s)}" y="104" font-size="11">${s}</text>`);
+  return `<div class="scroll"><b class="ltr">${name}</b><svg class="g" width="${W}" height="${H}">${svg}</svg></div>`;
+}
+
+const BOOK = {
+  1() {
+    const s = run.classic.syntax, rows = [
+      ["نویسه‌ها", [...run.trace.normalized_text].filter(c => c.trim()).slice(0, 80).map(c => `<span class="ch">${esc(c)}</span>`).join("")],
+      ["صرفی: تکواژها", run.classic.morphology.map(p => `<span class="sym" style="--c:#35d0c0">${p.map(m => esc(m.text)).join(" + ")}</span>`).join("")],
+      ["واژگانی: نقش دستوری", run.tokens.map(t => `<span class="sym" style="--c:${color(t.predicted_upos)}">${esc(t.normalized)} · ${t.predicted_upos}</span>`).join("")],
+      ["نحوی: گروه‌ها", s.skipped ? esc(s.skipped) : s.roots.map(id => phraseBoxes(id)).join("")],
+      ["کاربردی: نوع جمله", `<span class="sym" style="--c:#ffbe3d">${esc(run.classic.book.constructions.type)}</span>`],
+      ["معنایی و گفتمانی", '<span class="muted">موضوع فصل‌های ۸ به بعد کتاب است و اینجا پیاده نشده.</span>']];
+    return card("یک جمله در لایه‌های مختلف", "هر لایه خروجی لایه‌ی قبل را می‌گیرد. از بالا به پایین ساختار غنی‌تر می‌شود.",
+      rows.map(([t, b], i) => `<div class="level in" style="--i:${i};--step:450ms"><h2>${t}</h2><div class="flow">${b}</div></div>`).join(""));
+  },
+  2() {
+    const s = run.classic.syntax, open = ["NOUN", "PROPN", "VERB", "ADJ", "ADV", "INTJ"];
+    const group = (title, list) => `<div><h2>${title}</h2><div class="flow">${list.map((t, i) => `<span class="sym in" style="--c:${color(t.predicted_upos)};--i:${i}">${esc(t.normalized)}</span>`).join("") || "—"}</div></div>`;
+    return card("طبقه‌های باز و بسته", "طبقه‌ی باز واژه‌ی تازه می‌پذیرد (اسم، فعل، صفت، قید). طبقه‌ی بسته فهرست تقریباً ثابتی دارد.",
+      `<div class="grid">${group("طبقه‌ی باز", run.tokens.filter(t => open.includes(t.predicted_upos)))}${group("طبقه‌ی بسته و نشانه‌ها", run.tokens.filter(t => !open.includes(t.predicted_upos)))}</div>`)
+      + card("ساختار گروه‌ها", "گروه اسمی، گروه حرف‌اضافه‌ای، مفعول با «را» و گروه فعلی. فارسی فعل‌پایانی است.", s.skipped ? esc(s.skipped) : `<div class="flow">${s.roots.map(id => phraseBoxes(id)).join("")}</div>`)
+      + card("نوع جمله", "تشخیص ساده بر پایه‌ی واژه‌ها و نشانه‌ی پایانی.", `<span class="sym" style="--c:#ffbe3d">${esc(run.classic.book.constructions.type)}</span>`);
+  },
+  3() {
+    return card("تجزیه‌ی بالا به پایین با پشتیبان", "از S شروع می‌کنیم و قانون‌ها را باز می‌کنیم. اگر به بن‌بست برسیم به آخرین حالت پشتیبان برمی‌گردیم.", '<div id="p-td"></div>')
+      + card("شبکه‌های گذار بازگشتی (RTN)", "حلقه‌ی ضخیم حالت پایانی است. push یعنی رفتن به یک شبکه‌ی دیگر و برگشتن از آن.", '<div id="p-rtn"></div>')
+      + card("Chart بالا به پایین", `فقط قانون‌هایی ساخته می‌شوند که از S پیش‌بینی شده باشند. کمان‌ها: بالا به پایین ${fa(run.classic.book.tdchart.arc_count || 0)}، پایین به بالا ${fa(run.classic.syntax.arc_count || 0)}.`, '<div id="p-tdc"></div>')
+      + card("صرف با مبدل حالت‌متناهی و Chart پایین به بالا", "این دو در مسیر برچسب‌گذاری، مرحله‌های «صرف» و «Chart» هستند.");
+  },
+  4() {
+    const a = run.classic.book.agreement;
+    if (!a.available) return card("مطابقت فاعل و فعل با یکسان‌سازی", esc(a.reason));
+    const matrix = (title, f, cls) => `<div class="fm ${cls}"><b>${title}</b>${["شخص", "شمار"].map(k => `<div class="${a.clashes.includes(k) ? "clash" : ""}"><span>${k}</span><span>${f[k] == null ? "?" : typeof f[k] === "number" ? fa(f[k]) : f[k]}</span></div>`).join("")}</div>`;
+    const subject = a.subject_index == null ? "فاعل پنهان" : `فاعل: ${esc(run.tokens[a.subject_index].normalized)}`;
+    return card("مطابقت فاعل و فعل با یکسان‌سازی", "دو ساختار ویژگی روی هم گذاشته می‌شوند. اگر مقداری ناسازگار باشد یکسان‌سازی شکست می‌خورد.",
+      `<div class="unify">${matrix(subject, a.subject, "from-r")}<span class="op">⊔</span>${matrix(`فعل: ${esc(run.tokens[a.verb_index].normalized)}`, a.verb, "from-l")}<span class="op">=</span>${a.clashes.length ? '<div class="fm result clash">✕ ناسازگار</div>' : matrix("نتیجه", a.unified, "result")}</div>
+      <p class="muted">مصدر: ${esc(a.analysis.verb)} · زمان: ${esc(a.analysis.tense)}${a.note ? "<br>" + esc(a.note) : ""}</p>`)
+      + card("قانون افزوده", "قانون عادی با شرط روی ویژگی‌ها.", '<p class="formula">S → NP[AGR ?a]  VP[AGR ?a]</p><p class="formula">V[AGR ?a] → verb-stem + ending[AGR ?a]</p>');
+  },
+  5() {
+    const c = run.classic.book.constructions, w = i => esc(run.tokens[i].normalized);
+    const frames = c.frames.map(f => `<div class="level"><b>${w(f.index)}</b> <span class="muted">(${esc(f.analysis.verb)})</span><div class="flow">${f.slots.map((s, i) => `<span class="slot in ${s.at == null ? "empty" : ""}" style="--i:${i}"><small>${esc(s.slot)}</small>${s.at == null ? "در جمله نیامده" : w(s.at)}</span>`).join("") || '<span class="muted">لازم: فقط فاعل</span>'}</div></div>`).join("") || '<p class="muted">فعلی از واژگان این بخش در جمله نیست.</p>';
+    const relative = c.relatives.map(r => {
+      const {words, n, W, x} = geometry(100), mid = i => (x(i) + x(i + 1)) / 2;
+      return `<div class="scroll"><svg class="g" width="${W}" height="170">${words.map((t, i) => `<text x="${mid(i)}" y="140" font-size="17" direction="rtl" style="fill:${i === r.head ? "#ffbe3d" : i === r.marker ? "#35d0c0" : "#f3f5fc"}">${esc(t)}</text>`).join("")}
+        <path class="e hot d" pathLength="1" stroke-width="3" style="--d:300ms" d="M${mid(r.head)},115 C${mid(r.head)},10 ${mid(r.gap)},10 ${mid(r.gap)},105"/><g class="p" style="--d:900ms"><rect x="${mid(r.gap) - 34}" y="92" width="68" height="24" rx="8" fill="none" stroke="#ffbe3d" stroke-dasharray="4 3"/><text x="${mid(r.gap)}" y="109" font-size="12">_ ${r.role}</text></g></svg></div>
+        <p>«${w(r.head)}» نقش ${r.role} را در بند «که» دارد ولی آنجا تکرار نشده است (جای خالی).</p>`;
+    }).join("") || '<p class="muted">این جمله بند موصولی با «که» ندارد. مثال: «کتابی که من خریدم گران بود.»</p>';
+    return card("چارچوب متمم‌های فعل", "هر فعل متمم‌های خاصی می‌خواهد. خانه‌ی خط‌چین در این جمله پر نشده است.", frames)
+      + card("بند موصولی و جای خالی", "سازه‌ای که جابه‌جا شده به جای خالی خود وصل می‌شود (hold و filler در کتاب).", relative)
+      + card("پرسش و مجهول", "فارسی در پرسش واژه‌ی پرسشی را سر جایش نگه می‌دارد، برخلاف انگلیسی.", `<p><span class="sym" style="--c:#ffbe3d">${esc(c.type)}</span></p><p>${c.passive.length ? "ساخت مجهول: " + c.passive.map(([a, b]) => `«${w(a)} ${w(b)}»`).join("، ") : "ساخت مجهول پیدا نشد."}</p>`);
+  },
+  6() {
+    const s = run.classic.syntax, amb = s.skipped ? [] : s.constituents.filter(c => c.ways > 1);
+    return card("تجزیه‌ی قطعی Shift-Reduce با نگاه به واژه‌ی بعد", "بدون برگشت: در هر قدم یا یک واژه روی پشته می‌رود یا بالای پشته به یک سازه تبدیل می‌شود.", '<div id="p-sr"></div>')
+      + card("نمایش فشرده‌ی ابهام", "Chart هر سازه را یک بار نگه می‌دارد، حتی اگر چند راه برای ساختنش باشد.",
+        s.skipped ? esc(s.skipped) : `<div class="stat">تعداد درخت‌های متفاوت داخل همین Chart<b>${fa(s.trees)}</b></div><div class="flow">${amb.map((c, i) => `<span class="sym in" style="--c:${nodeColor(c.label)};--i:${i}">${c.label} «${esc(run.tokens.slice(c.start, c.end).map(t => t.normalized).join(" "))}»: ${fa(c.ways)} راه</span>`).join("")}</div>`);
+  },
+  7() {
+    const h = run.classic.hmm, b = run.classic.book, n = Math.min(h.words.length, 24);
+    const table = (title, m, note) => { const tags = [...new Set(h.path)];
+      return card(title, note, `<div class="scroll"><table class="heat"><thead><tr><th class="side">واژه</th>${tags.map(j => `<th class="ltr">${h.tags[j]}</th>`).join("")}</tr></thead><tbody>${h.words.slice(0, n).map((w, i) => `<tr class="in" style="--i:${i}"><th class="side">${esc(w)}</th>${tags.map(j => `<td class="num" style="background:${shade(m[i][j], 1)}">${m[i][j].toFixed(3)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`); };
+    const bigram = card("تخمین احتمال از پیکره", "P(Cᵢ | Cᵢ₋₁) = تعداد دنباله‌ی دو برچسب تقسیم بر تعداد برچسب قبلی، با کمی هموارسازی.",
+      `<div class="flow">${h.path.slice(0, n).map((j, i) => `<span class="feat ltr in" style="--i:${i}">P(${h.tags[j]} | ${i ? h.tags[h.path[i - 1]] : "START"}) = ${(i ? h.transitions[h.path[i - 1]][j] : h.start[j]).toFixed(3)}</span>`).join("")}</div>`);
+    const best = b.pcfg.best;
+    const rules = b.pcfg.rules.map(([count, p], i) => ({count, p, rule: run.classic.syntax.rules?.[i]})).filter(r => r.rule && r.count > 0);
+    return bigram + table("احتمال پیشرو α", h.forward, "مجموع احتمال همه‌ی راه‌هایی که تا این واژه به این برچسب می‌رسند (نرمال‌شده).")
+      + table("احتمال پسرو β", h.backward, "احتمال دیدن باقی جمله اگر این واژه این برچسب را داشته باشد (نرمال‌شده).")
+      + table("احتمال پسین γ ∝ α × β", h.posterior, "احتمال هر برچسب با دانستن کل جمله.")
+      + card("دستور مستقل از متن احتمالاتی (PCFG)", "احتمال‌ها از درخت‌هایی شمرده شده که تجزیه‌گر خود پروژه روی train ساخته است، نه از درخت‌بانک طلایی.",
+        `<div class="scroll" style="max-height:300px"><table><thead><tr><th>قانون</th><th>تعداد</th><th>احتمال</th></tr></thead><tbody>${rules.map(r => `<tr><td class="ltr">${r.rule.lhs} → ${r.rule.rhs.join(" ")}</td><td>${fa(r.count)}</td><td class="num">${r.p.toFixed(4)}</td></tr>`).join("")}</tbody></table></div>`)
+      + card("تجزیه‌ی Best-First", `همیشه محتمل‌ترین سازه‌ی منتظر باز می‌شود. ${best.probability ? `با ${fa(best.popped.length)} سازه به S رسید؛ جست‌وجوی کامل ${fa(b.pcfg.exhaustive)} سازه می‌سازد. احتمال درخت: <span class="ltr">${best.probability.toExponential(2)}</span>` : "برای این جمله S کاملی پیدا نشد."}`, '<div id="p-best"></div>');
+  }
+};
+
+const AFTER = {
+  3() {
+    const b = run.classic.book, td = b.topdown, r = b.rtn;
+    player($("#p-td"), td.steps.length, 420, (k, body) => { const s = td.steps[k];
+      body.innerHTML = `${wordRow(s.position, s.position)}<div class="calc"><div class="line win">${esc(s.action)}</div><div class="stackrow">${s.symbols.map((x, i) => symbol(x, i ? "opacity:.65" : "transform:scale(1.15)")).join("") || "—"}</div><p class="muted">حالت‌های پشتیبان: ${fa(s.backups)}</p></div>`; });
+    player($("#p-rtn"), r.steps.length, 800, (k, body) => { const s = r.steps[k];
+      body.innerHTML = wordRow(s.position, s.position) + `<div class="line win"><span class="ltr">${s.net}: ${s.from} —${s.label}→ ${s.to}</span><span>عمق ${fa(s.depth)}${s.kind === "pop" ? " · برگشت از زیرشبکه" : ""}</span></div>` + Object.entries(r.networks).map(([name, net]) => networkSvg(name, net, s)).join(""); });
+    if (!b.tdchart.skipped) archChart($("#p-tdc"), b.tdchart);
+  },
+  6() {
+    const sr = run.classic.book.shiftreduce;
+    player($("#p-sr"), sr.steps.length, 700, (k, body) => { const s = sr.steps[k];
+      body.innerHTML = `${wordRow(s.position, s.position)}<div class="calc"><div class="line win"><span class="ltr">${esc(s.text)}</span><span>${esc(s.reason)}</span></div><p class="muted">پشته (بالا سمت چپ)</p><div class="stackrow">${s.stack.map((x, i) => symbol(x, i === s.stack.length - 1 ? "animation:in .4s" : "")).join("")}</div>${k === sr.steps.length - 1 ? `<p>${sr.ok ? "✓ پشته فقط S است: جمله پذیرفته شد." : "✕ تجزیه‌گر قطعی نتوانست کل جمله را بپذیرد."}</p>` : ""}</div>`; });
+  },
+  7() {
+    const best = run.classic.book.pcfg.best;
+    player($("#p-best"), best.popped.length, 260, (k, body) => {
+      body.innerHTML = `<div class="examples" style="max-height:260px">${best.popped.slice(Math.max(0, k - 7), k + 1).reverse().map((p, i) => `<div class="line ${i ? "" : "win"}"><span>${symbol(p.label)} «${esc(run.tokens.slice(p.start, p.end).map(t => t.normalized).join(" "))}»</span><span class="ltr">p = ${p.prob.toExponential(2)}</span></div>`).join("")}</div><p class="muted">در صف انتظار: ${fa(best.popped[k].waiting)}</p>`; });
+  }
+};
+
+function renderBook() {
+  stopPlayers();
+  $("#chapters").innerHTML = CHAPTERS.map((c, i) => `<button class="btn" data-ch="${i + 1}" ${chapter === i + 1 ? 'aria-current="true"' : ""}>فصل ${fa(i + 1)}: ${c}</button>`).join("");
+  const body = $("#book-body"), data = run?.classic?.book;
+  if (!data) { body.innerHTML = card("هنوز جمله‌ای تحلیل نشده", run ? "تحلیل کتاب برای این اجرا در دسترس نیست. سرور را دوباره اجرا کنید." : "در آزمایشگاه برچسب‌گذاری یک جمله را تحلیل کنید و برگردید."); return; }
+  if (data.skipped) { body.innerHTML = card("جمله طولانی است", esc(data.skipped)); return; }
+  body.innerHTML = `<p class="lead">«${esc(run.trace.original_text)}»</p>` + BOOK[chapter]();
+  AFTER[chapter]?.();
+}
+$("#chapters").onclick = e => { const b = e.target.closest("[data-ch]"); if (b) { chapter = Number(b.dataset.ch); renderBook(); } };
+
+/* ───────── cinema mode: the sentence is taken apart on screen ───────── */
+const film = {on: false, scene: 0, timer: 0, paused: false, list: [], words: [], frame: 0};
+const logsum = v => { const m = Math.max(...v); return m + Math.log(v.reduce((s, x) => s + Math.exp(x - m), 0)); };
+
+function sky() {
+  const c = $("#sky"), g = c.getContext("2d");
+  c.width = innerWidth; c.height = innerHeight;
+  const dots = Array.from({length: 90}, () => ({x: Math.random() * c.width, y: Math.random() * c.height, u: (Math.random() - .5) * .35, v: (Math.random() - .5) * .35}));
+  const draw = () => {
+    if (!film.on) return;
+    g.clearRect(0, 0, c.width, c.height);
+    dots.forEach((a, i) => {
+      a.x = (a.x + a.u + c.width) % c.width; a.y = (a.y + a.v + c.height) % c.height;
+      g.fillStyle = "#35d0c0"; g.globalAlpha = .55; g.fillRect(a.x, a.y, 2, 2);
+      for (const b of dots.slice(i + 1)) { const d = Math.hypot(a.x - b.x, a.y - b.y); if (d < 110) { g.strokeStyle = "#6178c8"; g.globalAlpha = (1 - d / 110) * .35; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke(); } }
+    });
+    if (!reduced) film.frame = requestAnimationFrame(draw);
+  };
+  draw();
+}
+
+/* Layout inside the fixed 1200x640 stage. Every word is measured together with whatever hangs
+   under it, rows are filled right to left, and what does not fit moves to the next page. */
+const STAGE = {width: 1160, height: 620, mid: 320};
+function paginate(extras, {scale = 1, gapX = 22, gapY = 24, maxWidth = STAGE.width, maxHeight = STAGE.height} = {}) {
+  const probe = document.createElement("div"); probe.className = "probe"; $("#screen").appendChild(probe);
+  const items = film.words.map((el, i) => {
+    probe.innerHTML = extras?.[i] || "";
+    const wordW = el.offsetWidth * scale, wordH = el.offsetHeight * scale, extraH = probe.offsetHeight;
+    return {i, wordH, w: Math.max(wordW, probe.offsetWidth), h: wordH + (extraH ? 10 + extraH : 0)};
+  });
+  probe.remove();
+  const rows = [];
+  for (const item of items) {
+    const row = rows[rows.length - 1];
+    if (row && row.w + gapX + item.w <= maxWidth) { row.items.push(item); row.w += gapX + item.w; row.h = Math.max(row.h, item.h); }
+    else rows.push({items: [item], w: item.w, h: item.h});
+  }
+  const pages = [];
+  for (const row of rows) {
+    const page = pages[pages.length - 1];
+    if (page && page.h + gapY + row.h <= maxHeight) { page.rows.push(row); page.h += gapY + row.h; }
+    else pages.push({rows: [row], h: row.h});
+  }
+  return pages.map(page => {
+    let y = STAGE.mid - page.h / 2;
+    const cells = [];
+    for (const row of page.rows) {
+      let right = 600 + row.w / 2;
+      for (const item of row.items) { cells.push({i: item.i, x: right - item.w / 2, y: y + item.wordH / 2, top: y + item.wordH + 10, scale}); right -= item.w + gapX; }
+      y += row.h + gapY;
+    }
+    return cells;
+  });
+}
+/* show only the listed words; all the others fade out */
+function place(cells) {
+  const at = new Map(cells.map(c => [c.i, c]));
+  let order = 0;
+  film.words.forEach((el, i) => {
+    const c = at.get(i);
+    el.style.transitionDelay = c ? `${order++ * 40}ms` : "0ms";
+    el.style.opacity = c ? 1 : 0;
+    if (c) el.style.transform = `translate(${c.x}px,${c.y}px) translate(-50%,-50%) scale(${c.scale})`;
+  });
+}
+const columns = (cells, extras) => cells.map(c => `<div class="col" style="left:${c.x}px;top:${c.top}px">${extras[c.i]}</div>`).join("");
+/* one row of selected words, shrunk if needed */
+function strip(indices, y, scale) {
+  const gap = 24, total = indices.reduce((sum, i) => sum + film.words[i].offsetWidth * scale + gap, -gap);
+  const k = Math.min(1, STAGE.width / total);
+  let right = 600 + total * k / 2;
+  return indices.map(i => { const w = film.words[i].offsetWidth * scale * k, x = right - w / 2; right -= w + gap * k; return {i, x, y, scale: scale * k}; });
+}
+const around = (i, radius) => film.words.map((_, k) => k).filter(k => Math.abs(k - i) <= radius);
+const caption = (title, text) => { $("#cap").innerHTML = `<h2 class="in">${title}</h2><p class="in" style="--i:3">${text}</p>`; };
+function countUp(el, to, digits = 2, ms = 1100) {
+  if (reduced) { el.textContent = to.toFixed(digits); return; }
+  const start = performance.now();
+  const step = now => { const t = Math.min(1, (now - start) / ms); el.textContent = (to * (1 - (1 - t) ** 3)).toFixed(digits); if (t < 1 && el.isConnected) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+function scenes() {
+  const t = run.tokens, n = t.length, m = run.trace.model, crf = run.model_id === "crf", h = run.classic?.hmm, s = run.classic?.syntax;
+  const layer = () => $("#fx");
+  const mid = Math.min(n - 1, Math.max(0, t.findIndex(x => ["NOUN", "VERB"].includes(x.predicted_upos))));
+  const list = [];
+  const add = (ms, play) => list.push({ms, play});
+  /* a scene that continues over as many pages as the sentence needs */
+  const paged = (ms, title, text, pages, draw) => pages.forEach((cells, k) => add(pages.length > 1 ? Math.max(3600, ms * .75) : ms, () => {
+    caption(pages.length > 1 ? `${title} (${fa(k + 1)} از ${fa(pages.length)})` : title, text);
+    place(cells); layer().innerHTML = ""; draw(cells, k);
+  }));
+
+  add(3200, () => {
+    caption("جمله وارد شد", `${fa([...run.trace.original_text].length)} نویسه`);
+    film.words.forEach(el => el.style.opacity = 0);
+    layer().innerHTML = `<div class="big">${[...run.trace.normalized_text].slice(0, 120).map((c, i) => c === " " ? " " : esc(c)).join("")}</div>`;
+  });
+  paged(3600, "توکن‌سازی: جمله شکافته می‌شود", `text → [ w₁ , w₂ , … , w<sub>${n}</sub> ]`, paginate(null, {scale: 1.35}),
+    (_, k) => { if (!k) layer().innerHTML = `<div class="slash"></div>`; });
+  if (run.classic) {
+    const extras = run.classic.morphology.map(p => p.map((part, k) => `<span class="shard" style="--i:${k * 3}">${esc(part.text)}<small>${esc(part.slot)}</small></span>`).join(""));
+    paged(4600, "صرف", "هر واژه به ریشه و وندهایش باز می‌شود (تحلیل قاعده‌ای)", paginate(extras, {scale: 1.1}),
+      cells => { layer().innerHTML = columns(cells, extras); });
+  }
+  if (crf) {
+    add(5200, () => {
+      caption("ویژگی‌ها: واژه به بردار تبدیل می‌شود", `زیر ذره‌بین: «${esc(t[mid].normalized)}»`);
+      place([{i: mid, x: 600, y: 320, scale: Math.min(2.2, 400 / film.words[mid].offsetWidth)}]);
+      const feats = Object.entries(m.features[mid]).filter(([k]) => k !== "bias").slice(0, 18);
+      const half = Math.ceil(feats.length / 2);
+      layer().innerHTML = feats.map(([k, v], i) => `<span class="orbit" style="--x:${i < half ? 190 : 1010}px;--y:${50 + (i % half) * 66}px;--i:${i}">${esc(k)} = ${esc(v)}</span>`).join("");
+    });
+    add(6500, () => {
+      const tag = m.predicted[mid], j = m.labels.indexOf(tag), total = m.emissions[mid][j], parts = m.contributions[mid][tag].slice(0, 5);
+      caption("امتیاز: جمع وزن ویژگی‌ها", `score(<b>${tag}</b>) = Σ wₖ · fₖ(x)`);
+      place([...strip(around(mid, 3).filter(i => i !== mid), 40, .75), {i: mid, x: 600, y: 135, scale: Math.min(1.8, 600 / film.words[mid].offsetWidth)}]);
+      const top = m.emissions[mid].map((v, k) => [m.labels[k], v]).sort((a, b) => b[1] - a[1]).slice(0, 4);
+      const max = Math.max(...top.map(x => Math.abs(x[1])), 1);
+      layer().innerHTML = `<div class="sheet" style="left:640px">${parts.map(([f, w], i) => `<div class="line ltr in" style="--i:${i * 3};--step:120ms"><span>${esc(f)}</span><span>${w >= 0 ? "+" : ""}${w.toFixed(3)}</span></div>`).join("")}<div class="line win ltr"><span>همه‌ی ویژگی‌ها</span><span class="count" data-v="${total}">0</span></div></div>
+        <div class="sheet" style="left:60px">${top.map(([l, v], i) => `<div class="bar ltr ${l === tag ? "best" : ""}"><span>${l}</span><span class="track"><span class="fill" style="width:${Math.abs(v) / max * 100}%;animation-delay:${i * 200}ms"></span></span><span class="num count" data-v="${v}">0</span></div>`).join("")}</div>`;
+    });
+    const widths = film.words.map(el => Math.max(72, el.offsetWidth * .95) + 18), windows = [[]];
+    widths.reduce((used, w, i) => { if (used + w > STAGE.width) { windows.push([i]); return w; } windows[windows.length - 1].push(i); return used + w; }, 0);
+    windows.forEach((win, page) => add(windows.length > 1 ? 7000 : 9000, () => {
+      caption("Viterbi: بهترین مسیر از میان همه‌ی مسیرها" + (windows.length > 1 ? ` (${fa(page + 1)} از ${fa(windows.length)})` : ""), `${m.labels.length}<sup>${n}</sup> دنباله‌ی ممکن، با برنامه‌ریزی پویا در ${fa(n * m.labels.length * m.labels.length)} مقایسه`);
+      let right = 600 + win.reduce((sum, i) => sum + widths[i], 0) / 2;
+      const xs = win.map(i => { const x = right - widths[i] / 2; right -= widths[i]; return x; });
+      place(win.map((i, k) => ({i, x: xs[k], y: 50, scale: .95})));
+      const cols = win.map(i => { const r = m.viterbi.scores[i], top = r.map((_, j) => j).sort((a, b) => r[b] - r[a]).slice(0, 4); if (!top.includes(m.viterbi.path[i])) top[3] = m.viterbi.path[i]; return top; });
+      const count = win.length, y = r => 150 + r * 105, py = k => y(cols[k].indexOf(m.viterbi.path[win[k]]));
+      let svg = "";
+      cols.forEach((c, k) => c.forEach((j, r) => {
+        if (k) cols[k - 1].forEach((_, q) => svg += `<path class="e d" pathLength="1" stroke-width=".8" opacity=".3" style="--d:${k * 2600 / count}ms" d="M${xs[k - 1]},${y(q)} L${xs[k]},${y(r)}"/>`);
+        svg += `<g class="p" style="--d:${k * 2600 / count}ms"><circle cx="${xs[k]}" cy="${y(r)}" r="23" fill="${color(m.labels[j])}" fill-opacity=".35"/><text x="${xs[k]}" y="${y(r) + 4}" font-size="10">${m.labels[j]}</text></g>`;
+      }));
+      for (let k = count - 1; k > 0; k--) svg += `<path class="e hot d" pathLength="1" stroke-width="6" style="--d:${3200 + (count - 1 - k) * 2200 / count}ms" d="M${xs[k]},${py(k)} L${xs[k - 1]},${py(k - 1)}"/>`;
+      win.forEach((i, k) => svg += `<g class="p" style="--d:${3200 + (count - 1 - k) * 2200 / count}ms"><circle cx="${xs[k]}" cy="${py(k)}" r="26" fill="${color(m.labels[m.viterbi.path[i]])}" stroke="#ffbe3d" stroke-width="4"/><text x="${xs[k]}" y="${py(k) + 4}" font-size="10" font-weight="800" style="fill:#0b1232">${m.labels[m.viterbi.path[i]]}</text></g>`);
+      layer().innerHTML = `<svg class="g" width="1200" height="640" style="overflow:visible">${svg}</svg>`;
+    }));
+    add(6000, () => {
+      // partition function by the forward algorithm, from the model's own scores
+      let alpha = m.emissions[0].slice();
+      for (let i = 1; i < n; i++) alpha = m.labels.map((_, j) => logsum(alpha.map((a, k) => a + m.transitions[k][j])) + m.emissions[i][j]);
+      const logZ = logsum(alpha), best = Math.max(...m.viterbi.scores[n - 1]);
+      caption("از امتیاز به احتمال", "الگوریتم پیشرو مجموع همه‌ی مسیرها را حساب می‌کند");
+      place(strip(around(mid, 3), 90, .9));
+      layer().innerHTML = `<div class="math"><div class="in">P(y | x) = exp(score(y, x)) / Z(x)</div><div class="in" style="--i:8">score(y*) = <span class="count" data-v="${best}">0</span></div><div class="in" style="--i:16">log Z = <span class="count" data-v="${logZ}">0</span></div><div class="in win" style="--i:24">P(y* | x) = e<sup>${best.toFixed(2)} − ${logZ.toFixed(2)}</sup> = <span class="count" data-v="${Math.exp(best - logZ) * 100}">0</span>%</div></div>`;
+    });
+  } else if (run.model_id === "transformer") {
+    const pieces = m.word_to_subword_alignment.map(a => a.subword_tokens.map((p, k) => `<span class="shard" style="--i:${k * 3}">${esc(p)}</span>`).join(""));
+    paged(5000, "ParsBERT: زیرواژه‌ها", "هر واژه به قطعه‌های واژگان شبکه شکسته می‌شود", paginate(pieces, {scale: 1.1}),
+      cells => { layer().innerHTML = columns(cells, pieces); });
+    add(6000, () => {
+      const p = Object.entries(m.per_word_distributions[mid]).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      caption("Softmax", "p(tagᵢ) = exp(zᵢ) / Σⱼ exp(zⱼ)");
+      place([...strip(around(mid, 3).filter(i => i !== mid), 45, .75), {i: mid, x: 600, y: 160, scale: Math.min(2, 600 / film.words[mid].offsetWidth)}]);
+      layer().innerHTML = `<div class="sheet" style="left:350px;top:250px">${p.map(([l, v]) => `<div class="bar ltr"><span>${l}</span><span class="track"><span class="fill" style="width:${v * 100}%"></span></span><span class="num count" data-v="${v}" data-d="4">0</span></div>`).join("")}</div>`;
+    });
+  }
+  if (h) {
+    const cards = h.predicted.map((tag, i) => { const j = h.path[i], tr = i ? h.transitions[h.path[i - 1]][j] : h.start[j];
+      return `<span class="hmm in" style="--i:${(i % 8) * 4};--step:110ms;border-color:${color(tag)}">${chip(tag)}<small>گذار</small><b>${tr.toFixed(3)}</b><small>واژگانی</small><b>${h.lexical[i][j].toExponential(1)}</b></span>`; });
+    paged(6500, "روش کتاب: زنجیره‌ی مارکوف پنهان", "P(t, w) = ∏ P(tᵢ | tᵢ₋₁) · P(wᵢ | tᵢ)", paginate(cards), cells => { layer().innerHTML = columns(cells, cards); });
+  }
+  const badges = t.map((x, i) => `<span class="drop" style="--i:${i % 12};background:${color(x.predicted_upos)}">${x.predicted_upos}<small>${esc(name(x.predicted_upos))}</small></span>`);
+  paged(4800, "برچسب‌ها روی واژه‌ها می‌نشینند", run.model_id === "crf" ? "خروجی CRF" : run.model_id === "transformer" ? "خروجی ParsBERT" : "خروجی خط پایه",
+    paginate(badges, {scale: 1.25}), cells => { layer().innerHTML = columns(cells, badges); });
+  if (s && !s.skipped) {
+    // positions follow word widths; a tree wider than the stage is shown window by window
+    const widths = film.words.map(el => Math.max(66, el.offsetWidth * .95) + 18), centres = [];
+    const total = widths.reduce((sum, w) => { centres.push(sum + w / 2); return sum + w; }, 0);
+    const windows = Math.max(1, Math.ceil(total / STAGE.width));
+    const x = p => { const lo = Math.floor(p), hi = Math.ceil(p); return (centres[lo] + centres[hi]) / 2; };
+    for (let page = 0; page < windows; page++) add(windows > 1 ? 6500 : 8000, () => {
+    caption("درخت نحوی سر برمی‌آورد" + (windows > 1 ? ` (${fa(page + 1)} از ${fa(windows)})` : ""), s.complete ? "کل جمله یک S شد" : "دستور کوچک فقط تکه‌هایی از جمله را ساخت");
+    // Persian reads right to left, so the first window starts at the right edge
+    const right = windows === 1 ? 600 + total / 2 : 1180 + Math.min(page * STAGE.width, total - STAGE.width);
+    const screenX = p => right - x(p);
+    place(centres.map((_, i) => ({i, x: screenX(i), y: 535, scale: .95})).filter(c => c.x - widths[c.i] / 2 >= 10 && c.x + widths[c.i] / 2 <= 1190));
+    const height = id => { const c = s.constituents[id]; return c.children.length ? 1 + Math.max(...c.children.map(height)) : 1; };
+    const unit = Math.min(52, 430 / Math.max(...s.roots.map(height)));
+    let edges = "", nodes = "";
+    const grow = id => { const c = s.constituents[id], lv = height(id), px = (screenX(c.start) + screenX(c.end - 1)) / 2, py = 505 - lv * unit;
+      const kids = c.children.map(grow); (kids.length ? kids : [[px, 495]]).forEach(([a, b]) => edges += `<path class="e d" pathLength="1" stroke-width="1.6" style="--d:${(lv - 1) * 380}ms" d="M${a},${b} C${a},${(b + py) / 2} ${px},${(b + py) / 2} ${px},${py}"/>`);
+      nodes += `<g class="p" style="--d:${(lv - 1) * 380 + 250}ms"><rect x="${px - 27}" y="${py - 11}" width="54" height="22" rx="7" fill="${nodeColor(c.label)}"/><text x="${px}" y="${py + 4}" font-size="10" font-weight="800" style="fill:#0b1232">${c.label}</text></g>`; return [px, py]; };
+    s.roots.forEach(grow);
+    layer().innerHTML = `<svg class="g" width="1200" height="640" style="overflow:hidden">${edges}${nodes}</svg>`;
+    });
+  }
+  const tags = t.map((x, i) => `<span class="drop" style="--i:${i % 12};background:${color(x.predicted_upos)}">${x.predicted_upos}</span>`);
+  paged(6000, "پایان تحلیل", "برای بررسی هر مرحله، پنجره را ببندید یا آزمایشگاه کتاب را باز کنید",
+    paginate(tags, {scale: 1.3}), cells => { layer().innerHTML = columns(cells, tags); });
+  return list;
+}
+
+function playScene(i) {
+  clearTimeout(film.timer);
+  film.scene = Math.max(0, Math.min(film.list.length - 1, i));
+  const scene = film.list[film.scene];
+  $("#cinema").classList.remove("paused");
+  scene.play();
+  $$("#fx .count").forEach(el => countUp(el, Number(el.dataset.v), Number(el.dataset.d || 2)));
+  $("#ticks").innerHTML = film.list.map((_, k) => `<button data-scene="${k}" class="${k <= film.scene ? "done" : ""}" aria-label="صحنه ${k + 1}"></button>`).join("");
+  if (!film.paused && film.scene < film.list.length - 1) film.timer = setTimeout(() => playScene(film.scene + 1), scene.ms / Number($("#speed").value));
+}
+function fit() { const k = Math.min(innerWidth / 1220, (innerHeight - 190) / 640); $("#screen").style.transform = `translate(-50%,-50%) scale(${k})`; }
+function openCinema() {
+  if (!run) return;
+  stop(); stopPlayers();
+  const shown = run.tokens.length;
+  if (shown > 60) { $("#message").textContent = "حالت سینمایی تا ۶۰ توکن را نشان می‌دهد. جمله‌ی کوتاه‌تری بنویسید."; return; }
+  film.on = true; film.paused = false; $("#cinema").hidden = false; document.body.style.overflow = "hidden";
+  $("#words").innerHTML = run.tokens.map(t => `<span class="fw">${esc(t.normalized)}</span>`).join("");
+  film.words = [...$$("#words .fw")];
+  film.list = scenes(); fit(); sky(); $("#pause").textContent = "توقف"; playScene(0); $("#pause").focus();
+}
+function closeCinema() { film.on = false; clearTimeout(film.timer); cancelAnimationFrame(film.frame); $("#cinema").hidden = true; document.body.style.overflow = ""; if (document.fullscreenElement) document.exitFullscreen(); }
+$("#close").onclick = closeCinema;
+$("#full").onclick = () => document.fullscreenElement ? document.exitFullscreen() : $("#cinema").requestFullscreen?.();
+$("#pause").onclick = () => { film.paused = !film.paused; $("#pause").textContent = film.paused ? "ادامه" : "توقف";
+  if (film.paused) { clearTimeout(film.timer); $("#cinema").classList.add("paused"); } else playScene(Math.min(film.list.length - 1, film.scene + 1)); };
+$("#back").onclick = () => playScene(film.scene - 1);
+$("#forward").onclick = () => playScene(film.scene + 1);
+$("#ticks").onclick = e => { const b = e.target.closest("[data-scene]"); if (b) playScene(Number(b.dataset.scene)); };
+addEventListener("resize", () => film.on && fit());
+addEventListener("keydown", e => { if (!film.on) return;
+  if (e.key === "Escape") closeCinema(); else if (e.key === "ArrowLeft") playScene(film.scene + 1); else if (e.key === "ArrowRight") playScene(film.scene - 1); else if (e.key === " " && e.target.tagName !== "BUTTON") $("#pause").click(); else return;
+  e.preventDefault(); e.stopImmediatePropagation(); }, true);
+$("#movie").onclick = async () => { film.wanted = true; await $("#run").onclick(); };
+
+function playMovie() { if (film.wanted) { film.wanted = false; openCinema(); } }
+
+/* ───────── export ───────── */
+const rowsOut = () => { const gold = goldFor(run); return run.tokens.map((t, i) => ({index: i, surface: t.surface, normalized: t.normalized, predicted_upos: t.predicted_upos, gold_upos: gold ? gold[i] : null, model_id: run.model_id})); };
+const download = (file, content, type) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([content], {type})); a.download = file; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+$("#copy").onclick = async () => { try { await navigator.clipboard.writeText(JSON.stringify(rowsOut(), null, 2)); $("#message").textContent = "کپی شد."; } catch { $("#message").textContent = "مرورگر اجازه‌ی کپی نداد."; } };
+$("#json").onclick = () => download("persianmorph.json", JSON.stringify(rowsOut(), null, 2), "application/json");
+$("#csv").onclick = () => { const rows = rowsOut(); const cell = v => `"${String(v ?? "").replace(/^([=+\-@])/, "'$1").replaceAll('"', '""')}"`; download("persianmorph.csv", "\ufeff" + [Object.keys(rows[0]), ...rows.map(Object.values)].map(r => r.map(cell).join(",")).join("\r\n"), "text/csv;charset=utf-8"); };
+
+/* ───────── UPOS and corpus ───────── */
+const counts = ds.tag_counts || {};
+function renderUpos(q = "") {
+  q = q.toLowerCase();
+  $("#upos-list").innerHTML = (ds.tag_inventory || []).filter(t => (t + name(t)).toLowerCase().includes(q)).map(t => {
+    const seen = [...new Set(examples.flatMap(e => e.tokens).filter(x => x.upos === t).map(x => x.form))].slice(0, 6);
+    return `<div class="box">${chip(t)} <b>${esc(name(t))}</b><p class="muted">${fa(counts[t])} واژه در پیکره</p><p>${seen.map(esc).join("، ")}</p></div>`;
+  }).join("");
+}
+$("#upos-search").oninput = e => renderUpos(e.target.value);
+const stat = (label, value) => `<div class="box stat">${label}<b>${value}</b></div>`;
+$("#attribution").textContent = `${ds.dataset?.name || "پیکره"} · مجوز ${ds.dataset?.license || "—"}`;
+$("#data-stats").innerHTML = stat("جمله", fa(ds.totals?.sentences)) + stat("واژه", fa(ds.totals?.words)) + stat("برچسب", fa(ds.totals?.upos_labels));
+$("#splits").innerHTML = Object.entries(ds.splits || {}).map(([k, v]) => `<tr><td class="ltr">${esc(k)}</td><td>${fa(v.sentences)}</td><td>${fa(v.words)}</td></tr>`).join("");
+$("#freq").innerHTML = bars(Object.entries(counts).sort((a, b) => b[1] - a[1]), "", fa);
+function renderExamples(q = "") {
+  $("#data-examples").innerHTML = examples.map((e, i) => [e, i]).filter(([e]) => e.text.includes(q)).map(([e, i]) =>
+    `<button class="example" data-example="${i}">${esc(e.text)}<div class="muted ltr">${esc(e.split)} · ${esc(e.id)}</div></button>`).join("") || '<p class="muted">جمله‌ای پیدا نشد.</p>';
+}
+$("#example-search").oninput = e => renderExamples(e.target.value);
+$("#data-examples").onclick = e => { const b = e.target.closest("[data-example]"); if (!b) return; $("#text").value = examples[b.dataset.example].text; $('nav [data-page="lab"]').click(); $("#text").focus(); };
+
+/* ───────── evaluation and errors ───────── */
+const LABEL = {majority: "خط پایه (اکثریت)", crf: "CRF", transformer: "ParsBERT"};
+const scored = models.filter(m => m.metrics);
+$("#model-cards").innerHTML = models.map(m => `<div class="box"><h2>${LABEL[m.model_id] || esc(m.model_id)}</h2>${m.metrics ? bars([["Accuracy", m.metrics.accuracy], ["Macro-F1", m.metrics.macro_f1], ["Sentence", m.metrics.sentence_exact_match || 0]], "", pct) : '<p class="muted">ارزیابی نشده است.</p>'}</div>`).join("");
+$("#f1-model").innerHTML = $("#error-model").innerHTML = scored.map(m => `<option value="${m.model_id}">${LABEL[m.model_id]}</option>`).join("");
+const preferred = scored.find(m => m.model_id === "crf"); if (preferred) $("#f1-model").value = $("#error-model").value = "crf";
+function renderF1() {
+  const m = scored.find(x => x.model_id === $("#f1-model").value);
+  $("#f1").innerHTML = m ? bars(Object.entries(m.metrics.per_class).filter(([, v]) => v.support).sort((a, b) => b[1].f1 - a[1].f1).map(([k, v]) => [k, v.f1]), "", pct) : '<p class="muted">هنوز ارزیابی‌ای ذخیره نشده.</p>';
+}
+let cell = null;
+function renderErrors() {
+  const m = scored.find(x => x.model_id === $("#error-model").value), matrix = m?.metrics.confusion_matrix;
+  if (!matrix) { $("#confusion").innerHTML = '<p class="muted">ماتریس برای این مدل در دادهٔ ارزیابی ثبت نشده است.</p>'; $("#errors").innerHTML = ""; return; }
+  const max = Math.max(...matrix.values.map((r, i) => Math.max(...r.filter((_, j) => j !== i))), 1);
+  $("#confusion").innerHTML = `<table class="heat"><thead><tr><th class="side"></th>${matrix.labels.map(l => `<th class="ltr">${l}</th>`).join("")}</tr></thead><tbody>${matrix.values.map((r, i) =>
+    `<tr><th class="side ltr">${matrix.labels[i]}</th>${r.map((v, j) => `<td><button class="cell" ${v && i !== j ? `data-a="${matrix.labels[i]}" data-b="${matrix.labels[j]}"` : "disabled"} style="background:${i === j ? "rgba(53,208,192,.25)" : `rgba(255,107,129,${v ? .18 + .8 * Math.sqrt(v / max) : 0})`};opacity:1">${v ? fa(v) : ""}</button></td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const q = $("#error-search").value.trim();
+  const errorExamples = m.errors?.examples || [];
+  const list = errorExamples.filter(x => (!cell || (x.gold === cell[0] && x.predicted === cell[1])) && (!q || x.sentence.includes(q) || x.token.includes(q))).slice(0, 100);
+  $("#errors").innerHTML = list.map(x => `<div class="example">${x.sentence.split(" ").map((w, i) => i === x.token_index ? `<mark>${esc(w)}</mark>` : esc(w)).join(" ")}<div class="row muted">درست ${chip(x.gold)} پیش‌بینی ${chip(x.predicted)}</div></div>`).join("") || `<p class="muted">${m.errors ? "نمونه‌ای با این فیلتر در خطاهای ذخیره‌شده نیست." : "ماتریس از ارزیابی ثبت‌شده نمایش داده شده؛ نمونه‌های متنی خطا هنوز تولید نشده‌اند."}</p>`;
+}
+$("#confusion").onclick = e => { const b = e.target.closest("[data-a]"); if (b) { cell = [b.dataset.a, b.dataset.b]; renderErrors(); } };
+$("#f1-model").onchange = renderF1;
+$("#error-model").onchange = () => { cell = null; renderErrors(); };
+$("#error-search").oninput = renderErrors;
+$("#error-clear").onclick = () => { cell = null; $("#error-search").value = ""; renderErrors(); };
+
+renderUpos(); renderExamples(); renderF1(); renderErrors(); render();
+if (location.protocol !== "file:") fetch("/health").then(r => { if (r.ok) { $("#status").textContent = "مدل محلی آماده است"; $("#status").classList.add("live"); } }).catch(() => {});
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,25 @@
+{
+  "valid": true,
+  "splits": {
+    "train": {
+      "sentences": 26196,
+      "words": 452496,
+      "missing_upos": 0
+    },
+    "dev": {
+      "sentences": 1456,
+      "words": 25147,
+      "missing_upos": 0
+    },
+    "test": {
+      "sentences": 1455,
+      "words": 24133,
+      "missing_upos": 0
+    }
+  },
+  "errors": [],
+  "warnings": [
+    "Identical word sequence in train/dev: train-s2112 and dev-s264",
+    "Identical word sequence in train/dev: train-s2100 and dev-s265"
+  ]
+}

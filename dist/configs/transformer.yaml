@@ -1,0 +1,19 @@
+model:
+  source: HooshvareLab/bert-fa-base-uncased
+  task: token-classification
+  target: UPOS
+  max_length: 256
+  first_subword_supervision: true
+training:
+  output_dir: checkpoints/transformer
+  epochs: 3
+  batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 0.00002
+  weight_decay: 0.01
+  seed: 42
+  fp16: false
+  use_cpu: true
+resource_note: >-
+  Optional component only. Verify the current model card/license and local memory before
+  downloading weights. Training is never launched by setup, data preparation, or tests.
