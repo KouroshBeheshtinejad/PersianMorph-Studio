@@ -20,7 +20,7 @@ The Transformer metrics are copied from the supplied Colab artifact `PersianMorp
 
 The test metrics, per-class scores, confusion matrix, and sentence exact match are recorded in `outputs/metrics/transformer_test.json`. Training duration is recorded in `checkpoints/models/transformer.metadata.json`. A later local CPU run of `scripts/generate_error_analysis.py` recomputed the official Test accuracy and macro-F1 and matched the recorded values (`evaluation_check` in `outputs/reports/transformer_test_errors.json`). The local artifact was run on CPU on the separate challenge set (678 tokens): accuracy 0.9720, macro-F1 0.9533 (CRF: 0.9617 / 0.9357). That set has a single annotator and six gold labels were revised after seeing CRF output.
 
-The CRF's weakest supported classes in this run include PROPN (1,111 test tokens, F1 0.827), ADJ (1,652, F1 0.882), and INTJ (27, F1 0.889). Rare labels and domain/orthography shifts warrant caution; the macro-F1 is more informative than accuracy alone.
+The CRF's weakest supported classes in this run include PROPN (1,111 test tokens, F1 0.827), ADJ (1,652, F1 0.877), and INTJ (27, F1 0.889). Rare labels and domain/orthography shifts warrant caution; the macro-F1 is more informative than accuracy alone.
 
 ## Intended Use
 

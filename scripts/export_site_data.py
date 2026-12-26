@@ -85,6 +85,24 @@ def build_demos() -> list:
         return []
 
 
+DOC_PAGES = (("project", "مستند علمی پروژه", "PROJECT_FA.md"), ("grammar", "دستور زبان و نمادها", "GRAMMAR_FA.md"))
+
+
+def build_docs() -> dict:
+    """Embed the written documentation and the chart grammar so the offline page can show them."""
+    pages = [
+        {"id": page_id, "title": title, "file": name, "markdown": (ROOT / "docs" / name).read_text(encoding="utf-8")}
+        for page_id, title, name in DOC_PAGES
+        if (ROOT / "docs" / name).is_file()
+    ]
+    try:
+        from persianmorph.classic.chart import GRAMMAR
+    except ImportError as error:  # the pages are still useful without the symbol explorer
+        print(f"Grammar explorer skipped: {error}")
+        GRAMMAR = []
+    return {"pages": pages, "rules": [[left, list(right)] for left, right in GRAMMAR]}
+
+
 def validate_payload(payload: dict) -> None:
     if payload.get("schema_version") != 1:
         raise ValueError("Unsupported site-data schema")
@@ -110,6 +128,7 @@ def main() -> int:
         raise ValueError("Expected exactly one embedded-data marker in web/index.html")
     payload = build_payload()
     payload["demos"] = build_demos()
+    payload["docs"] = build_docs()
     font = ROOT / "web" / "vazirmatn.woff2"
     if font.is_file():
         data = base64.b64encode(font.read_bytes()).decode("ascii")

@@ -195,6 +195,8 @@ own parser. These views are teaching aids and do not change the tagger output. T
 
 | Document | Content |
 |---|---|
+| [مستند علمی پروژه](docs/PROJECT_FA.md) | Full scientific write-up in Persian (also in the app, «مستندات») |
+| [دستور زبان و نمادها](docs/GRAMMAR_FA.md) | Every context-free rule and symbol explained |
 | [User guide](docs/USER_GUIDE.md) | Using the web app |
 | [Methodology](docs/METHODOLOGY.md) | Data, models and metrics |
 | [Model card](docs/MODEL_CARD.md) | Scores, intended use and limits |

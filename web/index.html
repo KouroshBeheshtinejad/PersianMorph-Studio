@@ -27,10 +27,10 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px}
 .brand svg{width:38px;height:38px}
 .brand small{display:block;font-weight:400;font-size:12px;color:var(--mist);line-height:1.4}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 11px;color:var(--mist);font-size:14px}
-nav button:hover{color:var(--paper)}
-nav button[aria-current=page]{color:var(--paper);border-color:var(--turq);font-weight:700}
+header nav{display:flex;gap:4px;flex-wrap:wrap}
+header nav button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 11px;color:var(--mist);font-size:14px}
+header nav button:hover{color:var(--paper)}
+header nav button[aria-current=page]{color:var(--paper);border-color:var(--turq);font-weight:700}
 .status{font-size:12px;color:var(--mist);display:flex;gap:7px;align-items:center}
 .status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--saffron)}
 .status.live::before{background:var(--turq)}
@@ -202,6 +202,50 @@ svg.g{display:block;direction:ltr;font-family:var(--font);margin-inline:auto}
 @media(max-width:640px){body{font-size:14px}.stage{padding:14px}.tok{font-size:18px;padding:4px 10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important;scroll-behavior:auto!important}}
 
+/* documentation */
+.docgrid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:start}
+#toc{position:sticky;top:12px;display:block;max-height:calc(100vh - 24px);overflow:auto;border-inline-start:2px solid var(--line)}
+#toc button{display:block;width:100%;text-align:start;border:0;background:none;color:var(--mist);padding:3px 12px;font-size:13px}
+#toc button.sub3{padding-inline-start:28px;font-size:12px}
+#toc button:hover{color:var(--saffron)}
+#article{padding:clamp(16px,4vw,44px);line-height:2.1;overflow-wrap:anywhere}
+#article h1{font-size:clamp(22px,3vw,30px)}
+#article h2{font-size:22px;margin:34px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+#article h3{font-size:17px;margin:22px 0 8px;color:var(--turq);scroll-margin-top:12px}
+#article p,#article li{max-width:78ch}
+#article a{color:var(--turq)}
+#article code{direction:ltr;unicode-bidi:isolate;background:var(--deep);border-radius:5px;padding:1px 6px;font-size:.92em}
+#article pre{direction:ltr;text-align:left;background:#070e2b;border:1px solid var(--line);border-radius:10px;padding:14px 18px;overflow:auto;line-height:1.8}
+#article pre.fa{direction:rtl;text-align:right;white-space:pre-wrap}
+#article pre code{background:none;padding:0;unicode-bidi:normal}
+#article .scroll{margin-block:12px}
+#article td{vertical-align:top;overflow-wrap:normal}
+.symrow{display:flex;gap:8px;flex-wrap:wrap;direction:ltr}
+.symbtn{border:1px solid var(--line);background:var(--deep);border-radius:9px;padding:3px 13px;font-weight:700}
+.symbtn.term{font-weight:400;font-size:12px}
+.symbtn[aria-pressed=true]{background:var(--saffron);border-color:var(--saffron);color:#231600}
+.rule{direction:ltr;display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:4px 0}
+@media(max-width:860px){.docgrid{grid-template-columns:minmax(0,1fr)}#toc{position:static;max-height:190px}}
+/* cinema: one card per token, shown in turn */
+.sweep{position:absolute;inset:56px 30px 36px;display:flex;flex-direction:column;gap:14px;direction:rtl}
+.sw-rail{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.sw-rail span{display:grid;justify-items:center;border:2px solid var(--line);border-radius:9px;background:#162560;padding:0 9px;font-size:15px;line-height:1.6;animation:swnow var(--slot) calc(var(--i)*var(--slot))}
+.sw-rail small{font:800 10px/1.5 var(--font);color:#0b1232;background:var(--c);border-radius:4px;padding:0 5px;direction:ltr;animation:pop .2s calc((var(--i) + .7)*var(--slot)) both}
+@keyframes swnow{0%,100%{border-color:var(--saffron);background:#5a4210;transform:scale(1.18)}}
+.sw-cards{display:grid;flex:1;min-height:0}
+.sw-card{grid-area:1/1;opacity:0;animation:swshow var(--slot) calc(var(--i)*var(--slot))}
+.sw-card.last{animation-fill-mode:forwards}
+@keyframes swshow{from,to{opacity:1}}
+.sw-card h3{margin:0 0 8px;text-align:center;font-size:30px}.sw-card h3 small{font-size:14px;color:var(--mist);margin-inline:10px}
+.sw-card .feats{justify-content:center;direction:ltr;margin-bottom:12px}
+.sw-cols{display:flex;gap:20px;justify-content:center;direction:ltr}
+.sw-cols>div{width:450px;background:#070e2bdd;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.sw-cols h4{margin:0 0 8px;font-size:14px;direction:rtl;text-align:center;color:var(--turq)}
+.sw-card .bar{font-size:15px}
+.sw-card .fill{animation-duration:calc(var(--slot)*.5);animation-delay:calc(var(--i)*var(--slot))}
+.probs{display:grid;gap:2px;width:128px;background:#0a1336;border:1px solid var(--line);border-radius:10px;padding:5px 8px;direction:ltr;font-size:11px}
+.probs span{display:flex;justify-content:space-between;gap:6px;background:linear-gradient(90deg,#35d0c045 var(--p),transparent var(--p));border-radius:4px;padding:0 4px}
+
 .gwarn{border-color:var(--saffron)}
 .gi{margin-block:10px}
 .gi b{color:var(--saffron)}
@@ -232,6 +276,7 @@ svg.g{display:block;direction:ltr;font-family:var(--font);margin-inline:auto}
     <button data-page="eval">ارزیابی مدل‌ها</button>
     <button data-page="errors">تحلیل خطاها</button>
     <button data-page="method">روش‌شناسی</button>
+    <button data-page="docs">مستندات</button>
   </nav>
   <div class="status" id="status">حالت آفلاین</div>
 </div></header>
@@ -323,6 +368,13 @@ svg.g{display:block;direction:ltr;font-family:var(--font);margin-inline:auto}
     <h2>معیارها و احتیاط</h2><p>دقت، Macro-F1، F1 هر برچسب و دقت کامل جمله. احتمال‌های نمایش‌داده‌شده خروجی مدل‌اند و کالیبره نشده‌اند.</p>
   </div>
 </section>
+
+<section class="page stack" id="page-docs">
+  <div><h1>مستندات پروژه</h1><p class="lead">شرح علمی پروژه و همه‌ی قانون‌ها و نمادهای دستور زبان. بدون اینترنت هم خوانده می‌شود.</p></div>
+  <div class="row" id="doc-tabs" role="tablist"></div>
+  <div class="box" id="symbols" hidden></div>
+  <div class="docgrid"><nav id="toc" aria-label="فهرست مطالب"></nav><article class="box" id="article"></article></div>
+</section>
 </main>
 <div id="cinema" hidden role="dialog" aria-modal="true" aria-label="نمایش سینمایی">
   <canvas id="sky"></canvas><div id="cap" aria-live="polite"></div>
@@ -357,9 +409,9 @@ const name = t => (TAGS[t] || TAGS.X)[0];
 const chip = t => t ? `<span class="tag" style="background:${color(t)}" title="${esc(name(t))}">${esc(t)}</span>` : "—";
 
 /* ───────── pages ───────── */
-$$("nav button").forEach(b => b.onclick = () => {
+$$("nav button[data-page]").forEach(b => b.onclick = () => {
   stop();
-  $$("nav button").forEach(x => x.removeAttribute("aria-current")); b.setAttribute("aria-current", "page");
+  $$("nav button[data-page]").forEach(x => x.removeAttribute("aria-current")); b.setAttribute("aria-current", "page");
   $$(".page").forEach(p => p.classList.toggle("active", p.id === "page-" + b.dataset.page));
   stopPlayers(); if (b.dataset.page === "book") renderBook();
 });
@@ -1091,6 +1143,25 @@ function scenes() {
   const mid = Math.min(n - 1, Math.max(0, t.findIndex(x => ["NOUN", "VERB"].includes(x.predicted_upos))));
   const list = [];
   const add = (ms, play) => list.push({ms, play});
+  /* quick pass over every token; CSS delays drive it, so pausing the cinema pauses the pass too */
+  const sweep = (title, text, panel) => {
+    if (reduced) return;
+    const each = n <= 12 ? 1300 : Math.max(500, 15600 / n);
+    add(n * each + 1500, () => {
+      caption(title, text);
+      place([]);
+      layer().innerHTML = `<div class="sweep" style="--slot:${each / Number($("#speed").value)}ms"><div class="sw-rail">${t.map((x, i) =>
+        `<span style="--i:${i};--c:${color(x.predicted_upos)}">${esc(x.normalized)}<small>${x.predicted_upos}</small></span>`).join("")}</div><div class="sw-cards">${t.map((x, i) =>
+        `<div class="sw-card ${i === n - 1 ? "last" : ""}" style="--i:${i}"><h3>${esc(x.normalized)}<small>توکن ${fa(i + 1)} از ${fa(n)}</small></h3>${panel(i)}</div>`).join("")}</div></div>`;
+    });
+  };
+  const ranked = (row, count) => Object.entries(row).sort((a, b) => b[1] - a[1]).slice(0, count);
+  const probBars = (row, count = 4) => ranked(row, count).map(([l, v], k) =>
+    `<div class="bar ${k ? "" : "best"}"><span>${l}</span><span class="track"><span class="fill" style="width:${v * 100}%"></span></span><span class="num">${(v * 100).toFixed(2)}%</span></div>`).join("");
+  const probSummary = rows => {
+    const cards = rows.map(row => `<span class="probs">${ranked(row, 3).map(([l, v]) => `<span style="--p:${v * 100}%"><b>${l}</b>${(v * 100).toFixed(1)}%</span>`).join("")}</span>`);
+    paged(6500, "احتمال‌ها در یک نگاه", "سه برچسب محتمل‌تر هر توکن", paginate(cards, {scale: 1.05}), cells => { layer().innerHTML = columns(cells, cards); });
+  };
   /* a scene that continues over as many pages as the sentence needs */
   const paged = (ms, title, text, pages, draw) => pages.forEach((cells, k) => add(pages.length > 1 ? Math.max(3600, ms * .75) : ms, () => {
     caption(pages.length > 1 ? `${title} (${fa(k + 1)} از ${fa(pages.length)})` : title, text);
@@ -1126,6 +1197,14 @@ function scenes() {
       layer().innerHTML = `<div class="sheet" style="left:640px">${parts.map(([f, w], i) => `<div class="line ltr in" style="--i:${i * 3};--step:120ms"><span>${esc(f)}</span><span>${w >= 0 ? "+" : ""}${w.toFixed(3)}</span></div>`).join("")}<div class="line win ltr"><span>همه‌ی ویژگی‌ها</span><span class="count" data-v="${total}">0</span></div></div>
         <div class="sheet" style="left:60px">${top.map(([l, v], i) => `<div class="bar ltr ${l === tag ? "best" : ""}"><span>${l}</span><span class="track"><span class="fill" style="width:${Math.abs(v) / max * 100}%;animation-delay:${i * 200}ms"></span></span><span class="num count" data-v="${v}">0</span></div>`).join("")}</div>`;
     });
+    sweep("ویژگی و امتیاز، توکن به توکن", "همان محاسبه برای همه‌ی واژه‌ها؛ برچسب نهایی پس از افزودن گذارها در Viterbi انتخاب می‌شود", i => {
+      const keys = [["suffix.2", "پسوند"], ["prefix.2", "پیشوند"], ["-1:word", "قبلی"], ["+1:word", "بعدی"]];
+      const scores = ranked(Object.fromEntries(m.labels.map((l, k) => [l, m.emissions[i][k]])), 4), max = Math.max(...scores.map(x => Math.abs(x[1])), 1);
+      const tag = m.predicted[i];
+      return `<div class="feats">${keys.filter(([k]) => m.features[i][k] !== undefined).map(([k, label]) => `<span class="feat" dir="rtl"><b>${label}</b> ${esc(m.features[i][k])}</span>`).join("")}</div>
+        <div class="sw-cols"><div><h4>امتیاز برچسب‌ها</h4><div class="bars">${scores.map(([l, v]) => `<div class="bar ${l === tag ? "best" : ""}"><span>${l}</span><span class="track"><span class="fill" style="width:${Math.abs(v) / max * 100}%"></span></span><span class="num">${v.toFixed(2)}</span></div>`).join("")}</div></div>
+        <div><h4>قوی‌ترین ویژگی‌ها برای ${tag}</h4>${(m.contributions[i][tag] || []).slice(0, 4).map(([f, w]) => `<div class="bar" style="grid-template-columns:1fr 70px"><span>${esc(f)}</span><span class="num">${w >= 0 ? "+" : ""}${w.toFixed(3)}</span></div>`).join("")}</div></div>`;
+    });
     const widths = film.words.map(el => Math.max(72, el.offsetWidth * .95) + 18), windows = [[]];
     widths.reduce((used, w, i) => { if (used + w > STAGE.width) { windows.push([i]); return w; } windows[windows.length - 1].push(i); return used + w; }, 0);
     windows.forEach((win, page) => add(windows.length > 1 ? 7000 : 9000, () => {
@@ -1153,6 +1232,11 @@ function scenes() {
       place(strip(around(mid, 3), 90, .9));
       layer().innerHTML = `<div class="math"><div class="in">P(y | x) = exp(score(y, x)) / Z(x)</div><div class="in" style="--i:8">score(y*) = <span class="count" data-v="${best}">0</span></div><div class="in" style="--i:16">log Z = <span class="count" data-v="${logZ}">0</span></div><div class="in win" style="--i:24">P(y* | x) = e<sup>${best.toFixed(2)} − ${logZ.toFixed(2)}</sup> = <span class="count" data-v="${Math.exp(best - logZ) * 100}">0</span>%</div></div>`;
     });
+    if (m.marginal_distributions?.length === n) {
+      sweep("احتمال برچسب‌ها برای همه‌ی توکن‌ها", "احتمال حاشیه‌ای: مجموع احتمال همه‌ی مسیرهایی که از این برچسب می‌گذرند", i =>
+        `<div class="sw-cols"><div><h4>P(tᵢ | x)</h4><div class="bars">${probBars(m.marginal_distributions[i], 5)}</div></div></div>`);
+      probSummary(m.marginal_distributions);
+    }
   } else if (run.model_id === "transformer") {
     const pieces = m.word_to_subword_alignment.map(a => a.subword_tokens.map((p, k) => `<span class="shard" style="--i:${k * 3}">${esc(p)}</span>`).join(""));
     paged(5000, "ParsBERT: زیرواژه‌ها", "هر واژه به قطعه‌های واژگان شبکه شکسته می‌شود", paginate(pieces, {scale: 1.1}),
@@ -1163,6 +1247,10 @@ function scenes() {
       place([...strip(around(mid, 3).filter(i => i !== mid), 45, .75), {i: mid, x: 600, y: 160, scale: Math.min(2, 600 / film.words[mid].offsetWidth)}]);
       layer().innerHTML = `<div class="sheet" style="left:350px;top:250px">${p.map(([l, v]) => `<div class="bar ltr"><span>${l}</span><span class="track"><span class="fill" style="width:${v * 100}%"></span></span><span class="num count" data-v="${v}" data-d="4">0</span></div>`).join("")}</div>`;
     });
+    sweep("Softmax برای همه‌ی توکن‌ها", "توزیع برچسب از اولین زیرواژه‌ی هر واژه", i =>
+      `<div class="feats">${m.word_to_subword_alignment[i].subword_tokens.map(p => `<span class="feat">${esc(p)}</span>`).join("")}</div>
+       <div class="sw-cols"><div><h4>p(tag)</h4><div class="bars">${probBars(m.per_word_distributions[i], 5)}</div></div></div>`);
+    probSummary(m.per_word_distributions);
   }
   if (h) {
     const cards = h.predicted.map((tag, i) => { const j = h.path[i], tr = i ? h.transitions[h.path[i - 1]][j] : h.start[j];
@@ -1213,7 +1301,12 @@ function playScene(i) {
   scene.play();
   $$("#fx .count").forEach(el => countUp(el, Number(el.dataset.v), Number(el.dataset.d || 2)));
   $("#ticks").innerHTML = film.list.map((_, k) => `<button data-scene="${k}" class="${k <= film.scene ? "done" : ""}" aria-label="صحنه ${k + 1}"></button>`).join("");
-  if (!film.paused && film.scene < film.list.length - 1) film.timer = setTimeout(() => playScene(film.scene + 1), scene.ms / Number($("#speed").value));
+  film.left = scene.ms / Number($("#speed").value);
+  if (!film.paused) holdScene(film.left);
+}
+function holdScene(ms) {
+  film.since = performance.now();
+  if (film.scene < film.list.length - 1) film.timer = setTimeout(() => playScene(film.scene + 1), ms);
 }
 function fit() { const k = Math.min(innerWidth / 1220, (innerHeight - 190) / 640); $("#screen").style.transform = `translate(-50%,-50%) scale(${k})`; }
 function openCinema() {
@@ -1230,7 +1323,9 @@ function closeCinema() { film.on = false; clearTimeout(film.timer); cancelAnimat
 $("#close").onclick = closeCinema;
 $("#full").onclick = () => document.fullscreenElement ? document.exitFullscreen() : $("#cinema").requestFullscreen?.();
 $("#pause").onclick = () => { film.paused = !film.paused; $("#pause").textContent = film.paused ? "ادامه" : "توقف";
-  if (film.paused) { clearTimeout(film.timer); $("#cinema").classList.add("paused"); } else playScene(Math.min(film.list.length - 1, film.scene + 1)); };
+  if (film.paused) { clearTimeout(film.timer); film.left = Math.max(0, film.left - (performance.now() - film.since)); $("#cinema").classList.add("paused"); }
+  else if ($("#cinema").classList.contains("paused")) { $("#cinema").classList.remove("paused"); holdScene(Math.max(600, film.left)); }
+  else playScene(Math.min(film.list.length - 1, film.scene + 1)); };
 $("#back").onclick = () => playScene(film.scene - 1);
 $("#forward").onclick = () => playScene(film.scene + 1);
 $("#ticks").onclick = e => { const b = e.target.closest("[data-scene]"); if (b) playScene(Number(b.dataset.scene)); };
@@ -1299,7 +1394,81 @@ $("#error-model").onchange = () => { cell = null; renderErrors(); };
 $("#error-search").oninput = renderErrors;
 $("#error-clear").onclick = () => { cell = null; $("#error-search").value = ""; renderErrors(); };
 
-renderUpos(); renderExamples(); renderF1(); renderErrors(); render();
+/* ───────── documentation ───────── */
+const docs = data.docs || {pages: [], rules: []};
+const SYMBOLS = {S: "جمله", NOM: "هسته‌ی اسمی با وابسته‌هایش", NP: "گروه اسمی", PP: "گروه حرف‌اضافه‌ای", OBJ: "مفعول همراه «را»",
+  COMP: "متمم فعل (هر چیزی که پیش از فعل می‌آید)", V: "فعل همراه فعل کمکی", VP: "گروه فعلی", SBAR: "بند وابسته"};
+const inline = text => text.split(/(`[^`]*`)/).map(part => part.startsWith("`") && part.length > 1
+  ? `<code dir="auto">${esc(part.slice(1, -1))}</code>`
+  : esc(part).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>")
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
+        const page = docs.pages.find(p => p.file === url);
+        if (page) return `<a href="#" data-doc="${page.id}">${label}</a>`;
+        return /^https?:/.test(url) ? `<a href="${url}" target="_blank" rel="noopener">${label}</a>` : label;
+      })).join("");
+/* just the Markdown used by the two documents: headings, fences, tables, lists, paragraphs */
+function markdown(source) {
+  const lines = source.split("\n"), out = [];
+  const special = /^(#{1,4} |```|\||\s*[-*] |\s*\d+\. )/;
+  let i = 0, anchor = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    let m;
+    if (line.startsWith("```")) {
+      const code = [];
+      for (i++; i < lines.length && !lines[i].startsWith("```"); i++) code.push(lines[i]);
+      const rtl = code.every(l => !l.trim() || /^[^A-Za-z\u0621-\u06CC]*[\u0621-\u064A\u067E-\u06CC]/.test(l));
+      i++; out.push(`<pre${rtl ? ' class="fa"' : ""}><code>${esc(code.join("\n"))}</code></pre>`);
+    } else if ((m = line.match(/^(#{1,4}) (.*)/))) {
+      out.push(`<h${m[1].length} id="h-${anchor++}">${inline(m[2])}</h${m[1].length}>`); i++;
+    } else if (line.startsWith("|")) {
+      const rows = [];
+      for (; i < lines.length && lines[i].startsWith("|"); i++) rows.push(lines[i].slice(1, -1).split("|").map(c => c.trim()));
+      const cells = (row, tag) => `<tr>${row.map(c => `<${tag}>${inline(c)}</${tag}>`).join("")}</tr>`;
+      out.push(`<div class="scroll"><table><thead>${cells(rows[0], "th")}</thead><tbody>${rows.slice(2).map(r => cells(r, "td")).join("")}</tbody></table></div>`);
+    } else if ((m = line.match(/^\s*([-*]|\d+\.) /))) {
+      const tag = /\d/.test(m[1]) ? "ol" : "ul", items = [];
+      for (; i < lines.length && /^\s*([-*]|\d+\.) /.test(lines[i]); i++) items.push(`<li>${inline(lines[i].replace(/^\s*([-*]|\d+\.) /, ""))}</li>`);
+      out.push(`<${tag}>${items.join("")}</${tag}>`);
+    } else if (!line.trim()) i++;
+    else {
+      const text = [line];
+      for (i++; i < lines.length && lines[i].trim() && !special.test(lines[i]); i++) text.push(lines[i]);
+      out.push(`<p>${inline(text.join(" "))}</p>`);
+    }
+  }
+  return out.join("");
+}
+let docPage = docs.pages[0]?.id, picked = "S";
+const symbolButton = s => `<button class="symbtn ${SYMBOLS[s] ? "" : "term"}" data-symbol="${s}" aria-pressed="${s === picked}" title="${esc(SYMBOLS[s] || name(s))}">${s}</button>`;
+function renderSymbols() {
+  const box = $("#symbols");
+  box.hidden = docPage !== "grammar" || !docs.rules.length;
+  if (box.hidden) return;
+  const all = [...new Set(docs.rules.flatMap(([l, r]) => [l, ...r]))];
+  const list = rules => rules.map(([l, r]) => `<div class="rule">${symbolButton(l)}<span>→</span>${r.map(symbolButton).join("")}</div>`).join("");
+  const builds = docs.rules.filter(([l]) => l === picked), used = docs.rules.filter(([, r]) => r.includes(picked));
+  box.innerHTML = `<h2>کاوشگر نمادها</h2><p class="muted">روی هر نماد بزنید تا ببینید از چه ساخته می‌شود و کجا به کار می‌رود.</p>
+    <div class="symrow">${all.filter(s => SYMBOLS[s]).map(symbolButton).join("")}</div>
+    <div class="symrow" style="margin-top:8px">${all.filter(s => !SYMBOLS[s]).map(symbolButton).join("")}</div>
+    <p style="margin-top:14px"><b class="ltr">${picked}</b>: ${esc(SYMBOLS[picked] || name(picked) + " (نماد پایانی؛ برچسب خود واژه)")}</p>
+    <div class="grid">${builds.length ? `<div><p class="muted">از چه ساخته می‌شود</p>${list(builds)}</div>` : ""}${used.length ? `<div><p class="muted">در کدام قانون‌ها به کار می‌رود</p>${list(used)}</div>` : ""}</div>`;
+}
+function renderDocs() {
+  const page = docs.pages.find(p => p.id === docPage);
+  $("#doc-tabs").innerHTML = docs.pages.map(p => `<button class="btn ${p.id === docPage ? "go" : ""}" role="tab" aria-selected="${p.id === docPage}" data-doc="${p.id}">${esc(p.title)}</button>`).join("");
+  $("#article").innerHTML = page ? markdown(page.markdown) : '<p class="muted">مستندات در این نسخه جاسازی نشده است. نسخه‌ی خروجی را با scripts/export_site_data.py بسازید.</p>';
+  $("#toc").innerHTML = $$("#article h2, #article h3").map(h => `<button class="${h.tagName === "H3" ? "sub3" : ""}" data-go="${h.id}">${esc(h.textContent)}</button>`).join("");
+  renderSymbols();
+}
+$("#page-docs").onclick = e => {
+  const tab = e.target.closest("[data-doc]"), go = e.target.closest("[data-go]"), sym = e.target.closest("[data-symbol]");
+  if (tab) { e.preventDefault(); docPage = tab.dataset.doc; renderDocs(); scrollTo(0, 0); }
+  else if (go) document.getElementById(go.dataset.go).scrollIntoView();
+  else if (sym) { picked = sym.dataset.symbol; renderSymbols(); }
+};
+
+renderUpos(); renderExamples(); renderF1(); renderErrors(); renderDocs(); render();
 if (location.protocol !== "file:") fetch("/health").then(r => { if (r.ok) { $("#status").textContent = "مدل محلی آماده است"; $("#status").classList.add("live"); } }).catch(() => {});
 })();
 </script>
