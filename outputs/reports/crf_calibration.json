@@ -1,0 +1,99 @@
+{
+  "model_id": "crf",
+  "split": "test",
+  "tokens": 24133,
+  "accuracy": 0.9602204450337711,
+  "ece": 0.0025587016287913775,
+  "bins": [
+    {
+      "low": 0.1,
+      "high": 0.2,
+      "tokens": 1,
+      "confidence": 0.1828044354523058,
+      "accuracy": 0.0
+    },
+    {
+      "low": 0.2,
+      "high": 0.3,
+      "tokens": 4,
+      "confidence": 0.2887615288160238,
+      "accuracy": 0.25
+    },
+    {
+      "low": 0.3,
+      "high": 0.4,
+      "tokens": 35,
+      "confidence": 0.3577238061106167,
+      "accuracy": 0.42857142857142855
+    },
+    {
+      "low": 0.4,
+      "high": 0.5,
+      "tokens": 143,
+      "confidence": 0.46112604056016576,
+      "accuracy": 0.48951048951048953
+    },
+    {
+      "low": 0.5,
+      "high": 0.6,
+      "tokens": 412,
+      "confidence": 0.550183816278492,
+      "accuracy": 0.558252427184466
+    },
+    {
+      "low": 0.6,
+      "high": 0.7,
+      "tokens": 491,
+      "confidence": 0.6527291680472903,
+      "accuracy": 0.6761710794297352
+    },
+    {
+      "low": 0.7,
+      "high": 0.8,
+      "tokens": 636,
+      "confidence": 0.7540632156036602,
+      "accuracy": 0.7342767295597484
+    },
+    {
+      "low": 0.8,
+      "high": 0.9,
+      "tokens": 1165,
+      "confidence": 0.8571630018430838,
+      "accuracy": 0.8660944206008584
+    },
+    {
+      "low": 0.9,
+      "high": 1.0,
+      "tokens": 21246,
+      "confidence": 0.9899252048050408,
+      "accuracy": 0.9907276663842606
+    }
+  ],
+  "selective": [
+    {
+      "threshold": 0.5,
+      "coverage": 0.9924170223345626,
+      "accuracy": 0.9639665970772443
+    },
+    {
+      "threshold": 0.7,
+      "coverage": 0.9549993784444537,
+      "accuracy": 0.9773506313186098
+    },
+    {
+      "threshold": 0.9,
+      "coverage": 0.8803712758463514,
+      "accuracy": 0.9907276663842606
+    },
+    {
+      "threshold": 0.95,
+      "coverage": 0.8285749803174077,
+      "accuracy": 0.9941988397679536
+    },
+    {
+      "threshold": 0.99,
+      "coverage": 0.6588074420917416,
+      "accuracy": 0.9984275740612617
+    }
+  ]
+}

@@ -103,6 +103,30 @@ def build_docs() -> dict:
     return {"pages": pages, "rules": [[left, list(right)] for left, right in GRAMMAR]}
 
 
+ARENA_SENTENCES = (
+    "دانشجوی کوشا کتاب‌های تازه را با دقت خواند.",
+    "خودم کتابم را به دوستش دادم.",
+    "آن مرد خوب می‌داند که آن کتاب خوب است.",
+)
+
+
+def build_arena() -> list:
+    """Record real comparisons so the arena works for its sample sentences without a server."""
+    if not (ROOT / "checkpoints" / "models" / "crf.joblib").is_file():
+        return []
+    try:
+        from persianmorph.api.app import CompareRequest, compare
+
+        return [
+            compare(CompareRequest(text=text, split_clitics=split))
+            for text in ARENA_SENTENCES
+            for split in (False, True)
+        ]
+    except Exception as error:  # the page still works with a running server
+        print(f"Offline arena skipped: {error}")
+        return []
+
+
 def validate_payload(payload: dict) -> None:
     if payload.get("schema_version") != 1:
         raise ValueError("Unsupported site-data schema")
@@ -129,6 +153,9 @@ def main() -> int:
     payload = build_payload()
     payload["demos"] = build_demos()
     payload["docs"] = build_docs()
+    payload["arena"] = build_arena()
+    payload["calibration"] = read_json(ROOT / "outputs" / "reports" / "crf_calibration.json", None)
+    payload["clitics"] = read_json(ROOT / "outputs" / "reports" / "clitic_splitter.json", None)
     font = ROOT / "web" / "vazirmatn.woff2"
     if font.is_file():
         data = base64.b64encode(font.read_bytes()).decode("ascii")

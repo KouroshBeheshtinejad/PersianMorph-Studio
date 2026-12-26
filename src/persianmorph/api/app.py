@@ -17,6 +17,7 @@ from persianmorph.data.conllu import read_conllu, word_sequences
 from persianmorph.models.baseline import MajorityBaseline
 from persianmorph.models.crf import CRFTagger
 from persianmorph.models.transformer import TransformerTagger
+from persianmorph.preprocessing.clitics import tokenize_with_clitics
 from persianmorph.preprocessing.persian import normalize_text, normalize_token, tokenize
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -32,6 +33,12 @@ _cache_lock = RLock()
 class TagRequest(BaseModel):
     text: str = Field(min_length=1, max_length=5000)
     model_id: str = Field(default="crf", pattern="^(majority|crf|transformer)$")
+    split_clitics: bool = False
+
+
+class CompareRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=2000)
+    split_clitics: bool = False
 
 
 @app.exception_handler(RequestValidationError)
@@ -128,7 +135,7 @@ def models():
 
 @app.post("/api/tag")
 def tag(request: TagRequest):
-    tokens = tokenize(request.text)
+    tokens = (tokenize_with_clitics if request.split_clitics else tokenize)(request.text)
     if not tokens:
         raise HTTPException(
             status_code=422,
@@ -191,6 +198,50 @@ def tag(request: TagRequest):
             }
             for token, prediction in zip(tokens, predictions)
         ],
+    }
+
+
+def _top(row: dict[str, float], count: int = 3) -> list:
+    return sorted(([tag, float(value)] for tag, value in row.items()), key=lambda item: -item[1])[:count]
+
+
+def _compare_one(model_id: str, words: list[str]) -> dict:
+    """Tags of one model plus, per word, its three most probable tags when the model has probabilities."""
+    if model_id == "hmm":
+        result = load_hmm().analyze(words)
+        probabilities = [_top(dict(zip(result["tags"], row))) for row in result["posterior"]]
+        return {"tags": result["predicted"], "probabilities": probabilities}
+    model = load_model(model_id)
+    if model_id == "crf":
+        trace = model.explain_one(words)
+        return {"tags": trace["predicted"], "probabilities": [_top(row) for row in trace["marginal_distributions"]]}
+    if model_id == "transformer":
+        trace = model.predict_one_with_trace(words)
+        return {"tags": trace["predictions"], "probabilities": [_top(row) for row in trace["per_word_distributions"]]}
+    return {"tags": model.predict_one(words), "probabilities": None}
+
+
+@app.post("/api/compare")
+def compare(request: CompareRequest):
+    """Run every available model on the same tokens. A missing model is reported, never imitated."""
+    tokens = (tokenize_with_clitics if request.split_clitics else tokenize)(request.text)
+    if not tokens or len(tokens) > 120:
+        raise HTTPException(
+            status_code=422,
+            detail={"code": "bad_length", "message": "Enter between 1 and 120 tokens to compare."},
+        )
+    words = [token.normalized for token in tokens]
+    results = {}
+    for model_id in ("majority", "hmm", "crf", "transformer"):
+        try:
+            results[model_id] = {"available": True, **_compare_one(model_id, words)}
+        except HTTPException as error:
+            results[model_id] = {"available": False, "reason": error.detail.get("message")}
+    return {
+        "text": request.text,
+        "split_clitics": request.split_clitics,
+        "tokens": [{"surface": token.surface, "normalized": token.normalized} for token in tokens],
+        "models": results,
     }
 
 

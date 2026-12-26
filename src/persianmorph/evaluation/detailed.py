@@ -88,16 +88,25 @@ def from_conllu(sentences: Sequence[ConlluSentence]) -> list[GoldSentence]:
         text = sentence.text or " ".join(word.form for word in sentence.words)
         words, tags, spans, reasons = [], [], [], []
         cursor, covered = 0, set()
+        parts: dict[int, tuple[int, int]] = {}
+        forms = {int(row.token_id): row.form for row in sentence.rows if row.is_word}
         for row in sentence.rows:
             if row.is_multiword_token:
                 first, last = (int(part) for part in row.token_id.split("-"))
                 covered.update(range(first, last + 1))
                 span = _locate(text, row.form, cursor)
                 cursor = span[1] if span else cursor
+                # When the words spell the surface exactly, each word has its own span inside it.
+                pieces = [forms.get(number, "") for number in range(first, last + 1)]
+                if span and "".join(pieces) == row.form:
+                    start = span[0]
+                    for number, piece in zip(range(first, last + 1), pieces):
+                        parts[number] = (start, start + len(piece))
+                        start += len(piece)
                 continue
             if not row.is_word or row.upos is None:
                 continue
-            span, reason = None, "multiword_token_split_in_treebank"
+            span, reason = parts.get(int(row.token_id)), "multiword_token_split_in_treebank"
             if int(row.token_id) not in covered:
                 span = _locate(text, row.form, cursor)
                 reason = None if span else "form_not_found_in_text"
@@ -188,12 +197,12 @@ def evaluate_classification(model, gold: Sequence[GoldSentence], labels: Sequenc
     return metrics, predicted
 
 
-def evaluate_tokenization(gold: Sequence[GoldSentence]) -> dict:
+def evaluate_tokenization(gold: Sequence[GoldSentence], tokenizer=tokenize) -> dict:
     total = matched = live_total = 0
     reasons: Counter[str] = Counter()
     mismatches = []
     for sentence in gold:
-        live = tokenize(sentence.text)
+        live = tokenizer(sentence.text)
         live_spans = {(token.start, token.end) for token in live}
         live_total += len(live)
         total += len(sentence.tags)
@@ -229,8 +238,8 @@ def evaluate_tokenization(gold: Sequence[GoldSentence]) -> dict:
     }
 
 
-def evaluate_end_to_end(model, gold: Sequence[GoldSentence]) -> dict:
-    live = [tokenize(sentence.text) for sentence in gold]
+def evaluate_end_to_end(model, gold: Sequence[GoldSentence], tokenizer=tokenize) -> dict:
+    live = [tokenizer(sentence.text) for sentence in gold]
     predicted = model.predict([[token.normalized for token in tokens] for tokens in live])
     support: Counter[str] = Counter()
     guessed: Counter[str] = Counter()

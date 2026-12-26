@@ -246,6 +246,20 @@ svg.g{display:block;direction:ltr;font-family:var(--font);margin-inline:auto}
 .probs{display:grid;gap:2px;width:128px;background:#0a1336;border:1px solid var(--line);border-radius:10px;padding:5px 8px;direction:ltr;font-size:11px}
 .probs span{display:flex;justify-content:space-between;gap:6px;background:linear-gradient(90deg,#35d0c045 var(--p),transparent var(--p));border-radius:4px;padding:0 4px}
 
+.check{display:inline-flex;gap:6px;align-items:center;cursor:pointer;color:var(--mist)}
+.check input{width:17px;height:17px;accent-color:var(--saffron)}
+/* model arena */
+.arena td,.arena th{padding:7px 10px;vertical-align:middle}
+.arena tr.differ td{background:#ffbe3d1c}
+.arena tr[data-token]{cursor:pointer}
+.arena tr.picked td{box-shadow:inset 0 0 0 1px var(--saffron)}
+.arena .pbar{display:block;height:4px;border-radius:2px;background:var(--line);margin-top:5px;min-width:74px}
+.arena .pbar i{display:block;height:100%;border-radius:2px;background:var(--turq)}
+.arena small{display:block;color:var(--mist);direction:ltr;text-align:right}
+.changed{background:#ff8fa333}
+.reliability{width:100%;max-width:520px;direction:ltr}
+.reliability text{fill:var(--mist);font-size:12px}
+
 .gwarn{border-color:var(--saffron)}
 .gi{margin-block:10px}
 .gi b{color:var(--saffron)}
@@ -270,6 +284,7 @@ svg.g{display:block;direction:ltr;font-family:var(--font);margin-inline:auto}
   </div>
   <nav aria-label="بخش‌ها">
     <button data-page="lab" aria-current="page">آزمایشگاه برچسب‌گذاری</button>
+    <button data-page="arena">میدان مدل‌ها</button>
     <button data-page="book">آزمایشگاه کتاب</button>
     <button data-page="upos">کاوشگر نقش‌های دستوری</button>
     <button data-page="data">کاوشگر پیکره</button>
@@ -298,6 +313,7 @@ svg.g{display:block;direction:ltr;font-family:var(--font);margin-inline:auto}
       <select id="model" aria-label="مدل"><option value="crf">CRF</option><option value="transformer">ParsBERT</option><option value="majority">خط پایه (اکثریت)</option></select>
       <select id="sample" aria-label="نمونه‌ها"></select>
       <button class="btn" id="share">کپی پیوند این جمله</button>
+      <label class="check"><input type="checkbox" id="clitics"> جدا کردن پی‌بست‌ها</label>
     </div>
     <div class="message" id="message" role="status" aria-live="polite"></div>
     <div class="history" id="history"></div>
@@ -344,11 +360,27 @@ svg.g{display:block;direction:ltr;font-family:var(--font);margin-inline:auto}
   <div class="box"><h2>جمله‌های پیکره</h2><input type="search" id="example-search" placeholder="جست‌وجو در جمله‌ها" aria-label="جست‌وجو در جمله‌ها" style="width:100%;margin-bottom:12px"><div class="examples" id="data-examples"></div></div>
 </section>
 
+<section class="page stack" id="page-arena">
+  <div><h1>میدان مدل‌ها</h1><p class="lead">یک جمله، چهار روش. ردیف‌های پررنگ جاهایی است که مدل‌ها با هم موافق نیستند.</p></div>
+  <div class="composer stack">
+    <textarea id="arena-text" lang="fa" maxlength="2000" aria-label="جمله‌ی مقایسه"></textarea>
+    <div class="row">
+      <button class="btn go" id="arena-run">مقایسه کن</button>
+      <label class="check"><input type="checkbox" id="arena-clitics"> جدا کردن پی‌بست‌ها</label>
+      <div class="row" id="arena-samples"></div>
+    </div>
+    <div class="message" id="arena-message" role="status" aria-live="polite"></div>
+  </div>
+  <div id="arena-out" class="stack"></div>
+</section>
+
 <section class="page stack" id="page-eval">
   <h1>ارزیابی مدل‌ها</h1>
   <p class="lead">نتایج روی بخش رسمی test. مدلی که ارزیابی نشده عددی ندارد.</p>
   <div class="grid" id="model-cards"></div>
   <div class="box"><div class="row" style="justify-content:space-between"><h2>F1 هر برچسب</h2><select id="f1-model" aria-label="مدل"></select></div><div class="bars" id="f1"></div></div>
+  <div class="box" id="calibration" hidden></div>
+  <div class="box" id="clitic-report" hidden></div>
 </section>
 
 <section class="page stack" id="page-errors">
@@ -644,7 +676,7 @@ $("#run").onclick = async () => {
   stop(); $("#run").disabled = true; $("#message").textContent = "در حال اجرای مدل…";
   try {
     if (location.protocol === "file:") throw new TypeError("offline");
-    const response = await fetch("/api/tag", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({text, model_id: model})});
+    const response = await fetch("/api/tag", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({text, model_id: model, split_clitics: $("#clitics").checked})});
     const body = await response.json();
     if (id !== request) return;
     if (!response.ok) throw new Error(body.detail?.message || body.error?.message || "خطای سرور");
@@ -652,7 +684,7 @@ $("#run").onclick = async () => {
     if (id !== request) return;
     $("#message").textContent = ""; show(body); playMovie();
   } catch (error) {
-    const demo = demos.find(d => d.trace.original_text === text && d.model_id === model);
+    const demo = !$("#clitics").checked && demos.find(d => d.trace.original_text === text && d.model_id === model);
     if (error instanceof TypeError && demo) { $("#message").textContent = "بازپخش یک اجرای ضبط‌شده‌ی CRF (سرور روشن نیست)."; show(demo); playMovie(); }
     else $("#message").textContent = error instanceof TypeError
       ? "سرور محلی در دسترس نیست. run_local.ps1 را اجرا کنید و http://127.0.0.1:8000 را باز کنید. بدون سرور فقط جمله‌های ضبط‌شده پخش می‌شوند."
@@ -1467,6 +1499,109 @@ $("#page-docs").onclick = e => {
   else if (go) document.getElementById(go.dataset.go).scrollIntoView();
   else if (sym) { picked = sym.dataset.symbol; renderSymbols(); }
 };
+
+/* ───────── model arena ───────── */
+const ARENA_NAMES = {majority: "اکثریت", hmm: "HMM کتاب", crf: "CRF", transformer: "ParsBERT"};
+const recorded = data.arena || [];
+let arena = null, arenaPick = 0, arenaRequest = 0;
+const percent = v => (v * 100).toFixed(1) + "%";
+async function compareText(text, split) {
+  const saved = recorded.find(r => r.text === text && r.split_clitics === split);
+  try {
+    if (location.protocol === "file:") throw new TypeError("offline");
+    const response = await fetch("/api/compare", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({text, split_clitics: split})});
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.detail?.message || body.error?.message || "خطای سرور");
+    return body;
+  } catch (error) {
+    if (error instanceof TypeError && saved) return saved;
+    throw new Error(error instanceof TypeError ? "سرور محلی روشن نیست؛ بدون سرور فقط جمله‌های نمونه مقایسه می‌شوند." : error.message);
+  }
+}
+const arenaCell = (model, i) => {
+  if (!model.available) return "<td>—</td>";
+  const tag = model.tags[i], row = model.probabilities?.[i], own = row?.find(p => p[0] === tag);
+  return `<td>${chip(tag)}${own ? `<span class="pbar"><i style="width:${own[1] * 100}%"></i></span><small>${percent(own[1])}</small>` : ""}</td>`;
+};
+function renderArena() {
+  const entries = Object.entries(arena.models), live = entries.filter(([k, m]) => m.available && k !== "majority");
+  const differ = arena.tokens.map((_, i) => new Set(live.map(([, m]) => m.tags[i])).size > 1);
+  const count = differ.filter(Boolean).length;
+  $("#arena-out").innerHTML = `<div class="box"><p>${fa(arena.tokens.length)} توکن؛ مدل‌های آماری (بدون خط پایه) روی <b>${fa(count)}</b> توکن اختلاف دارند.
+    ${entries.filter(([, m]) => !m.available).map(([k]) => `${ARENA_NAMES[k]} در دسترس نیست.`).join(" ")}</p>
+    <div class="scroll"><table class="arena"><thead><tr><th>توکن</th>${entries.map(([k]) => `<th>${ARENA_NAMES[k]}</th>`).join("")}</tr></thead><tbody>${arena.tokens.map((t, i) =>
+      `<tr data-token="${i}" tabindex="0" class="${differ[i] ? "differ" : ""} ${i === arenaPick ? "picked" : ""}"><td><b>${esc(t.surface)}</b></td>${entries.map(([, m]) => arenaCell(m, i)).join("")}</tr>`).join("")}</tbody></table></div>
+    <p class="muted">درصد، احتمالی است که خود مدل به برچسب انتخابی‌اش می‌دهد. برای آزمایش بافت، روی یک توکن بزنید.</p></div>
+  <div class="box"><h2>اگر این واژه عوض شود</h2>
+    <div class="row"><span>به‌جای «<b>${esc(arena.tokens[arenaPick].surface)}</b>» بنویس:</span><input type="search" id="swap" aria-label="واژه‌ی جایگزین"><button class="btn" id="swap-run">امتحان کن</button></div>
+    <div id="swap-out"></div></div>`;
+}
+/* rebuild the sentence from its text so spacing and punctuation stay as typed */
+function swapped(word) {
+  let at = 0, start = 0;
+  for (let i = 0; i <= arenaPick; i++) { start = arena.text.indexOf(arena.tokens[i].surface, at); at = start + arena.tokens[i].surface.length; }
+  return arena.text.slice(0, start) + word + arena.text.slice(at);
+}
+async function runSwap() {
+  const word = $("#swap").value.trim(), id = ++arenaRequest, before = arena;
+  if (!word) return;
+  try {
+    const after = await compareText(swapped(word), before.split_clitics);
+    if (id !== arenaRequest) return;
+    const key = before.models.crf.available ? "crf" : "hmm", a = before.models[key], b = after.models[key];
+    if (after.tokens.length !== before.tokens.length) {
+      $("#swap-out").innerHTML = `<p>تعداد توکن‌ها عوض شد، پس مقایسه‌ی خانه‌به‌خانه ممکن نیست. جمله‌ی تازه:</p><div class="flow">${after.tokens.map((t, i) => `<span class="tok">${esc(t.surface)}<br>${chip(b.tags[i])}</span>`).join("")}</div>`;
+      return;
+    }
+    const conf = (model, i, tag) => model.probabilities[i].find(p => p[0] === tag)?.[1];
+    $("#swap-out").innerHTML = `<p class="muted">مدل ${ARENA_NAMES[key]}. ردیف رنگی یعنی برچسب عوض شده است. ستون آخر احتمال برچسب قبلی، پیش و پس از تغییر است.</p>
+      <div class="scroll"><table class="arena"><thead><tr><th>توکن</th><th>قبل</th><th>بعد</th><th>احتمال برچسب قبلی</th></tr></thead><tbody>${after.tokens.map((t, i) => {
+        const was = a.tags[i], p = conf(b, i, was);
+        return `<tr class="${was !== b.tags[i] ? "changed" : ""}"><td><b>${esc(t.surface)}</b></td><td>${chip(was)}</td><td>${chip(b.tags[i])}</td><td><small>${percent(conf(a, i, was))} → ${p == null ? "کمتر از سه برچسب اول" : percent(p)}</small></td></tr>`;
+      }).join("")}</tbody></table></div>`;
+  } catch (error) { if (id === arenaRequest) $("#swap-out").innerHTML = `<p>${esc(error.message)}</p>`; }
+}
+async function runArena() {
+  const text = $("#arena-text").value.trim(), id = ++arenaRequest;
+  if (!text) { $("#arena-message").textContent = "اول یک جمله بنویسید."; return; }
+  $("#arena-message").textContent = "در حال اجرای مدل‌ها…";
+  try {
+    const result = await compareText(text, $("#arena-clitics").checked);
+    if (id !== arenaRequest) return;
+    arena = result; arenaPick = 0; $("#arena-message").textContent = ""; renderArena();
+  } catch (error) { if (id === arenaRequest) { $("#arena-message").textContent = error.message; $("#arena-out").innerHTML = ""; } }
+}
+const arenaSamples = [...new Set(recorded.map(r => r.text))];
+$("#arena-text").value = arenaSamples[1] || "خودم کتابم را به دوستش دادم.";
+$("#arena-samples").innerHTML = arenaSamples.map((t, i) => `<button class="btn" data-sample="${i}">نمونه‌ی ${fa(i + 1)}</button>`).join("");
+$("#arena-run").onclick = runArena;
+$("#arena-samples").onclick = e => { const b = e.target.closest("[data-sample]"); if (b) { $("#arena-text").value = arenaSamples[b.dataset.sample]; runArena(); } };
+const pickToken = e => { const row = e.target.closest("[data-token]"); if (row) { arenaPick = Number(row.dataset.token); renderArena(); $("#swap").focus(); } };
+$("#arena-out").onclick = e => { if (e.target.closest("#swap-run")) runSwap(); else pickToken(e); };
+$("#arena-out").onkeydown = e => { if (e.key !== "Enter") return; if (e.target.id === "swap") runSwap(); else pickToken(e); };
+
+/* ───────── measured reliability and the clitic splitter ───────── */
+if (data.calibration) {
+  const c = data.calibration, x = v => 44 + v * 420, y = v => 440 - v * 420;
+  const bins = c.bins.filter(b => b.tokens >= 30);
+  $("#calibration").hidden = false;
+  $("#calibration").innerHTML = `<h2>اطمینان CRF چقدر قابل اعتماد است؟</h2>
+    <p class="muted">اگر مدل بگوید «۷۰٪ مطمئنم»، باید حدود ۷۰٪ مواقع درست بگوید. نقطه‌ها هرچه به خط‌چین نزدیک‌تر باشند، بهتر است. خطای کالیبراسیون (ECE) روی test: <b class="ltr">${c.ece.toFixed(4)}</b></p>
+    <svg class="reliability" viewBox="0 0 480 470" role="img" aria-label="نمودار اطمینان در برابر دقت">
+      ${[0, .25, .5, .75, 1].map(v => `<path d="M44 ${y(v)}H464M${x(v)} 20V440" stroke="var(--line)"/><text x="36" y="${y(v) + 4}" text-anchor="end">${v}</text><text x="${x(v)}" y="458" text-anchor="middle">${v}</text>`).join("")}
+      <path d="M${x(0)} ${y(0)}L${x(1)} ${y(1)}" stroke="var(--mist)" stroke-dasharray="6 6"/>
+      <path d="${bins.map((b, i) => `${i ? "L" : "M"}${x(b.confidence)} ${y(b.accuracy)}`).join("")}" fill="none" stroke="var(--saffron)" stroke-width="3"/>
+      ${bins.map(b => `<circle cx="${x(b.confidence)}" cy="${y(b.accuracy)}" r="5" fill="var(--saffron)"><title>${fa(b.tokens)} توکن</title></circle>`).join("")}
+      <text x="52" y="34">accuracy</text><text x="462" y="432" text-anchor="end">confidence</text></svg>
+    <table><thead><tr><th>فقط پیش‌بینی‌های با اطمینان دست‌کم</th><th>سهم توکن‌ها</th><th>دقت آن‌ها</th></tr></thead><tbody>${c.selective.map(s => `<tr><td>${percent(s.threshold)}</td><td>${percent(s.coverage)}</td><td>${percent(s.accuracy)}</td></tr>`).join("")}</tbody></table>`;
+}
+if (data.clitics) {
+  const {plain, with_splitter: split} = data.clitics.test;
+  $("#clitic-report").hidden = false;
+  $("#clitic-report").innerHTML = `<h2>اثر جدا کردن پی‌بست‌ها (متن خام، test)</h2>
+    <table><thead><tr><th>معیار</th><th>بدون جداکننده</th><th>با جداکننده</th></tr></thead><tbody>${[["F1 مرز توکن‌ها", "boundary_f1"], ["دقت CRF سرتاسری", "crf_end_to_end_accuracy"], ["Macro-F1 سرتاسری", "crf_end_to_end_macro_f1"]].map(([label, k]) => `<tr><td>${label}</td><td>${(plain[k] * 100).toFixed(2)}%</td><td><b>${(split[k] * 100).toFixed(2)}%</b></td></tr>`).join("")}</tbody></table>
+    <p class="muted">جداکننده فقط از train آموخته و تنظیم آن روی dev انتخاب شده است.</p>`;
+}
 
 renderUpos(); renderExamples(); renderF1(); renderErrors(); renderDocs(); render();
 if (location.protocol !== "file:") fetch("/health").then(r => { if (r.ok) { $("#status").textContent = "مدل محلی آماده است"; $("#status").classList.add("live"); } }).catch(() => {});

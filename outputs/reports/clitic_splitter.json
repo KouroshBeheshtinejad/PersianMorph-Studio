@@ -1,0 +1,39 @@
+{
+  "selected": {
+    "C": 8.0,
+    "threshold": 0.5,
+    "chosen_on": "dev boundary F1"
+  },
+  "dev": {
+    "plain": {
+      "boundary_precision": 0.9846277990720194,
+      "boundary_recall": 0.9704537320555136,
+      "boundary_f1": 0.9774893855643675,
+      "crf_end_to_end_accuracy": 0.9312442836123593,
+      "crf_end_to_end_macro_f1": 0.92247349040535
+    },
+    "with_splitter": {
+      "boundary_precision": 0.996697568933275,
+      "boundary_recall": 0.9961426810355112,
+      "boundary_f1": 0.9964200477326969,
+      "crf_end_to_end_accuracy": 0.9564560384936573,
+      "crf_end_to_end_macro_f1": 0.937935548759291
+    }
+  },
+  "test": {
+    "plain": {
+      "boundary_precision": 0.9870413084504089,
+      "boundary_recall": 0.9752620892553765,
+      "boundary_f1": 0.9811163449914544,
+      "crf_end_to_end_accuracy": 0.9364355861268802,
+      "crf_end_to_end_macro_f1": 0.875978770542589
+    },
+    "with_splitter": {
+      "boundary_precision": 0.9973072621069639,
+      "boundary_recall": 0.9975552148510338,
+      "boundary_f1": 0.9974312230692741,
+      "crf_end_to_end_accuracy": 0.9584386524675755,
+      "crf_end_to_end_macro_f1": 0.8880920575969873
+    }
+  }
+}

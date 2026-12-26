@@ -46,6 +46,12 @@ Cinema mode animates every stage of the analysis with the real numbers computed 
 
 <p align="center"><img src="docs/assets/warning.png" alt="Warning shown for a sentence whose subject and verb disagree" width="640"></p>
 
+## Model arena, clitic splitting and calibration
+
+- **Model arena:** Majority, textbook HMM, CRF and ParsBERT on one sentence, with disagreements highlighted and a "what if this word changes" probe.
+- **Optional clitic splitting:** learned from PerDT train. On raw test text CRF accuracy goes from 93.64% to 95.84%.
+- **Calibration:** CRF expected calibration error on test is 0.0026.
+
 ## How it works
 
 <p align="center"><img src="docs/assets/pipeline.svg" alt="Raw text is normalized, tokenized, tagged by one of three models; the textbook lab reads the tags" width="100%"></p>
