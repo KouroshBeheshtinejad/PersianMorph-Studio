@@ -201,6 +201,21 @@ svg.g{display:block;direction:ltr;font-family:var(--font);margin-inline:auto}
 @media(max-width:860px){.hero,.split{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){body{font-size:14px}.stage{padding:14px}.tok{font-size:18px;padding:4px 10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important;scroll-behavior:auto!important}}
+
+.gwarn{border-color:var(--saffron)}
+.gi{margin-block:10px}
+.gi b{color:var(--saffron)}
+.gi.warn b{color:var(--anar)}
+.gline{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0}
+.gw{padding:2px 12px;border:1px solid var(--line);border-radius:8px}
+.gw.bad{border-color:var(--saffron);color:var(--saffron);animation:gshake .6s ease 2}
+.warn .gw.bad{border-color:var(--anar);color:var(--anar);text-decoration:underline wavy}
+.gscene{position:absolute;inset:40px 60px;display:flex;flex-direction:column;justify-content:center;text-align:center;direction:rtl}
+.gscene .gline{font-size:26px;gap:12px}
+.gscene .gtext{font-size:22px;margin:26px 0}
+.gscene .gnote{font-size:15px;color:var(--mist)}
+@keyframes gshake{25%{transform:translateX(5px)}75%{transform:translateX(-5px)}}
+@media (prefers-reduced-motion:reduce){.gw.bad{animation:none}}
 </style>
 </head>
 <body>
@@ -255,6 +270,7 @@ svg.g{display:block;direction:ltr;font-family:var(--font);margin-inline:auto}
       <select id="speed" aria-label="سرعت پخش"><option value="0.5">آهسته</option><option value="1" selected>معمولی</option><option value="2">سریع</option></select>
     </div>
   </div>
+  <div class="box gwarn" id="grammar-box" hidden aria-live="polite"></div>
   <div class="box" id="result-box" hidden>
     <div class="row" style="justify-content:space-between"><h2>جدول نتیجه</h2>
       <div class="row"><button class="btn" id="copy">کپی JSON</button><button class="btn" id="json">دانلود JSON</button><button class="btn" id="csv">دانلود CSV</button></div></div>
@@ -486,7 +502,16 @@ function goldFor(r) {
   return ex && ex.tokens.length === r.tokens.length && ex.tokens.every((t, i) => t.form === r.tokens[i].surface) ? ex.tokens.map(t => t.upos) : null;
 }
 
+const grammarIssues = () => run?.classic?.book?.grammar || [];
+const gwords = issue => run.tokens.map((t, i) => `<span class="gw ${issue.words.includes(i) ? "bad" : ""}">${esc(t.normalized)}</span>`).join("");
+const GRAMMAR_NOTE = "این بررسی ساده و قاعده‌محور است و برچسب‌ها را تغییر نمی‌دهد. خطای جمله می‌تواند روی برچسب‌گذاری اثر بگذارد، اما ثابت نمی‌کند علت یک برچسب اشتباه همین است.";
+function renderGrammar() {
+  const list = grammarIssues(), box = $("#grammar-box");
+  box.hidden = !list.length;
+  box.innerHTML = list.length ? `<h2>هشدار درباره‌ی خود جمله</h2>${list.map(x => `<div class="gi ${x.level}"><b>${x.title}</b><p class="gline">${gwords(x)}</p><p>${esc(x.text)}</p></div>`).join("")}<p class="muted">${GRAMMAR_NOTE}</p>` : "";
+}
 function render() {
+  renderGrammar();
   const list = steps();
   $("#rail").innerHTML = list.map((k, i) => `<button style="--c:${actOf(k)[1]}" data-step="${i}" class="${run && i < stage ? "done" : ""}" ${run && i === stage ? 'aria-current="step"' : ""} ${run ? "" : "disabled"}><b>${fa(i + 1)}</b>${SHORT[k] || SCREENS[k][0]}</button>`).join("");
   const now = $("#rail [aria-current]"), rail = $("#rail");
@@ -1144,6 +1169,11 @@ function scenes() {
       return `<span class="hmm in" style="--i:${(i % 8) * 4};--step:110ms;border-color:${color(tag)}">${chip(tag)}<small>گذار</small><b>${tr.toFixed(3)}</b><small>واژگانی</small><b>${h.lexical[i][j].toExponential(1)}</b></span>`; });
     paged(6500, "روش کتاب: زنجیره‌ی مارکوف پنهان", "P(t, w) = ∏ P(tᵢ | tᵢ₋₁) · P(wᵢ | tᵢ)", paginate(cards), cells => { layer().innerHTML = columns(cells, cards); });
   }
+  grammarIssues().forEach(issue => add(7000, () => {
+    caption("هشدار: " + issue.title, issue.level === "warn" ? "ایراد در خود جمله است؛ برچسب‌ها دست‌نخورده می‌مانند" : "ممکن است درست باشد؛ خودتان بررسی کنید");
+    place([]);
+    layer().innerHTML = `<div class="gscene ${issue.level}"><p class="gline">${gwords(issue)}</p><p class="gtext">${esc(issue.text)}</p><p class="gnote">${GRAMMAR_NOTE}</p></div>`;
+  }));
   const badges = t.map((x, i) => `<span class="drop" style="--i:${i % 12};background:${color(x.predicted_upos)}">${x.predicted_upos}<small>${esc(name(x.predicted_upos))}</small></span>`);
   paged(4800, "برچسب‌ها روی واژه‌ها می‌نشینند", run.model_id === "crf" ? "خروجی CRF" : run.model_id === "transformer" ? "خروجی ParsBERT" : "خروجی خط پایه",
     paginate(badges, {scale: 1.25}), cells => { layer().innerHTML = columns(cells, badges); });

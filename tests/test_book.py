@@ -40,3 +40,10 @@ def test_coordination_and_relative_clause_parse():
     assert book.top_down(coordinated)["ok"] and book.rtn(coordinated)["ok"] and book.shift_reduce(coordinated)["ok"]
     words = ["کتابی", "که", "من", "خریدم", "گران", "بود"]
     assert chart.parse(words, ["NOUN", "SCONJ", "PRON", "VERB", "ADJ", "AUX"])["complete"]
+
+
+def test_pronoun_subject_before_a_marked_object_is_found():
+    from persianmorph.classic import book
+
+    result = book.agreement(["من", "کتاب", "را", "خرید", "."], ["PRON", "NOUN", "ADP", "VERB", "PUNCT"])
+    assert result["subject_index"] == 0 and result["clashes"] == ["شخص"]

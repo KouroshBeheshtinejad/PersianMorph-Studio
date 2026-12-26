@@ -64,6 +64,7 @@ Open `http://127.0.0.1:8000`. Stop with `Ctrl+C`. The API binds only to `127.0.0
 - `GET /health`
 - `GET /api/models`
 - `POST /api/tag`
+- `POST /api/classic` (textbook analyses and sentence warnings)
 
 For offline use, open `dist/PersianMorph-Studio.html` directly. Live tagging requires the local server; offline mode does not fabricate predictions.
 

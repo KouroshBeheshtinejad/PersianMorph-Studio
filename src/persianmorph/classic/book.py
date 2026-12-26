@@ -121,6 +121,10 @@ PRONOUNS = {"من": (1, "مفرد"), "تو": (2, "مفرد"), "او": (3, "مف�
             "اینها": (3, "جمع"), "این\u200cها": (3, "جمع")}
 
 
+FUTURE_ENDINGS = {"م": (1, "مفرد"), "ی": (2, "مفرد"), "د": (3, "مفرد"), "یم": (1, "جمع"), "ید": (2, "جمع"),
+                  "ند": (3, "جمع")}
+
+
 def unify(left: dict, right: dict) -> tuple[dict, list[str]]:
     merged, clashes = dict(left), []
     for key, value in right.items():
@@ -136,7 +140,9 @@ def find_subject(words: Sequence[str], tags: Sequence[str]) -> int | None:
     while index < len(tags):
         if tags[index] in NOUNS:
             end = index
-            while end + 1 < len(tags) and tags[end + 1] in (*NOUNS, "ADJ") and words[end + 1] != "را":
+            # A personal pronoun is a whole noun phrase: it does not take the following noun.
+            pronoun = words[index] in PRONOUNS
+            while not pronoun and end + 1 < len(tags) and tags[end + 1] in (*NOUNS, "ADJ") and words[end + 1] != "را":
                 end += 1
             after_preposition = any(tags[i] == "ADP" and words[i] != "را" for i in range(max(0, index - 2), index))
             is_object = end + 1 < len(words) and words[end + 1] == "را"
@@ -155,10 +161,18 @@ def agreement(words: Sequence[str], tags: Sequence[str]) -> dict:
         return {"available": False, "reason": "در این جمله فعلی پیدا نشد."}
     verb_index = verbs[-1]
     analysis = analyze_verb(words[verb_index])
+    previous = words[verb_index - 1] if verb_index - 1 in verbs else ""
+    if previous.startswith(("خواه", "نخواه")):
+        ending = FUTURE_ENDINGS.get(previous.removeprefix("ن").removeprefix("خواه"))
+        if analysis and ending:
+            analysis = {**analysis, "person": ending[0], "number": ending[1], "tense": "آینده"}
     if analysis is None:
         return {"available": False, "reason": f"فعل «{words[verb_index]}» در واژگان کوچک این بخش نیست."}
     verb_features = {"شخص": analysis["person"], "شمار": analysis["number"]}
     subject_index = find_subject(words, tags)
+    # A noun cannot be a first or second person subject: it is an object and the subject is dropped.
+    if subject_index is not None and words[subject_index] not in PRONOUNS and verb_features["شخص"] != 3:
+        subject_index = None
     subject_features: dict = {}
     if subject_index is not None:
         head = words[subject_index]
@@ -175,6 +189,46 @@ def agreement(words: Sequence[str], tags: Sequence[str]) -> dict:
     return {"available": True, "subject_index": subject_index, "verb_index": verb_index,
             "subject": subject_features, "verb": verb_features, "unified": merged, "clashes": clashes,
             "analysis": analysis, "note": note}
+
+
+# ── Sentence warnings: advisory only, predicted tags are never changed ───────
+def grammar_check(words: Sequence[str], tags: Sequence[str]) -> list[dict]:
+    """Conservative checks for incomplete sentences and subject-verb agreement."""
+    issues: list[dict] = []
+    content = [i for i, tag in enumerate(tags) if tag != "PUNCT"]
+    if len(content) < 2:
+        return issues
+    last = content[-1]
+    verbs = [i for i in content if tags[i] in ("VERB", "AUX")]
+    if tags[last] in ("ADP", "SCONJ", "CCONJ") or words[last] == "را":
+        issues.append({"kind": "incomplete", "level": "warn", "words": [last], "title": "جمله ناتمام به نظر می‌رسد",
+                       "text": f"جمله با «{words[last]}» تمام شده و بعد از آن باید چیزی بیاید."})
+    if not verbs:
+        issues.append({"kind": "noverb", "level": "info", "words": [last], "title": "فعلی پیدا نشد",
+                       "text": "یا جمله فعل ندارد (ناقص است)، یا مدل فعل را با برچسب دیگری شناخته است."})
+        return issues
+    # Agreement is only judged for a single clause; several clauses need a real parser.
+    groups = sum(1 for i in verbs if i - 1 not in verbs)
+    if groups != 1 or any(tags[i] in ("SCONJ", "CCONJ") for i in content):
+        return issues
+    result = agreement(words, tags)
+    if not result["available"] or not result["clashes"] or result["subject_index"] is None:
+        return issues
+    subject, verb = result["subject_index"], result["verb_index"]
+    pronoun = words[subject] in PRONOUNS
+    plural_noun = result["subject"]["شمار"] == "جمع" and result["verb"]["شمار"] == "مفرد"
+    # A noun before a verb may be a bare object with a dropped subject ("کتاب خریدم"), so stay silent.
+    if not pronoun and not (plural_noun and result["verb"]["شخص"] == 3):
+        return issues
+    persons = {1: "اول‌شخص", 2: "دوم‌شخص", 3: "سوم‌شخص"}
+    parts = [f"{key}: فاعل «{persons.get(result['subject'][key], result['subject'][key])}» و فعل "
+             f"«{persons.get(result['verb'][key], result['verb'][key])}»" for key in result["clashes"]]
+    text = f"«{words[subject]}» با «{words[verb]}» مطابقت ندارد؛ " + "، ".join(parts) + "."
+    if not pronoun:
+        text += " اگر فاعل بی‌جان باشد، فعل مفرد در فارسی درست است."
+    issues.append({"kind": "agreement", "level": "warn" if pronoun else "info", "words": [subject, verb],
+                   "title": "ناسازگاری فاعل و فعل" if pronoun else "مطابقت را بررسی کنید", "text": text})
+    return issues
 
 
 # ── ch. 5: verb frames, relative clauses, questions, passive ──────────────────
@@ -388,6 +442,7 @@ def analyze(words: Sequence[str], tags: Sequence[str], table: list[list[float]])
         "rtn": rtn(categories),
         "tdchart": chart.parse(words, tags, top_down=True),
         "agreement": agreement(words, tags),
+        "grammar": grammar_check(words, tags),
         "constructions": constructions(words, tags),
         "shiftreduce": shift_reduce(categories),
         "pcfg": {"rules": table, "best": best_first(categories, table), "exhaustive": len(syntax["constituents"])},

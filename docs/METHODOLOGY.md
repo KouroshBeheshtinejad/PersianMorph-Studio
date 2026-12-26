@@ -10,7 +10,7 @@ The primary data is the official UD Persian-PerDT treebank. CoNLL-U is parsed as
 
 ## Normalization and Input Tokenization
 
-NFC normalization and common Arabic-to-Persian Yeh/Kaf substitutions reduce orthographic variants. Both Persian and Arabic digit sets map to ASCII digits. ZWNJ, punctuation, and other characters are preserved. The interactive regex tokenizer emits original surface text, normalized text, and original character offsets. It is a lightweight inference tokenizer, not a replacement for the treebank's expert segmentation.
+NFC normalization and common Arabic-to-Persian Yeh/Kaf substitutions reduce orthographic variants. Both Persian and Arabic digit sets map to ASCII digits. ZWNJ, punctuation, and other characters are preserved. The interactive regex tokenizer emits original surface text, normalized text, and original character offsets. Numbers with thousands or decimal separators stay one token (normalized to ASCII, surface unchanged), and a stray ZWNJ does not become a token. It is a lightweight inference tokenizer, not a replacement for the treebank's expert segmentation.
 
 ## Models
 
@@ -20,7 +20,7 @@ The majority class is estimated from all training UPOS labels. Every input token
 
 ### CRF
 
-The primary trainable model uses `sklearn-crfsuite` with L-BFGS. Features include normalized current/neighbor words, character prefixes/suffixes, word length, digit status, and sentence boundary indicators. Parameters and training time are recorded with each checkpoint. The audited local CRF checkpoint uses 50 iterations. Historical 15-iteration claims are not trusted. A separate DEV-only improved-feature grid was tested; no claim of improvement is made because the current 50-iteration baseline had DEV accuracy/macro-F1 0.9594/0.8814, above the improved grid winner 0.9494/0.8719.
+The primary trainable model uses `sklearn-crfsuite` with L-BFGS. Features include normalized current/neighbor words, character prefixes/suffixes, word length, digit status, and sentence boundary indicators. Parameters and training time are recorded with each checkpoint. The audited local CRF checkpoint uses 50 iterations. Historical 15-iteration claims are not trusted. A separate DEV-only feature grid was tested. At an equal 30 iterations the improved profile scored higher on DEV than the baseline profile (accuracy/macro-F1 0.9494/0.8719 vs 0.9340/0.8535). The improved profile was never trained for 50 iterations, so it cannot be compared with the current 50-iteration baseline (0.9594/0.8814).
 
 ### Optional Transformer
 
