@@ -1,74 +1,104 @@
-# PersianMorph Studio
+<p align="center">
+  <img src="docs/assets/hero.svg" alt="PersianMorph Studio: a Persian sentence receiving its Part-of-Speech tags" width="100%">
+</p>
 
-PersianMorph Studio is a local-first research application for Persian Universal Dependencies Part-of-Speech tagging. It combines a Python NLP engine, official UD Persian-PerDT splits, a majority baseline, a CPU-compatible CRF, an optional Transformer implementation, and a standalone offline HTML laboratory.
+<p align="center">
+  <img alt="Python 3.13" src="https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white">
+  <img alt="FastAPI" src="https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white">
+  <img alt="CRF accuracy 96.02%" src="https://img.shields.io/badge/CRF-96.02%25-35d0c0">
+  <img alt="ParsBERT accuracy 97.75%" src="https://img.shields.io/badge/ParsBERT-97.75%25-b79cff">
+  <img alt="Dataset UD Persian-PerDT" src="https://img.shields.io/badge/data-UD%20Persian--PerDT-ffbe3d">
+</p>
 
-## Research objective
+<p align="center">
+  A local-first Persian Part-of-Speech tagger that <b>shows its work</b>:<br>
+  characters → tokens → features → scores → Viterbi → tags → parse tree.
+</p>
 
-Assign one UPOS label per Persian word using sentence context. Preserve exact source-word alignment, distinguish gold corpus annotations from model predictions, and report only measured model results.
+<p align="center">
+  <a href="#see-it-think">Demo</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#results">Results</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#documentation">Docs</a>
+</p>
 
-## Data and provenance
+<div dir="rtl" align="right">
 
-- Dataset: `UD Persian-PerDT`
-- Repository: https://github.com/UniversalDependencies/UD_Persian-PerDT
-- Documentation: https://universaldependencies.org/treebanks/fa_perdt/
-- License: `CC BY-SA 4.0`
-- Verified revision: `c64afd049f719f017892b1885fcec93633e2dbe7`
+**به فارسی:** پروژه‌ی درس پردازش زبان طبیعی برای برچسب‌گذاری اجزای کلام فارسی. جمله را می‌نویسید و مراحل تحلیل را قدم‌به‌قدم و متحرک می‌بینید: سه مدل (خط پایه، CRF و ParsBERT) و آزمایشگاه مباحث فصل‌های ۱ تا ۷ کتاب James Allen. گزارش کامل فارسی در [docs/REPORT_FA.md](docs/REPORT_FA.md) است.
 
-Official raw files are under `data/raw/`. Provenance and SHA-256 values are recorded in `data/raw/SOURCE.json`.
+</div>
 
-Current corpus totals: 29,107 sentences and 501,776 words across train/dev/test, with 16 dynamic UPOS labels.
+## See it think
 
-## Installation
+Cinema mode animates every stage of the analysis with the real numbers computed for your sentence.
+
+<p align="center"><img src="docs/assets/demo.gif" alt="Cinema mode walking through tokenization, features, Viterbi, probabilities and the parse tree" width="800"></p>
+
+| Feature | What you get |
+|---|---|
+| 🎬 **Cinema mode** | Animated, stage-by-stage walkthrough of one sentence |
+| 🧪 **Tagging lab** | Step player for features, emissions, transitions, Viterbi and marginals |
+| 📖 **Textbook lab** | Allen's *Natural Language Understanding*, ch. 1–7, on your own sentence |
+| ⚠️ **Sentence warnings** | Flags incomplete sentences and subject–verb disagreement without touching the tags |
+| 📊 **Evaluation** | Per-label F1, clickable confusion matrix and real error examples |
+| 📴 **Offline page** | `dist/PersianMorph-Studio.html` opens with no server |
+
+<p align="center"><img src="docs/assets/warning.png" alt="Warning shown for a sentence whose subject and verb disagree" width="640"></p>
+
+## How it works
+
+<p align="center"><img src="docs/assets/pipeline.svg" alt="Raw text is normalized, tokenized, tagged by one of three models; the textbook lab reads the tags" width="100%"></p>
+
+| Model | Idea |
+|---|---|
+| **Majority** | Gives every token the most frequent training label; the floor to beat |
+| **CRF** | Word, affix and neighbor features plus learned label transitions, decoded with Viterbi |
+| **ParsBERT** | `HooshvareLab/bert-fa-base-uncased` fine-tuned on PerDT; the label is read from each word's first subword |
+
+## Results
+
+Official test split: 24,133 words in 1,455 sentences. The test split is used only for final evaluation.
+
+| Model | Accuracy | Macro-F1 | Fully correct sentences |
+|---|---:|---:|---:|
+| Majority baseline | 34.06% | 3.18% | 0% |
+| CRF (50 iterations) | 96.02% | 89.01% | 58.76% |
+| **ParsBERT** | **97.75%** | **90.65%** | **73.81%** |
+
+These scores use the treebank's own tokenization. From raw text the CRF scores 93.59%, mainly because the live tokenizer does not split attached pronouns.
+
+<p align="center"><img src="docs/assets/evaluation.png" alt="Evaluation page with model cards and per-label F1" width="800"></p>
+
+## Quick start
+
+Windows PowerShell, Python 3.13:
 
 ```powershell
 py -3.13 -m venv .venv
-& .\.venv\Scripts\Activate.ps1
-& .\.venv\Scripts\python.exe -m pip install --upgrade pip
 & .\.venv\Scripts\python.exe -m pip install -e '.[dev]'
-```
-
-Initial dependencies include NumPy, pandas, scikit-learn, sklearn-crfsuite, conllu, FastAPI, Uvicorn, Pydantic, PyYAML, pytest, Ruff, and joblib.
-
-## Prepare, train, evaluate, and export
-
-```powershell
 & .\.venv\Scripts\python.exe scripts\download_data.py
 & .\.venv\Scripts\python.exe scripts\prepare_data.py
 & .\.venv\Scripts\python.exe scripts\train.py --model all --max-iterations 50
+.\run_local.ps1
+```
+
+Open <http://127.0.0.1:8000>. Model weights are not stored in Git. ParsBERT is optional; see below.
+
+<details>
+<summary><b>Evaluate and export</b></summary>
+
+```powershell
 & .\.venv\Scripts\python.exe scripts\evaluate.py --model all
 & .\.venv\Scripts\python.exe scripts\export_site_data.py
 ```
 
 Training uses official train. Dev is reserved for model selection. Test is used only for final evaluation. The optional Transformer is not downloaded or trained automatically.
 
-## Current measured results
+</details>
 
-Official test split: 24,133 words and 1,455 sentences.
-
-| Model | Accuracy | Macro-F1 |
-|---|---:|---:|
-| Majority baseline | 0.340571 | 0.031756 |
-| CRF (50 iterations; trusted checkpoint) | 0.960220 | 0.890081 |
-| ParsBERT (Colab artifact; official test) | 0.977458 | 0.906450 |
-
-The Transformer row is taken from the imported artifact's recorded test evaluation. Its weights are local and Git-ignored; install `.[transformer]` for local CPU inference. The current `.venv` may not have those optional dependencies installed.
-
-## Run locally
-
-```powershell
-.\run_local.ps1
-```
-
-Open `http://127.0.0.1:8000`. Stop with `Ctrl+C`. The API binds only to `127.0.0.1`:
-
-- `GET /health`
-- `GET /api/models`
-- `POST /api/tag`
-- `POST /api/classic` (textbook analyses and sentence warnings)
-
-For offline use, open `dist/PersianMorph-Studio.html` directly. Live tagging requires the local server; offline mode does not fabricate predictions.
-
-## ParsBERT Runtime
+<details>
+<summary><b>Run the ParsBERT model</b></summary>
 
 The trained ParsBERT artifact is imported locally and is not retrained by this project workflow. Install the optional CPU inference dependencies with `python -m pip install -e '.[transformer]'`, then follow the import steps below. The separate `scripts/train_transformer.py` is for explicitly configured experiments only; it is not part of local integration.
 
@@ -84,38 +114,24 @@ Copy the exported ZIP into `artifacts/`, then validate and import it locally:
 
 The importer validates ZIP CRC, the official dataset revision and label mappings, tokenizer files, Safetensors tensor names/shapes/offsets, and saved Test metrics. It installs the model under `artifacts/PersianMorph-Transformer/`; weights and transfer ZIPs are Git-ignored. Local inference uses CPU and local files only. The optional `.[transformer]` runtime dependencies must be installed first. If the server is already open during import, stop it with `Ctrl+C` and restart it so the newly imported model is loaded.
 
-## Tests
+</details>
 
-```powershell
-& .\.venv\Scripts\python.exe -m pytest -q
-& .\.venv\Scripts\python.exe -m ruff check .
-& .\.venv\Scripts\python.exe -m pip check
-```
+<details>
+<summary><b>API endpoints and offline use</b></summary>
 
-## Documentation
+Stop with `Ctrl+C`. The API binds only to `127.0.0.1`:
 
-- `docs/DATASET_CARD.md`
-- `docs/METHODOLOGY.md`
-- `docs/MODEL_CARD.md`
-- `docs/USER_GUIDE.md`
+- `GET /health`
+- `GET /api/models`
+- `POST /api/tag`
+- `POST /api/classic` (textbook analyses and sentence warnings)
 
-## Limitations
+For offline use, open `dist/PersianMorph-Studio.html` directly. Live tagging requires the local server; offline mode does not fabricate predictions.
 
-- The interactive tokenizer is lightweight and may differ from expert corpus segmentation.
-- Normalization is conservative and does not perform morphological segmentation.
-- The imported Transformer weights are local artifacts, ignored by Git, and are not embedded into the standalone HTML.
-- CRF inference currently has no calibrated per-token probability score.
+</details>
 
-## Textbook lab and cinema mode
-
-The web app also illustrates chapters 1-7 of J. Allen, *Natural Language Understanding* (2nd ed.) on the input sentence:
-bigram HMM with forward/backward, finite-state affix analysis, top-down, chart and transition-network parsing,
-feature unification, verb frames and relative clauses, shift-reduce parsing, PCFG and best-first parsing.
-The grammars and verb lexicon are small and hand written, and the PCFG is counted on trees produced by the project's
-own parser. These views are teaching aids and do not change the tagger output. The HMM and PCFG are built from
-`data/raw` on first use and cached in `checkpoints/models/`.
-
-## Detailed evaluation and challenge set
+<details>
+<summary><b>Detailed evaluation and challenge set</b></summary>
 
 `data/challenge/persian_upos_challenge.jsonl` holds 117 hand-written sentences with reference UPOS tags that follow
 UD Persian-PerDT conventions. Debatable tokens are listed under `ambiguous`. The labels were not reviewed by a
@@ -131,3 +147,56 @@ Majority, CRF and the local ParsBERT artifact are evaluated on the same tokens. 
 `outputs/detailed/`; a model that cannot be loaded is reported as `NOT_EVALUATED`. Tokenization errors are reported
 separately, and unmatched gold tokens count as errors in the end-to-end score. The full analysis (in Persian) is in
 `docs/REPORT_FA.md`.
+
+</details>
+
+<details>
+<summary><b>Tests</b></summary>
+
+```powershell
+& .\.venv\Scripts\python.exe -m pytest -q
+& .\.venv\Scripts\python.exe -m ruff check .
+& .\.venv\Scripts\python.exe -m pip check
+```
+
+</details>
+
+## Data and provenance
+
+- Dataset: `UD Persian-PerDT`
+- Repository: https://github.com/UniversalDependencies/UD_Persian-PerDT
+- Documentation: https://universaldependencies.org/treebanks/fa_perdt/
+- License: `CC BY-SA 4.0`
+- Verified revision: `c64afd049f719f017892b1885fcec93633e2dbe7`
+
+Official raw files are under `data/raw/`. Provenance and SHA-256 values are recorded in `data/raw/SOURCE.json`.
+
+Current corpus totals: 29,107 sentences and 501,776 words across train/dev/test, with 16 dynamic UPOS labels.
+
+## Limitations
+
+- The interactive tokenizer is lightweight and may differ from expert corpus segmentation.
+- Normalization is conservative and does not perform morphological segmentation.
+- The imported Transformer weights are local artifacts, ignored by Git, and are not embedded into the standalone HTML.
+- CRF inference currently has no calibrated per-token probability score.
+- The parsers' grammar and verb lexicon are small and hand written; long sentences may parse only partially.
+- Sentence warnings cover only a few cases and are not a grammar checker.
+
+## Textbook lab and cinema mode
+
+The web app also illustrates chapters 1-7 of J. Allen, *Natural Language Understanding* (2nd ed.) on the input sentence:
+bigram HMM with forward/backward, finite-state affix analysis, top-down, chart and transition-network parsing,
+feature unification, verb frames and relative clauses, shift-reduce parsing, PCFG and best-first parsing.
+The grammars and verb lexicon are small and hand written, and the PCFG is counted on trees produced by the project's
+own parser. These views are teaching aids and do not change the tagger output. The HMM and PCFG are built from
+`data/raw` on first use and cached in `checkpoints/models/`.
+
+## Documentation
+
+| Document | Content |
+|---|---|
+| [User guide](docs/USER_GUIDE.md) | Using the web app |
+| [Methodology](docs/METHODOLOGY.md) | Data, models and metrics |
+| [Model card](docs/MODEL_CARD.md) | Scores, intended use and limits |
+| [Dataset card](docs/DATASET_CARD.md) | UD Persian-PerDT provenance |
+| [گزارش فارسی](docs/REPORT_FA.md) | Error analysis in Persian |
