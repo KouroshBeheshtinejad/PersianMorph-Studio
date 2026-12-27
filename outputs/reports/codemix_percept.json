@@ -1,0 +1,157 @@
+{
+  "corpus": "PERCEPT (Kalhor et al., AACL-SRW 2026)",
+  "label_source": "Gemini annotation; agreement, not gold accuracy",
+  "texts": 6800,
+  "labelled_words": 10785,
+  "scored_words": 9126,
+  "skipped_words": 1659,
+  "support": {
+    "all": 9126,
+    "latin": 2344,
+    "persian_script": 6782,
+    "seen": 2181,
+    "unseen": 6945
+  },
+  "gold_tags": {
+    "NOUN": 4931,
+    "VERB": 1698,
+    "ADJ": 1111,
+    "PROPN": 1109,
+    "NUM": 94,
+    "ADV": 67,
+    "INTJ": 37,
+    "ADP": 34,
+    "DET": 18,
+    "PRON": 13,
+    "CCONJ": 5,
+    "AUX": 4,
+    "PART": 2,
+    "SCONJ": 1,
+    "SYM": 1,
+    "X": 1
+  },
+  "agreement": {
+    "majority": {
+      "all": 0.5403243480166557,
+      "latin": 0.37158703071672355,
+      "persian_script": 0.5986434680035387,
+      "seen": 0.6258596973865199,
+      "unseen": 0.5134629229661627
+    },
+    "hmm": {
+      "all": 0.4128862590401052,
+      "latin": 0.39334470989761094,
+      "persian_script": 0.41964022412267765,
+      "seen": 0.5479138010087116,
+      "unseen": 0.3704823614110871
+    },
+    "crf": {
+      "all": 0.4751260135875521,
+      "latin": 0.45264505119453924,
+      "persian_script": 0.4828959009141846,
+      "seen": 0.5006877579092159,
+      "unseen": 0.46709863210943126
+    }
+  },
+  "confusions": {
+    "majority": [
+      [
+        "VERB",
+        "NOUN",
+        1698
+      ],
+      [
+        "ADJ",
+        "NOUN",
+        1111
+      ],
+      [
+        "PROPN",
+        "NOUN",
+        1109
+      ],
+      [
+        "NUM",
+        "NOUN",
+        94
+      ],
+      [
+        "ADV",
+        "NOUN",
+        67
+      ],
+      [
+        "INTJ",
+        "NOUN",
+        37
+      ]
+    ],
+    "hmm": [
+      [
+        "NOUN",
+        "PROPN",
+        1569
+      ],
+      [
+        "VERB",
+        "NOUN",
+        992
+      ],
+      [
+        "ADJ",
+        "PROPN",
+        458
+      ],
+      [
+        "NOUN",
+        "ADJ",
+        425
+      ],
+      [
+        "VERB",
+        "PROPN",
+        393
+      ],
+      [
+        "ADJ",
+        "NOUN",
+        337
+      ]
+    ],
+    "crf": [
+      [
+        "VERB",
+        "NOUN",
+        1362
+      ],
+      [
+        "NOUN",
+        "PROPN",
+        1224
+      ],
+      [
+        "ADJ",
+        "NOUN",
+        574
+      ],
+      [
+        "ADJ",
+        "PROPN",
+        345
+      ],
+      [
+        "PROPN",
+        "NOUN",
+        290
+      ],
+      [
+        "NOUN",
+        "ADJ",
+        215
+      ]
+    ]
+  },
+  "missing_models": [
+    "transformer"
+  ]
+}

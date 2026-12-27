@@ -12,6 +12,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 
+from persianmorph import codemix
 from persianmorph.classic import book, chapter7, chart, morphology
 from persianmorph.classic.hmm import HMMTagger
 from persianmorph.data.conllu import read_conllu, word_sequences
@@ -244,6 +245,19 @@ def compare(request: CompareRequest):
         "tokens": [{"surface": token.surface, "normalized": token.normalized} for token in tokens],
         "models": results,
     }
+
+
+@app.post("/api/codemix")
+def code_mixed(request: CompareRequest):
+    """The model comparison plus, per token, its script and whether the train split has seen it."""
+    result = compare(request)
+    try:
+        vocabulary = load_hmm().emissions
+    except HTTPException:
+        vocabulary = None
+    flags = codemix.describe([token["normalized"] for token in result["tokens"]], vocabulary)
+    result["tokens"] = [token | flag for token, flag in zip(result["tokens"], flags)]
+    return result
 
 
 class ClassicRequest(BaseModel):

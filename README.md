@@ -68,6 +68,22 @@ Type a sentence of up to 20 tokens and follow every product and sum.
 
 For Persian, all counts come from the train split. The trigram weights are fixed for teaching, not tuned. Measured on PerDT test (24,133 tokens): most frequent tag 93.67%, bigram HMM 95.28%, trigram HMM 95.48% (`scripts/chapter7_accuracy.py`). Rule probabilities are estimated from the project's own parses, not a gold treebank. The full trace can be downloaded as a text file.
 
+## Persian-English code-mixed text
+
+The models are trained on edited Persian. The *code-mixed* page tags sentences such as «این فیچر رو آپدیت کردم», marks Latin-script and unseen tokens (without changing any tag), and reports agreement with the word labels of [PERCEPT](https://aclanthology.org/2026.aacl-srw.39/) (Kalhor et al., AACL-SRW 2026). Of 9,126 scored code-mixed words from 6,800 posts:
+
+| Model | All | Latin script | Persian script |
+|---|---|---|---|
+| Most frequent tag | 54.0% | 37.2% | 59.9% |
+| Bigram HMM | 41.3% | 39.3% | 42.0% |
+| CRF | 47.5% | 45.3% | 48.3% |
+
+These are **not accuracy figures**: PERCEPT's labels were produced by Gemini with a small human check, and its conventions differ from PerDT (for example light verbs). The most-frequent-tag row is simply "always NOUN". 1,659 labelled words that the tokenizer does not keep as one token are excluded, and ParsBERT was not measured. The corpus states no license, so it is not redistributed here; to reproduce: `python scripts/evaluate_codemix.py --data PERCEPT/Data/PERCEPT.xlsx` (needs `openpyxl`).
+
+## Data structures, live
+
+While an algorithm is stepped through, a side panel (a bottom sheet on phones) shows what it keeps in memory and animates each push and pop: symbol and backup stacks of top-down parsing, the RTN return stack, the chart parser's agenda, the shift-reduce stack, the best-first priority queue, and the registers of Viterbi, forward and backward.
+
 ## How it works
 
 <p align="center"><img src="docs/assets/pipeline.svg" alt="Raw text is normalized, tokenized, tagged by one of three models; the textbook lab reads the tags" width="100%"></p>

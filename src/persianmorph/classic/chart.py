@@ -85,7 +85,8 @@ def parse(words: Sequence[str], tags: Sequence[str], *, top_down: bool = False) 
         predicted.add((position, symbol))
         for rule, (lhs, rhs) in enumerate(GRAMMAR):
             if lhs == symbol:
-                events.append({"type": "arc", "rule": rule, "dot": 0, "start": position, "end": position})
+                events.append({"type": "arc", "rule": rule, "dot": 0, "start": position, "end": position,
+                               "agenda": list(agenda)})
                 predict(position, rhs[0])
 
     def add(label: str, start: int, end: int, rule: int | None, children: tuple[int, ...]) -> None:
@@ -118,7 +119,7 @@ def parse(words: Sequence[str], tags: Sequence[str], *, top_down: bool = False) 
             return
         arcs[key] = children
         arc_count += 1
-        events.append({"type": "arc", "rule": rule, "dot": dot, "start": start, "end": end})
+        events.append({"type": "arc", "rule": rule, "dot": dot, "start": start, "end": end, "agenda": list(agenda)})
         waiting.setdefault((end, rhs[dot]), []).append((rule, dot, start))
         predict(end, rhs[dot])
 
@@ -129,7 +130,7 @@ def parse(words: Sequence[str], tags: Sequence[str], *, top_down: bool = False) 
             node_id = agenda.pop()
             node = constituents[node_id]
             label, start, end = node["label"], node["start"], node["end"]
-            events.append({"type": "constituent", "id": node_id})
+            events.append({"type": "constituent", "id": node_id, "agenda": list(agenda)})
             for rule, (_, rhs) in enumerate(GRAMMAR):
                 if rhs[0] == label and (not top_down or (start, GRAMMAR[rule][0]) in predicted):
                     extend(rule, 1, start, end, (node_id,))

@@ -127,6 +127,26 @@ def build_arena() -> list:
         return []
 
 
+CODEMIX_SENTENCES = (
+    "این فیچر رو آپدیت کردم.",
+    "لطفاً فایل PDF رو برام email کن.",
+    "دیروز تو meeting درباره‌ی پروژه‌ی جدید صحبت کردیم.",
+)
+
+
+def build_codemix() -> dict:
+    """The measured report plus recorded comparisons of our own example sentences."""
+    report = ROOT / "outputs" / "reports" / "codemix_percept.json"
+    payload = {"report": json.loads(report.read_text(encoding="utf-8")) if report.is_file() else None, "runs": []}
+    try:
+        from persianmorph.api.app import CompareRequest, code_mixed
+
+        payload["runs"] = [code_mixed(CompareRequest(text=text)) for text in CODEMIX_SENTENCES]
+    except Exception as error:  # the page still works with a running server
+        print(f"Offline code-mixed examples skipped: {error}")
+    return payload
+
+
 CHAPTER7_SENTENCES = ("ما کتاب‌های خوب را در کتابخانه خواندیم.", "علی کتاب خرید.")
 
 
@@ -169,6 +189,7 @@ def main() -> int:
     payload["docs"] = build_docs()
     payload["arena"] = build_arena()
     payload["chapter7"] = build_chapter7()
+    payload["codemix"] = build_codemix()
     payload["chapter7_accuracy"] = read_json(ROOT / "outputs" / "reports" / "chapter7_accuracy.json", None)
     payload["calibration"] = read_json(ROOT / "outputs" / "reports" / "crf_calibration.json", None)
     payload["clitics"] = read_json(ROOT / "outputs" / "reports" / "clitic_splitter.json", None)

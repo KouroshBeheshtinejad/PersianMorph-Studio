@@ -41,7 +41,9 @@ def top_down(categories: Sequence[str], limit: int = 600) -> dict:
     ok = False
     while states and len(steps) < limit:
         symbols, position = states.pop()
-        step = {"symbols": symbols, "position": position, "backups": len(states)}
+        # the newest backup states, top of the stack last, for the data-structure view
+        step = {"symbols": symbols, "position": position, "backups": len(states),
+                "waiting": [[" ".join(s) or "ε", p] for s, p in states[-7:]]}
         steps.append(step)
         if not symbols:
             if position == len(categories):
@@ -85,7 +87,7 @@ def rtn(categories: Sequence[str], limit: int = 500) -> dict:
     steps: list[dict] = []
     budget = [4000]
 
-    def walk(net: str, state: str, position: int, depth: int):
+    def walk(net: str, state: str, position: int, depth: int, returns: tuple[str, ...] = ()):
         """Yield every position where network ``net`` can finish from ``state``."""
         budget[0] -= 1
         if budget[0] < 0 or depth > 8:
@@ -95,19 +97,19 @@ def rtn(categories: Sequence[str], limit: int = 500) -> dict:
             if source != state:
                 continue
             record = {"net": net, "arc": index, "from": source, "to": target, "label": label,
-                      "position": position, "depth": depth}
+                      "position": position, "depth": depth, "returns": list(returns)}
             if label == "jump":
                 steps.append(record)
-                yield from walk(net, target, position, depth)
+                yield from walk(net, target, position, depth, returns)
             elif label.startswith("push "):
                 sub = label[5:]
                 steps.append(record | {"kind": "push"})
-                for end in walk(sub, sub + "0", position, depth + 1):
+                for end in walk(sub, sub + "0", position, depth + 1, (*returns, f"{net}:{target}")):
                     steps.append(record | {"kind": "pop", "position": end})
-                    yield from walk(net, target, end, depth)
+                    yield from walk(net, target, end, depth, returns)
             elif position < len(categories) and categories[position] == label:
                 steps.append(record)
-                yield from walk(net, target, position + 1, depth)
+                yield from walk(net, target, position + 1, depth, returns)
         if state in spec["final"]:  # longest match first, so finishing is tried last
             yield position
 
@@ -413,6 +415,10 @@ def best_first(categories: Sequence[str], table: list[list[float]], limit: int =
             if left == end and label == rhs[dot]:
                 extend(rule, dot + 1, start, right, prob * other)
 
+    def front() -> list:
+        """The most probable waiting entries, best first, for the priority-queue view."""
+        return [[label, start, end, -negative] for negative, _, label, start, end, _ in heapq.nsmallest(7, agenda)]
+
     for index, category in enumerate(categories):
         push(1.0, category, index, index + 1, None)
     goal = None
@@ -426,12 +432,14 @@ def best_first(categories: Sequence[str], table: list[list[float]], limit: int =
                        "waiting": len(agenda)})
         if label == "S" and start == 0 and end == len(categories):
             goal = prob
+            popped[-1]["queue"] = front()
             break
         for index, (_, rhs) in enumerate(chart.GRAMMAR):
             if rhs[0] == label:
                 extend(index, 1, start, end, prob * (weight(index, start) if weight else table[index][1]))
         for waiting_rule, dot, arc_start, arc_prob in list(arcs.get((start, label), [])):
             extend(waiting_rule, dot + 1, arc_start, end, arc_prob * prob)
+        popped[-1]["queue"] = front()
     return {"popped": popped, "probability": goal}
 
 
