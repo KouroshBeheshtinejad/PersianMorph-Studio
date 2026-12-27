@@ -169,6 +169,7 @@ def main() -> int:
     payload["docs"] = build_docs()
     payload["arena"] = build_arena()
     payload["chapter7"] = build_chapter7()
+    payload["chapter7_accuracy"] = read_json(ROOT / "outputs" / "reports" / "chapter7_accuracy.json", None)
     payload["calibration"] = read_json(ROOT / "outputs" / "reports" / "crf_calibration.json", None)
     payload["clitics"] = read_json(ROOT / "outputs" / "reports" / "clitic_splitter.json", None)
     font = ROOT / "web" / "vazirmatn.woff2"

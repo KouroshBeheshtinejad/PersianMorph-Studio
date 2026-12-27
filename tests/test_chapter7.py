@@ -1,5 +1,9 @@
 import itertools
+import json
 import math
+import shutil
+import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -81,3 +85,27 @@ def test_length_limit():
     model = HMMTagger.fit(SENTENCES, LABELS)
     with pytest.raises(ValueError):
         chapter7.analyze(model, ["ما"] * (chapter7.MAX_TOKENS + 1), {}, [], {"rules": {}, "heads": {}})
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is needed to run the page's JavaScript")
+def test_textbook_example_in_the_page_reproduces_the_book_path(tmp_path):
+    page = (Path(__file__).parents[1] / "web" / "index.html").read_text(encoding="utf-8")
+    block = page[page.index("const C7_BOOK = {") : page.index("/* ── step player")]
+    script = tmp_path / "book.js"
+    script.write_text(
+        "const argmax = row => row.reduce((best, v, i) => v > row[best] ? i : best, 0);\n"
+        + block
+        + 'console.log(JSON.stringify(c7Book("Flies like a flower")));',
+        encoding="utf-8",
+    )
+    result = json.loads(subprocess.run(["node", str(script)], capture_output=True, check=True, text=True).stdout)
+    assert result["predicted"] == ["N", "V", "ART", "N"]
+    assert result["viterbi"]["score"][0][0] == pytest.approx(0.00725)
+    assert result["viterbi"]["score"][1][1] == pytest.approx(0.00031175)
+    assert result["viterbi"]["probability"] == pytest.approx(4.5958185e-6)
+    total = result["forward_backward"]["probability"]
+    start_side = sum(
+        p * row * beta
+        for p, row, beta in zip(result["start"], result["lexical"][0], result["forward_backward"]["beta"][0])
+    )
+    assert total == pytest.approx(start_side)

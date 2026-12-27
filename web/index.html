@@ -281,6 +281,32 @@ svg.g{display:block;direction:ltr;font-family:var(--font);margin-inline:auto}
 .c7-steps button{background:none;border:0;border-inline-start:3px solid var(--line);padding:5px 12px;text-align:start;font-size:13px;color:var(--mist)}
 .c7-steps button:hover{color:var(--paper)}
 .c7-steps button[aria-current=step]{border-color:var(--saffron);color:var(--paper);background:var(--deep);font-weight:700}
+#c7-player .controls{gap:6px}
+#c7-player input[type=range]{width:100%;direction:ltr;accent-color:var(--saffron)}
+.now-math{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px;font-size:18px;font-variant-numeric:tabular-nums;min-height:96px;align-content:center;overflow-x:auto}
+.now-math>div{unicode-bidi:isolate}
+.now-math b{color:var(--saffron)}
+.now-math .win{color:var(--saffron);font-weight:700}
+.now-math .lose{color:var(--mist)}
+#c7-player .say{margin:0;font-size:16px}
+.player-cols{display:grid;gap:12px}
+.code{margin:0;text-align:left;background:var(--deep);border-radius:10px;padding:8px 0;overflow-x:auto;font-size:12.5px;line-height:1.75}
+.code span{display:block;padding:0 12px;white-space:pre}
+.code span.now{background:#ffbe3d2e;color:var(--saffron)}
+.grids{display:grid;gap:10px;min-width:0}
+.grids>div{min-width:0}
+#c7-body .grids td{text-align:center}
+#c7-body .grids td.now{background:#ffbe3d40;outline:2px solid var(--saffron)}
+#c7-body .grids td.src{background:#35d0c240;outline:2px dashed var(--turq)}
+#c7-body .grids td.won{background:#ffbe3d66;font-weight:700}
+#c7-player.large{position:fixed;inset:0;z-index:60;background:var(--lapis);overflow:auto;padding:20px 28px;align-content:start}
+#c7-player.large .now-math{font-size:28px;min-height:150px}
+#c7-player.large .say{font-size:22px}
+#c7-player.large table{font-size:16px}
+#c7-player.large .code{font-size:14px}
+@media(min-width:1100px){#c7-player.large .player-cols{grid-template-columns:auto minmax(0,1fr);direction:ltr;align-items:start}#c7-player.large .grids:not([dir=ltr]){direction:rtl}#c7-player.large .grids h3{margin:0}#c7-player.large .grids td,#c7-player.large .grids th{padding:4px 8px}}
+body.c7-locked{overflow:hidden}
+@media(max-width:820px){.now-math{font-size:15px}#c7-player.large{padding:12px}#c7-player.large .now-math{font-size:18px}}
 .c7-words{margin:0}
 .c7-words .tok{font-size:18px}
 .eq{direction:ltr;text-align:left;unicode-bidi:isolate;background:var(--deep);border-radius:9px;padding:8px 14px;overflow-x:auto;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}
@@ -388,8 +414,9 @@ svg.g{display:block;direction:ltr;font-family:var(--font);margin-inline:auto}
 </section>
 
 <section class="page stack" id="page-ch7">
-  <div><h1>آزمایشگاه الگوریتم‌ها</h1><p class="lead">فصل ۷ کتاب James Allen روی جمله‌ی خودتان، از شمارش تا نتیجه. هر عددی را که می‌بینید از شمارش‌های train ساخته شده و می‌توانید ضرب و جمعش را دنبال کنید.</p></div>
+  <div><h1>آزمایشگاه الگوریتم‌ها</h1><p class="lead">فصل ۷ کتاب James Allen روی جمله‌ی خودتان یا مثال خود کتاب، از شمارش تا نتیجه و حتی یک ضرب ساده. هر عددی را که می‌بینید از شمارش‌های train ساخته شده و می‌توانید ضرب و جمعش را دنبال کنید.</p></div>
   <div class="composer stack">
+    <div class="row" id="c7-mode" role="group" aria-label="داده‌ی آزمایشگاه"><button class="btn go" data-mode="fa" aria-pressed="true">فارسی (PerDT)</button><button class="btn" data-mode="book" aria-pressed="false">مثال کتاب (Flies like a flower)</button></div>
     <textarea id="c7-text" lang="fa" maxlength="2000" aria-label="جمله‌ی آزمایشگاه الگوریتم‌ها"></textarea>
     <div class="row">
       <button class="btn go" id="c7-run">محاسبه کن</button>
@@ -485,8 +512,10 @@ const TAGS = {
   NUM:["عدد","#ffb35c"], PART:["ادات","#e3a6f0"], INTJ:["صوت","#ff8e9e"], PUNCT:["نشانه‌گذاری","#8f9bc7"],
   SYM:["نماد","#b7bfd8"], X:["سایر","#b7bfd8"]
 };
-const color = t => (TAGS[t] || TAGS.X)[1];
-const name = t => (TAGS[t] || TAGS.X)[0];
+/* the four categories of the textbook example reuse the colours of their UD counterparts */
+const BOOK_TAGS = {N: TAGS.NOUN, V: TAGS.VERB, ART: TAGS.DET, P: TAGS.ADP};
+const color = t => (TAGS[t] || BOOK_TAGS[t] || TAGS.X)[1];
+const name = t => (TAGS[t] || BOOK_TAGS[t] || TAGS.X)[0];
 const chip = t => t ? `<span class="tag" style="background:${color(t)}" title="${esc(name(t))}">${esc(t)}</span>` : "—";
 
 /* ───────── pages ───────── */
@@ -1654,13 +1683,19 @@ if (data.clitics) {
 
 /* ───────── chapter 7 algorithm lab ───────── */
 const C7_SECTIONS = [
+  ["اجرا برای حضار", [["steps", "اجرای گام‌به‌گام"]]],
+  ["مقدمه", [["intro", "تعریف و مجموعه‌ی برچسب"], ["local", "روش پایه و بافت محلی"]]],
   ["۷.۱ و ۷.۲ مبانی", [["bayes", "احتمال شرطی و قانون بیز"], ["estimate", "برآورد احتمال (MLE و ELE)"]]],
-  ["۷.۳ برچسب‌گذاری", [["problem", "صورت مسئله"], ["bigram", "مدل دوتایی (Bigram)"], ["markov", "زنجیره‌ی مارکوف"], ["hmm", "مدل پنهان مارکوف (HMM)"], ["viterbi", "الگوریتم Viterbi"], ["trigram", "مدل سه‌تایی و هموارسازی"]]],
+  ["۷.۳ برچسب‌گذاری", [["problem", "صورت مسئله"], ["formulation", "بیز و فرض‌های استقلال"], ["booktables", "جدول‌های کتاب"], ["bigram", "مدل دوتایی (Bigram)"], ["markov", "زنجیره‌ی مارکوف"], ["hmm", "مدل پنهان مارکوف (HMM)"], ["complexity", "چرا Viterbi؟"], ["viterbi", "الگوریتم Viterbi"], ["trigram", "مدل سه‌تایی و هموارسازی"]]],
   ["۷.۴ احتمال واژگانی", [["unigram", "بدون توجه به بافت"], ["forward", "الگوریتم پیشرو (Forward)"], ["backward", "پسرو و احتمال نهایی"]]],
-  ["۷.۵ تا ۷.۷ تجزیه", [["inside", "PCFG و احتمال درونی"], ["bestfirst", "تجزیه‌ی Best-first"], ["context", "Best-first وابسته به بافت"]]]
+  ["۷.۵ تا ۷.۷ تجزیه", [["inside", "PCFG و احتمال درونی"], ["bestfirst", "تجزیه‌ی Best-first"], ["context", "Best-first وابسته به بافت"]]],
+  ["جمع‌بندی", [["quality", "دقت و معنای خروجی"], ["neural", "فراتر از کتاب"]]]
 ];
 const C7_ORDER = C7_SECTIONS.flatMap(g => g[1].map(x => x[0]));
-const c7 = {data: null, section: "viterbi", word: 0, state: null, cell: null, chain: [], request: 0, step: 0};
+/* parts that need the Persian grammar, trigram counts or raw smoothed counts */
+const C7_PERSIAN_ONLY = ["trigram", "inside", "bestfirst", "context"];
+const c7Order = () => c7.data?.book ? C7_ORDER.filter(x => !C7_PERSIAN_ONLY.includes(x)) : C7_ORDER;
+const c7 = {data: null, section: "steps", mode: "fa", stamp: 0, word: 0, state: null, cell: null, chain: [], request: 0, step: 0};
 const c7Recorded = data.chapter7 || [];
 const c7sci = v => {
   if (v === 0) return "0";
@@ -1685,6 +1720,10 @@ function heat(matrix, rowNames, colNames, format, key) {
 }
 function lexicalWhy(t, i) {
   const d = c7.data, tag = d.tags[i], source = d.sources[t];
+  if (d.book) {
+    const w = d.words[t], printed = C7_BOOK.printed[w]?.[tag], k = C7_BOOK.counts[w][i];
+    return eq(`P(${c7w(t)} | ${tag}) = ${printed != null ? `<b>${printed}</b>  (شکل ۷٫۶؛ ${k} / ${d.tag_counts[i]})` : `${k} / ${d.tag_counts[i]} = <b>${c7sci(d.lexical[t][i])}</b>`}`);
+  }
   if (source === "known") {
     const n = d.word_counts[t][tag] || 0;
     return eq(`P(${c7w(t)} | ${tag}) = (count(${c7w(t)}, ${tag}) + ${d.lexical_add}) / count(${tag}) = (${n} + ${d.lexical_add}) / ${d.tag_counts[i]} = <b>${c7sci(d.lexical[t][i])}</b>`);
@@ -1726,6 +1765,11 @@ const C7_VIEWS = {
       <p class="muted">مقدار C<sub>0</sub> نماد آغاز جمله است که این‌جا با <span class="n">&lt;s&gt;</span> نشان داده می‌شود.</p>`;
   },
   bigram() {
+    if (c7.data.book) {
+      const d = c7.data;
+      return `<h2>مدل دوتایی: احتمال گذار</h2><p>عددهای شکل ۷٫۴. سطر برچسب قبلی و ستون برچسب بعدی است؛ گذارِ نیامده ۰٫۰۰۰۱ فرض شده. تقسیم‌ها در بخش «جدول‌های کتاب» است.</p>
+        ${heat([d.start, ...d.transitions], ["∅", ...d.tags], d.tags, c7sci)}`;
+    }
     const d = c7.data, rows = ["&lt;s&gt;", ...d.tags], [r, k] = (c7.cell || "0," + tagIndex(d.predicted[0])).split(",").map(Number);
     const count = d.bigram_counts[r][k], total = d.context_totals[r], p = r ? d.transitions[r - 1][k] : d.start[k];
     return `<h2>مدل دوتایی: احتمال گذار</h2><p>سطر برچسب قبلی و ستون برچسب بعدی است. روی هر خانه بزنید تا محاسبه‌اش را ببینید. هموارسازی کوچک ${num(d.transition_add)} از صفر شدن جلوگیری می‌کند.</p>
@@ -1764,7 +1808,7 @@ const C7_VIEWS = {
          ${eq(`max = ${c7sci(candidates[winner])} (j = ${d.tags[winner]})`)}${eq(`SEQSCORE = ${c7sci(candidates[winner])} × ${c7sci(d.lexical[t][i])} = <b>${c7sci(column[i])}</b>,  BACKPTR = ${d.tags[winner]}`)}`
       : eq(`SEQSCORE(${d.tags[i]}, 1) = P(${d.tags[i]} | &lt;s&gt;) × P(${c7w(0)} | ${d.tags[i]}) = ${c7sci(d.start[i])} × ${c7sci(d.lexical[0][i])} = <b>${c7sci(column[i])}</b>,  BACKPTR = 0`);
     const last = d.words.length - 1;
-    return `<h2>الگوریتم Viterbi</h2><p>برای هر واژه و هر برچسب فقط بهترین راه رسیدن نگه داشته می‌شود. واژه‌ها را از نوار بالا جلو ببرید و روی هر برچسب بزنید تا همه‌ی ۱۶ نامزد آن را ببینید.</p>
+    return `<h2>الگوریتم Viterbi</h2><p>برای هر واژه و هر برچسب فقط بهترین راه رسیدن نگه داشته می‌شود. واژه‌ها را از نوار بالا جلو ببرید و روی هر برچسب بزنید تا همه‌ی ${fa(d.tags.length)} نامزد آن را ببینید. برای دیدن تک‌تک ضرب‌ها «اجرای گام‌به‌گام» را باز کنید.</p>
       <div class="scroll">${trellisSvg()}</div>
       <h3>${t ? "گام ۲ (تکرار)" : "گام ۱ (مقداردهی اولیه)"}: واژه‌ی ${fa(t + 1)}، «${esc(d.words[t])}»</h3>
       ${c7table(["برچسب", "SEQSCORE", "BACKPTR", "P(w | C)"], c7ranked(column).map(([v, k]) => `<tr data-state="${k}" tabindex="0" class="${k === i ? "on" : ""}"><td>${chip(d.tags[k])}${k === V.path[t] ? " ★" : ""}</td><td>${num(v)}</td><td>${t ? chip(d.tags[V.back[t][k]]) : "—"}</td><td>${num(d.lexical[t][k])}</td></tr>`))}
@@ -1868,23 +1912,33 @@ function c7Text() {
   }));
   out.push(`best sequence: ${d.predicted.join(" ")}  p=${e(V.probability)}`, "", "== Forward and backward ==");
   d.words.forEach((word, t) => d.tags.forEach((tag, i) => out.push(`t=${t + 1} ${tag}: alpha=${e(F.alpha[t][i])} beta=${e(F.beta[t][i])} gamma=${e(F.gamma[t][i])}`)));
-  out.push(`P(sentence) = ${e(F.probability)}`, "", "== Inside probabilities ==");
-  d.parsing.inside.cells.forEach(c => out.push(`${c.label}[${c.start},${c.end}] inside=${e(c.inside)}`));
+  out.push(`P(sentence) = ${e(F.probability)}`);
+  if (d.parsing) out.push("", "== Inside probabilities ==");
+  d.parsing?.inside.cells.forEach(c => out.push(`${c.label}[${c.start},${c.end}] inside=${e(c.inside)}`));
   return out.join("\n");
 }
 function renderC7() {
   const d = c7.data;
   $("#c7-lab").hidden = !d;
+  c7Halt();
   if (!d) return;
-  $("#c7-steps").innerHTML = C7_SECTIONS.map(([title, items]) => `<h3>${title}</h3>${items.map(([id, label]) => `<button data-c7="${id}" ${id === c7.section ? 'aria-current="step"' : ""}>${label}</button>`).join("")}`).join("");
+  if (!c7Order().includes(c7.section)) c7.section = "steps";
+  if (c7.section !== "steps") c7p.large = false;
+  document.body.classList.toggle("c7-locked", c7p.large);
+  $("#c7-steps").innerHTML = C7_SECTIONS.map(([title, all]) => [title, all.filter(x => c7Order().includes(x[0]))]).filter(g => g[1].length).map(([title, items]) => `<h3>${title}</h3>${items.map(([id, label]) => `<button data-c7="${id}" ${id === c7.section ? 'aria-current="step"' : ""}>${label}</button>`).join("")}`).join("");
   $("#c7-words").innerHTML = d.words.map((x, i) => `<button class="tok ${i === c7.word ? "sel" : ""}" data-word="${i}" aria-pressed="${i === c7.word}">${esc(d.surfaces[i])}<br>${chip(d.predicted[i])}</button>`).join("");
   $("#c7-body").innerHTML = C7_VIEWS[c7.section]();
-  $("#c7-prev").disabled = c7.section === C7_ORDER[0];
-  $("#c7-next").disabled = c7.section === C7_ORDER.at(-1);
+  if (c7.section === "steps") c7Paint();
+  $("#c7-prev").disabled = c7.section === c7Order()[0];
+  $("#c7-next").disabled = c7.section === c7Order().at(-1);
 }
 async function runC7() {
   const text = $("#c7-text").value.trim(), split = $("#c7-clitics").checked, id = ++c7.request;
   if (!text) { $("#c7-message").textContent = "اول یک جمله بنویسید."; return; }
+  if (c7.mode === "book") {
+    try { c7Load(c7Book(text)); } catch (error) { $("#c7-message").textContent = error.message; c7.data = null; renderC7(); }
+    return;
+  }
   $("#c7-message").textContent = "در حال محاسبه… (بار اول چند ثانیه طول می‌کشد)";
   const saved = c7Recorded.find(r => r.text === text && r.split_clitics === split);
   try {
@@ -1900,21 +1954,321 @@ async function runC7() {
       else throw new Error(error instanceof TypeError ? "سرور محلی روشن نیست؛ بدون سرور فقط جمله‌های نمونه محاسبه می‌شوند." : error.message);
     }
     if (id !== c7.request) return;
-    Object.assign(c7, {data: result, word: 0, state: null, cell: null, chain: [...result.predicted]});
-    $("#c7-message").textContent = "";
-    renderC7();
+    c7Load(result);
   } catch (error) { if (id === c7.request) { $("#c7-message").textContent = error.message; c7.data = null; renderC7(); } }
 }
+function c7Load(result) {
+  Object.assign(c7, {data: result, stamp: c7.stamp + 1, word: 0, state: null, cell: null, chain: [...result.predicted]});
+  $("#c7-message").textContent = "";
+  renderC7();
+}
+function c7Mode(mode) {
+  c7.mode = mode; c7.request++;
+  $$("#c7-mode button").forEach(b => { b.classList.toggle("go", b.dataset.mode === mode); b.setAttribute("aria-pressed", b.dataset.mode === mode); });
+  $("#c7-clitics").closest("label").hidden = mode === "book";
+  $("#c7-text").lang = mode === "book" ? "en" : "fa";
+  $("#c7-text").dir = mode === "book" ? "ltr" : "rtl";
+  const samples = mode === "book" ? ["Flies like a flower", "The flies like flowers", "Fruit flies like birds"] : c7Recorded.map(r => r.text);
+  $("#c7-samples").innerHTML = samples.map((x, i) => `<button class="btn" data-sample="${esc(x)}">نمونه‌ی ${fa(i + 1)}</button>`).join("");
+  $("#c7-text").value = samples[0] || "ما کتاب‌های خوب را در کتابخانه خواندیم.";
+}
 function c7Go(section) { c7.section = section; c7.state = null; renderC7(); }
-$("#c7-text").value = c7Recorded[0]?.text || "ما کتاب‌های خوب را در کتابخانه خواندیم.";
-$("#c7-samples").innerHTML = c7Recorded.map((r, i) => `<button class="btn" data-sample="${i}">نمونه‌ی ${fa(i + 1)}</button>`).join("");
-$("#c7-samples").onclick = e => { const b = e.target.closest("[data-sample]"); if (b) { $("#c7-text").value = c7Recorded[b.dataset.sample].text; $("#c7-clitics").checked = false; runC7(); } };
+/* ── textbook example: every number is the one printed in the chapter 7 slides ── */
+const C7_BOOK = {
+  tags: ["N", "V", "ART", "P"], totals: [833, 300, 558, 307],
+  start: [.29, .0001, .71, .0001],
+  matrix: [[.13, .43, .0001, .44], [.35, .0001, .65, .0001], [1, .0001, .0001, .0001], [.26, .0001, .74, .0001]],
+  counts: {flies: [21, 23, 0, 0], fruit: [49, 5, 1, 0], like: [10, 30, 0, 21], a: [1, 0, 201, 0], the: [1, 0, 300, 2], flower: [53, 15, 0, 0], flowers: [42, 16, 0, 0], birds: [64, 1, 0, 0]},
+  others: [592, 210, 56, 284],
+  printed: {the: {ART: .54}, a: {ART: .36, N: .001}, flies: {N: .025, V: .076}, flower: {N: .063, V: .05}, like: {V: .1, P: .068, N: .012}, birds: {N: .076}},
+  /* count(prev, next), count(prev) and the value printed in figure 7.4 */
+  pairs: [["∅", "ART", 213, 300, ".71"], ["∅", "N", 87, 300, ".29"], ["ART", "N", 558, 558, "1"], ["N", "V", 358, 833, ".43"], ["N", "N", 108, 833, ".13"], ["N", "P", 366, 833, ".44"], ["V", "N", 75, 300, ".35"], ["V", "ART", 194, 300, ".65"], ["P", "ART", 226, 307, ".74"], ["P", "N", 81, 307, ".26"]]
+};
+function c7Viterbi(start, A, lex) {
+  const N = start.length, score = [start.map((p, i) => p * lex[0][i])], back = [start.map(() => -1)];
+  for (let t = 1; t < lex.length; t++) {
+    const last = score[t - 1], best = start.map((_, i) => argmax(last.map((v, j) => v * A[j][i])));
+    score.push(best.map((j, i) => last[j] * A[j][i] * lex[t][i])); back.push(best);
+  }
+  const path = [argmax(score.at(-1))];
+  for (let t = lex.length - 1; t > 0; t--) path.unshift(back[t][path[0]]);
+  return {score, back, path, probability: score.at(-1)[path.at(-1)], N};
+}
+function c7Forward(start, A, lex) {
+  const alpha = [start.map((p, i) => p * lex[0][i])];
+  for (let t = 1; t < lex.length; t++) alpha.push(start.map((_, i) => alpha[t - 1].reduce((s, v, j) => s + v * A[j][i], 0) * lex[t][i]));
+  const beta = [start.map(() => 1)];
+  for (let t = lex.length - 2; t >= 0; t--) beta.unshift(start.map((_, i) => beta[0].reduce((s, v, j) => s + A[i][j] * lex[t + 1][j] * v, 0)));
+  const probability = alpha.at(-1).reduce((a, b) => a + b, 0);
+  return {alpha, beta, gamma: alpha.map((row, t) => row.map((v, i) => v * beta[t][i] / probability)), probability};
+}
+function c7Book(text) {
+  const words = text.toLowerCase().replace(/[.!?]/g, " ").split(/\s+/).filter(Boolean), B = C7_BOOK;
+  const unknown = words.filter(w => !B.counts[w]);
+  if (!words.length || words.length > 12 || unknown.length) throw new Error(`مثال کتاب فقط این واژه‌ها را دارد (حداکثر ۱۲ توکن): ${Object.keys(B.counts).join(", ")}`);
+  const lexical = words.map(w => B.tags.map((tag, i) => B.printed[w]?.[tag] ?? B.counts[w][i] / B.totals[i]));
+  const viterbi = c7Viterbi(B.start, B.matrix, lexical);
+  return {book: true, words, surfaces: words, tags: B.tags, predicted: viterbi.path.map(i => B.tags[i]), tag_counts: B.totals, total_words: 1998,
+    start: B.start, transitions: B.matrix, lexical, lexical_add: 0, sources: words.map(() => "known"), unknown: words.map(() => null),
+    word_counts: words.map(w => Object.fromEntries(B.tags.map((tag, i) => [tag, B.counts[w][i]]).filter(x => x[1]))),
+    viterbi, forward_backward: c7Forward(B.start, B.matrix, lexical), sequences: String(4 ** words.length)};
+}
+
+/* ── step player: one arithmetic operation per screen ── */
+const C7_ALGOS = {
+  viterbi: {name: "Viterbi", code: ["for i = 1 to N:", "  SEQSCORE(i,1) = PROB(w1|Li) * PROB(Li|∅);  BACKPTR(i,1) = 0", "for t = 2 to T:", "  for i = 1 to N:", "    for j = 1 to N:  x = SEQSCORE(j,t-1) * PROB(Li|Lj)", "      if x > max:  max = x;  argmax = j", "    SEQSCORE(i,t) = max * PROB(wt|Li);  BACKPTR(i,t) = argmax", "C(T) = i that maximizes SEQSCORE(i,T)", "for i = T-1 down to 1:  C(i) = BACKPTR(C(i+1), i+1)"]},
+  forward: {name: "Forward", code: ["for i = 1 to N:", "  SEQSUM(i,1) = PROB(w1|Li) * PROB(Li|∅)", "for t = 2 to T:", "  for i = 1 to N:", "    sum = 0", "    for j = 1 to N:  sum = sum + SEQSUM(j,t-1) * PROB(Li|Lj)", "    SEQSUM(i,t) = sum * PROB(wt|Li)", "PROB(w1..wT) = Σ SEQSUM(i,T)"]},
+  backward: {name: "Backward", code: ["for i = 1 to N:  BETA(i,T) = 1", "for t = T-1 down to 1:", "  for i = 1 to N:", "    sum = 0", "    for j = 1 to N:  sum = sum + PROB(Lj|Li) * PROB(w(t+1)|Lj) * BETA(j,t+1)", "    BETA(i,t) = sum", "PROB(w1..wT) = Σ PROB(Li|∅) * PROB(w1|Li) * BETA(i,1)"]},
+  sequence: {name: "احتمال یک دنباله", code: ["p = 1", "for t = 1 to T:  p = p * PROB(Ct|Ct-1)", "q = 1", "for t = 1 to T:  q = q * PROB(wt|Ct)", "PROB(C, W) = p * q"]},
+  brute: {name: "امتحان همه‌ی دنباله‌ها", code: ["best = 0;  total = 0", "for every tag sequence C:", "  p = Π PROB(Ct|Ct-1) * PROB(wt|Ct)", "  total = total + p", "  if p > best:  best = p;  winner = C", "return winner, best, total"]},
+  baseline: {name: "پرتکرارترین برچسب", code: ["for each word w:", "  for each tag c:  P(c|w) = count(w, c) / count(w)", "  Tag(w) = the c with the largest P(c|w)"]}
+};
+const c7p = {algo: "viterbi", detail: "op", step: 0, timer: null, speed: 900, key: "", steps: [], large: false};
+const f = v => `<span class="n">${c7sci(v)}</span>`;
+function c7Build(d, algo, fine, chosen) {
+  const out = [], N = d.tags.length, T = d.words.length, A = d.transitions, L = d.lexical, tag = i => d.tags[i], w = t => `<bdi>${esc(d.words[t])}</bdi>`;
+  const add = (line, math, say, extra = {}) => out.push({line, math, say, ...extra});
+  const best = (values) => argmax(values);
+  if (algo === "viterbi") {
+    const V = d.viterbi;
+    for (let i = 0; i < N; i++) add(1, () => [`${c7sci(d.start[i])} × ${c7sci(L[0][i])} = <b>${c7sci(V.score[0][i])}</b>`], () => `خانه‌ی اول ${tag(i)}: احتمال شروع جمله با ${tag(i)} ضرب در احتمال تولید «${d.words[0]}» از ${tag(i)}.`, {fill: [0, i, V.score[0][i], "0"], at: [0, i], word: 0});
+    for (let t = 1; t < T; t++) for (let i = 0; i < N; i++) {
+      let max = -1, arg = 0;
+      const products = V.score[t - 1].map((v, j) => v * A[j][i]);
+      if (fine) products.forEach((x, j) => {
+        const was = max, wins = x > max; if (wins) { max = x; arg = j; }
+        const held = arg;
+        add(wins ? 5 : 4, () => [`x = SEQSCORE(${tag(j)}, ${t}) × P(${tag(i)} | ${tag(j)}) = ${c7sci(V.score[t - 1][j])} × ${c7sci(A[j][i])} = <b>${c7sci(x)}</b>`, was < 0 ? `نخستین نامزد است، پس <span class="n">max = ${c7sci(x)}</span>` : `<span class="n">${c7sci(x)} ${wins ? "&gt;" : "≤"} ${c7sci(was)}</span> ${wins ? `؛ بزرگ‌تر است، max جدید از ${tag(j)}` : `؛ بزرگ‌تر نیست، max از ${tag(held)} می‌ماند`}`],
+          () => `آمدن از ${tag(j)} به ${tag(i)}: امتیاز قبلی ضرب در احتمال گذار. ${wins ? "این راه فعلاً بهترین است." : "این راه ضعیف‌تر است و کنار گذاشته می‌شود."}`, {at: [t, i], from: [t - 1, j], word: t});
+      });
+      const j = V.back[t][i];
+      add(6, () => [fine ? `max = <b>${c7sci(products[j])}</b> (از ${tag(j)})` : products.map((x, k) => `<span class="${k === j ? "win" : "lose"}">${tag(k)}: ${c7sci(V.score[t - 1][k])} × ${c7sci(A[k][i])} = ${c7sci(x)}</span>`).join("<br>"), `SEQSCORE(${tag(i)}, ${t + 1}) = ${c7sci(products[j])} × ${c7sci(L[t][i])} = <b>${c7sci(V.score[t][i])}</b>,  BACKPTR = ${tag(j)}`],
+        () => `بهترین راه رسیدن به ${tag(i)} از ${tag(j)} است. حالا در احتمال «${d.words[t]}» ضرب و در جدول نوشته می‌شود.`, {fill: [t, i, V.score[t][i], tag(j)], at: [t, i], from: [t - 1, j], word: t});
+    }
+    const last = V.score[T - 1];
+    add(7, () => [`argmax { ${last.map((v, i) => `${tag(i)}: ${c7sci(v)}`).join(" ,  ")} }`, `C(${T}) = <b>${tag(V.path[T - 1])}</b>  (${c7sci(V.probability)})`], () => `در ستون آخر بزرگ‌ترین مقدار انتخاب می‌شود: ${tag(V.path[T - 1])}.`, {at: [T - 1, V.path[T - 1]], word: T - 1, path: [T - 1]});
+    for (let t = T - 2; t >= 0; t--) add(8, () => [`C(${t + 1}) = BACKPTR(${tag(V.path[t + 1])}, ${t + 2}) = <b>${tag(V.path[t])}</b>`], () => `رو به عقب: برچسب «${d.words[t]}» همان است که خانه‌ی بعدی از آن آمده بود.`, {at: [t, V.path[t]], from: [t + 1, V.path[t + 1]], word: t, path: Array.from({length: T - t}, (_, k) => t + k)});
+  } else if (algo === "forward") {
+    const F = d.forward_backward.alpha;
+    for (let i = 0; i < N; i++) add(1, () => [`${c7sci(d.start[i])} × ${c7sci(L[0][i])} = <b>${c7sci(F[0][i])}</b>`], () => `ستون اول ${tag(i)} همان ستون اول Viterbi است.`, {fill: [0, i, F[0][i]], at: [0, i], word: 0});
+    for (let t = 1; t < T; t++) for (let i = 0; i < N; i++) {
+      let sum = 0;
+      const terms = F[t - 1].map((v, j) => v * A[j][i]);
+      if (fine) { add(4, () => ["sum = 0"], () => `برای خانه‌ی ${tag(i)} جمع را از صفر شروع می‌کنیم.`, {at: [t, i], word: t});
+        terms.forEach((x, j) => { const before = sum; sum += x; const now = sum;
+          add(5, () => [`SEQSUM(${tag(j)}, ${t}) × P(${tag(i)} | ${tag(j)}) = ${c7sci(F[t - 1][j])} × ${c7sci(A[j][i])} = <b>${c7sci(x)}</b>`, `sum = ${c7sci(before)} + ${c7sci(x)} = <b>${c7sci(now)}</b>`], () => `سهم راه ${tag(j)} به مجموع اضافه می‌شود. این‌جا هیچ راهی دور انداخته نمی‌شود.`, {at: [t, i], from: [t - 1, j], word: t}); });
+      }
+      const total = terms.reduce((a, b) => a + b, 0);
+      add(6, () => [fine ? `sum = <b>${c7sci(total)}</b>` : `sum = ${terms.map(c7sci).join(" + ")} = <b>${c7sci(total)}</b>`, `SEQSUM(${tag(i)}, ${t + 1}) = ${c7sci(total)} × ${c7sci(L[t][i])} = <b>${c7sci(F[t][i])}</b>`], () => `مجموع همه‌ی راه‌ها در احتمال «${d.words[t]}» ضرب می‌شود.`, {fill: [t, i, F[t][i]], at: [t, i], word: t});
+    }
+    let running = 0;
+    F[T - 1].forEach((v, i) => { const before = running; running += v; const now = running; add(7, () => [`total = ${c7sci(before)} + ${c7sci(v)} = <b>${c7sci(now)}</b>`], () => i === N - 1 ? `این احتمال کل جمله است.` : `خانه‌های ستون آخر یکی‌یکی جمع می‌شوند.`, {at: [T - 1, i], word: T - 1}); });
+  } else if (algo === "backward") {
+    const B = d.forward_backward.beta;
+    for (let i = 0; i < N; i++) add(0, () => [`BETA(${tag(i)}, ${T}) = <b>1</b>`], () => "بعد از واژه‌ی آخر چیزی نمانده، پس مقدار ۱ است.", {fill: [T - 1, i, 1], at: [T - 1, i], word: T - 1});
+    for (let t = T - 2; t >= 0; t--) for (let i = 0; i < N; i++) {
+      let sum = 0;
+      const terms = d.tags.map((_, j) => A[i][j] * L[t + 1][j] * B[t + 1][j]);
+      if (fine) terms.forEach((x, j) => { const before = sum; sum += x; const now = sum, first = A[i][j] * L[t + 1][j];
+        add(4, () => [`P(${tag(j)} | ${tag(i)}) × P(${w(t + 1)} | ${tag(j)}) = ${c7sci(A[i][j])} × ${c7sci(L[t + 1][j])} = ${c7sci(first)}`, `× BETA(${tag(j)}, ${t + 2}) = ${c7sci(first)} × ${c7sci(B[t + 1][j])} = <b>${c7sci(x)}</b>`, `sum = ${c7sci(before)} + ${c7sci(x)} = <b>${c7sci(now)}</b>`], () => `راه ادامه با ${tag(j)}: گذار، تولید واژه‌ی بعد، و ادامه‌ی جمله.`, {at: [t, i], from: [t + 1, j], word: t}); });
+      add(5, () => [fine ? `sum = <b>${c7sci(B[t][i])}</b>` : `sum = ${terms.map(c7sci).join(" + ")} = <b>${c7sci(B[t][i])}</b>`, `BETA(${tag(i)}, ${t + 1}) = <b>${c7sci(B[t][i])}</b>`], () => `مقدار خانه‌ی ${tag(i)} کامل شد.`, {fill: [t, i, B[t][i]], at: [t, i], word: t});
+    }
+    let running = 0;
+    for (let i = 0; i < N; i++) { const x = d.start[i] * L[0][i] * B[0][i], before = running; running += x; const now = running;
+      add(6, () => [`${c7sci(d.start[i])} × ${c7sci(L[0][i])} × ${c7sci(B[0][i])} = ${c7sci(x)}`, `total = ${c7sci(before)} + ${c7sci(x)} = <b>${c7sci(now)}</b>`], () => i === N - 1 ? "همان احتمال کلی که الگوریتم پیشرو داد؛ دو مسیر مستقل، یک جواب." : "جمع روی برچسب واژه‌ی اول.", {at: [0, i], word: 0}); }
+  } else if (algo === "sequence") {
+    const path = chosen.map(tagIndex), prev = t => t ? tag(path[t - 1]) : "&lt;s&gt;";
+    let p = 1, q = 1;
+    add(0, () => [`دنباله: <span class="n">${path.map(tag).join(" ")}</span>`, "p = 1"], () => "احتمال همین دنباله‌ی برچسب را ضرب‌به‌ضرب حساب می‌کنیم.", {word: 0});
+    path.forEach((k, t) => { const x = t ? A[path[t - 1]][k] : d.start[k], before = p; p *= x; const now = p; add(1, () => [`P(${tag(k)} | ${prev(t)}) = ${c7sci(x)}`, `p = ${c7sci(before)} × ${c7sci(x)} = <b>${c7sci(now)}</b>`], () => `گذار از ${t ? tag(path[t - 1]) : "آغاز جمله"} به ${tag(k)}.`, {word: t, mark: [t, k]}); });
+    add(2, () => ["q = 1"], () => "حالا احتمال تولید واژه‌ها.", {word: 0});
+    path.forEach((k, t) => { const x = L[t][k], before = q; q *= x; const now = q; add(3, () => [`P(${w(t)} | ${tag(k)}) = ${c7sci(x)}`, `q = ${c7sci(before)} × ${c7sci(x)} = <b>${c7sci(now)}</b>`], () => `احتمال اینکه ${tag(k)} واژه‌ی «${d.words[t]}» را بسازد.`, {word: t, mark: [t, k]}); });
+    const prior = p, lex = q;
+    add(4, () => [`P(C, W) = p × q = ${c7sci(prior)} × ${c7sci(lex)} = <b>${c7sci(prior * lex)}</b>`], () => "احتمال مشترک برچسب‌ها و واژه‌ها.", {word: T - 1});
+  } else if (algo === "brute") {
+    let top = 0, total = 0, winner = "";
+    add(0, () => ["best = 0 ,  total = 0"], () => `${N ** T} دنباله‌ی ممکن را یکی‌یکی امتحان می‌کنیم.`, {word: 0});
+    for (let n = 0; n < N ** T; n++) {
+      const seq = Array.from({length: T}, (_, t) => Math.floor(n / N ** (T - 1 - t)) % N);
+      const factors = seq.map((k, t) => [t ? A[seq[t - 1]][k] : d.start[k], L[t][k]]).flat(), p = factors.reduce((a, b) => a * b, 1);
+      const before = total, was = top, wins = p > top; total += p; if (wins) { top = p; winner = seq.map(tag).join(" "); }
+      const now = total, held = winner, max = top;
+      add(wins ? 4 : 2, () => [`${n + 1} / ${N ** T} :  <span class="n">${seq.map(tag).join(" ")}</span>`, `p = ${factors.map(c7sci).join(" × ")} = <b>${c7sci(p)}</b>`, `total = ${c7sci(before)} + ${c7sci(p)} = <b>${c7sci(now)}</b>`, wins ? `<span class="n">${c7sci(p)} &gt; ${c7sci(was)}</span> ؛ برنده‌ی جدید` : `برنده می‌ماند: <span class="n">${held}  (${c7sci(max)})</span>`], () => wins ? "این دنباله از همه‌ی قبلی‌ها محتمل‌تر است." : "فقط به جمع کل اضافه می‌شود.", {word: 0});
+    }
+    add(5, () => [`winner = <b>${winner}</b>`, `best = <b>${c7sci(top)}</b>  (همان Viterbi)`, `total = <b>${c7sci(total)}</b>  (همان Forward)`], () => "آزمون درستی: Viterbi و Forward همین دو عدد را با کار بسیار کمتر می‌دهند.", {word: T - 1});
+  } else {
+    d.words.forEach((_, t) => {
+      const counts = d.tags.map(x => d.word_counts[t][x] || 0), n = counts.reduce((a, b) => a + b, 0);
+      if (!n) { const post = posterior(t).post, k = best(post); add(2, () => [`count(${w(t)}) = 0 ؛ برآورد واژه‌ی ناشناخته: <b>${tag(k)}</b> (${c7sci(post[k])})`], () => "این واژه در داده‌ی آموزش نیست و از برآورد پایان واژه استفاده می‌شود.", {word: t}); return; }
+      add(0, () => [`count(${w(t)}) = ${counts.filter(Boolean).join(" + ")} = <b>${n}</b>`], () => `اول همه‌ی دفعه‌هایی که «${d.words[t]}» دیده شده جمع می‌شود.`, {word: t});
+      let top = -1, arg = 0;
+      counts.forEach((c, i) => { if (!c && !fine) return; const share = c / n, wins = share > top; if (wins) { top = share; arg = i; } if (!fine) return;
+        add(1, () => [`P(${tag(i)} | ${w(t)}) = ${c} / ${n} = <b>${c7sci(share)}</b>`, wins ? "فعلاً بزرگ‌ترین" : "کوچک‌تر یا برابر؛ برنده عوض نمی‌شود"], () => `سهم برچسب ${tag(i)}.`, {word: t}); });
+      const k = arg, share = top;
+      add(2, () => [`Tag(${w(t)}) = <b>${tag(k)}</b>  (${counts[k]} / ${n} = ${c7sci(share)})`], () => `بدون نگاه به همسایه‌ها، «${d.words[t]}» همیشه ${tag(k)} می‌گیرد.`, {word: t});
+    });
+  }
+  return out;
+}
+function c7PlayerView() {
+  const d = c7.data, canBrute = d.tags.length ** d.words.length <= 5000;
+  if (c7p.algo === "brute" && !canBrute) c7p.algo = "viterbi";
+  const key = [c7.stamp, c7p.algo, c7p.detail, c7p.algo === "sequence" ? c7.chain.join() : ""].join("|");
+  if (key !== c7p.key) { c7p.key = key; c7p.step = 0; c7p.steps = c7Build(d, c7p.algo, c7p.detail === "op", c7.chain); }
+  return `<h2>اجرای گام‌به‌گام</h2><p>هر صفحه یک عمل است: ضرب، جمع یا مقایسه. با دکمه‌ها یا کلیدهای فاصله، <span class="n">PageDown</span> و پیکان چپ جلو بروید.</p>
+    <div class="row">${Object.entries(C7_ALGOS).map(([id, a]) => `<button class="btn ${id === c7p.algo ? "go" : ""}" data-algo="${id}" ${id === "brute" && !canBrute ? 'disabled title="فقط وقتی تعداد دنباله‌ها کم است، مثل مثال کتاب"' : ""}>${a.name}</button>`).join("")}</div>
+    ${c7p.algo === "sequence" ? `<p class="muted">دنباله‌ی محاسبه‌شده همان است که در بخش «زنجیره‌ی مارکوف» انتخاب کرده‌اید.</p>` : ""}
+    <div id="c7-player" class="stack ${c7p.large ? "large" : ""}"></div>`;
+}
+function c7Grid(upto) {
+  const d = c7.data, s = c7p.steps[c7p.step];
+  if (!["viterbi", "forward", "backward"].includes(c7p.algo)) return "";
+  const cells = {}; let path = [];
+  for (let k = 0; k <= upto; k++) { const x = c7p.steps[k]; if (x.fill) cells[x.fill[0] + "," + x.fill[1]] = x.fill; if (x.path) path = x.path; }
+  const table = (title, pick) => `<div><h3>${title}</h3>${c7table(["", ...d.words.map(x => `<bdi>${esc(x)}</bdi>`)], d.tags.map((tag, i) => `<tr><th>${tag}</th>${d.words.map((_, t) => {
+    const cell = cells[t + "," + i], cls = [s.at && s.at[0] === t && s.at[1] === i ? "now" : "", s.from && s.from[0] === t && s.from[1] === i ? "src" : "", path.includes(t) && d.viterbi.path[t] === i ? "won" : ""].join(" ");
+    return `<td class="${cls}">${cell ? pick(cell) : "·"}</td>`;
+  }).join("")}</tr>`))}</div>`;
+  const name = {viterbi: "SEQSCORE", forward: "SEQSUM", backward: "BETA"}[c7p.algo];
+  return `<div class="grids" dir="${d.book ? "ltr" : "rtl"}">${table(name, c => f(c[2]))}${c7p.algo === "viterbi" ? table("BACKPTR", c => `<span class="n">${c[3]}</span>`) : ""}</div>`;
+}
+function c7Paint() {
+  const box = $("#c7-player"); if (!box) return;
+  const s = c7p.steps[c7p.step], last = c7p.steps.length - 1, a = C7_ALGOS[c7p.algo], d = c7.data;
+  const focus = document.activeElement?.dataset?.p;
+  box.innerHTML = `<div class="row controls">
+      <button class="btn" data-p="first">اول</button><button class="btn" data-p="prev">قبلی</button>
+      <button class="btn go" data-p="next">بعدی</button><button class="btn" data-p="play">${c7p.timer ? "توقف" : "پخش خودکار"}</button>
+      <button class="btn" data-p="cell">خانه‌ی بعد</button><button class="btn" data-p="word">واژه‌ی بعد</button><button class="btn" data-p="last">آخر</button>
+      <select data-p="speed" aria-label="سرعت پخش">${[[2500, "آهسته"], [900, "معمولی"], [250, "تند"]].map(([v, t]) => `<option value="${v}" ${v === c7p.speed ? "selected" : ""}>${t}</option>`).join("")}</select>
+      <select data-p="detail" aria-label="ریزی گام‌ها"><option value="op" ${c7p.detail === "op" ? "selected" : ""}>تک‌تک عمل‌ها</option><option value="cell" ${c7p.detail === "cell" ? "selected" : ""}>خانه به خانه</option></select>
+      <button class="btn" data-p="large">${c7p.large ? "خروج از نمایش بزرگ" : "نمایش برای حضار"}</button>
+    </div>
+    <input type="range" data-p="seek" min="0" max="${last}" value="${c7p.step}" aria-label="گام">
+    <p class="muted">گام ${fa(c7p.step + 1)} از ${fa(last + 1)} · الگوریتم ${a.name}${s.word != null ? ` · واژه‌ی «<bdi>${esc(d.words[s.word])}</bdi>»` : ""}</p>
+    <div class="now-math">${s.math().map(line => `<div dir="${/[\u0600-\u06ff]/.test(line.replace(/<bdi>.*?<\/bdi>/g, "")) ? "rtl" : "ltr"}">${line}</div>`).join("")}</div>
+    <p class="say">${esc(s.say())}</p>
+    <div class="player-cols"><pre class="code" dir="ltr">${a.code.map((line, i) => `<span class="${i === s.line ? "now" : ""}">${esc(line)}</span>`).join("")}</pre>${c7Grid(c7p.step)}</div>`;
+  if (focus) box.querySelector(`[data-p="${focus}"]`)?.focus({preventScroll: true});
+}
+function c7Halt() { clearInterval(c7p.timer); c7p.timer = null; }
+function c7Seek(n) { c7p.step = Math.max(0, Math.min(c7p.steps.length - 1, n)); c7Paint(); }
+function c7Act(action) {
+  const here = c7p.steps[c7p.step], ahead = test => { const k = c7p.steps.findIndex((x, i) => i > c7p.step && test(x)); return k < 0 ? c7p.steps.length - 1 : k; };
+  if (action === "play") {
+    if (c7p.timer) c7Halt(); else {
+      if (c7p.step === c7p.steps.length - 1) c7p.step = 0;
+      c7p.timer = setInterval(() => { if (!$("#c7-player") || !$("#page-ch7").classList.contains("active") || c7p.step >= c7p.steps.length - 1) { c7Halt(); c7Paint(); } else c7Seek(c7p.step + 1); }, c7p.speed);
+    }
+    c7Paint(); return;
+  }
+  if (action === "large") { c7p.large = !c7p.large; $("#c7-player").classList.toggle("large", c7p.large); document.body.classList.toggle("c7-locked", c7p.large); c7Paint(); return; }
+  if (action === "first") c7Seek(0);
+  else if (action === "prev") c7Seek(c7p.step - 1);
+  else if (action === "next") c7Seek(c7p.step + 1);
+  else if (action === "last") c7Seek(c7p.steps.length - 1);
+  /* next filled table cell, or first step of the next word */
+  else if (action === "cell") c7Seek(ahead(x => x.fill || (!here.fill && x.at && String(x.at) !== String(here.at))));
+  else if (action === "word") c7Seek(ahead(x => x.word !== here.word));
+}
+addEventListener("keydown", e => {
+  if (!c7.data || c7.section !== "steps" || !$("#page-ch7").classList.contains("active") || /TEXTAREA|SELECT|INPUT/.test(e.target.tagName) || (e.key === " " && e.target.tagName === "BUTTON")) return;
+  if (["ArrowLeft", "PageDown", " "].includes(e.key)) c7Act("next");
+  else if (["ArrowRight", "PageUp"].includes(e.key)) c7Act("prev");
+  else if (e.key === "Escape" && c7p.large) c7Act("large");
+  else return;
+  e.preventDefault();
+});
+
+/* ── the topics of the course slides on section 7.3 ── */
+const C7_PENN = [["CC", "حرف ربط همپایه", "CCONJ"], ["CD", "عدد اصلی", "NUM"], ["DT", "وابسته‌ی پیشین", "DET"], ["EX", "there وجودی", "PRON"], ["FW", "واژه‌ی بیگانه", "X"], ["IN", "حرف اضافه یا ربط وابسته", "ADP / SCONJ"], ["JJ", "صفت", "ADJ"], ["JJR", "صفت برتر", "ADJ"], ["JJS", "صفت برترین", "ADJ"], ["LS", "نشانه‌ی فهرست", "X"], ["MD", "فعل وجهی", "AUX"], ["NN", "اسم مفرد یا جمع‌ناپذیر", "NOUN"], ["NNS", "اسم جمع", "NOUN"], ["NNP", "اسم خاص مفرد", "PROPN"], ["NNPS", "اسم خاص جمع", "PROPN"], ["PDT", "پیش‌وابسته", "DET"], ["POS", "پایانه‌ی ملکی", "PART"], ["PRP", "ضمیر شخصی", "PRON"], ["PRP$", "ضمیر ملکی", "PRON"], ["RB", "قید", "ADV"], ["RBR", "قید برتر", "ADV"], ["RBS", "قید برترین", "ADV"], ["RP", "جزء فعلی", "ADP"], ["SYM", "نماد", "SYM"], ["TO", "to", "PART / ADP"], ["UH", "صوت", "INTJ"], ["VB", "فعل، صورت پایه", "VERB"], ["VBD", "فعل گذشته", "VERB"], ["VBG", "وجه وصفی حال یا اسم مصدر", "VERB"], ["VBN", "وجه وصفی گذشته", "VERB"], ["VBP", "فعل حال، غیر سوم‌شخص", "VERB"], ["VBZ", "فعل حال، سوم‌شخص مفرد", "VERB"], ["WDT", "وابسته‌ی پرسشی", "DET"], ["WP", "ضمیر پرسشی", "PRON"], ["WP$", "ضمیر پرسشی ملکی", "PRON"], ["WRB", "قید پرسشی", "ADV"]];
+const c7en = s => `<span class="n">${s}</span>`;
+Object.assign(C7_VIEWS, {
+  intro() {
+    return `<h2>برچسب‌گذاری اجزای سخن چیست؟</h2><p>دادن یک مقوله‌ی دستوری به هر واژه‌ی جمله. مقوله‌ی یک واژه همیشه یکتا نیست و باید از بافت فهمیده شود.</p>
+      ${eq("The/DT  student/NN  studies/VBZ  English/NN")}
+      <p>این‌جا ${c7en("studies")} می‌توانست اسم جمع (مطالعات) هم باشد؛ جای آن در جمله می‌گوید فعل است.</p>
+      <h3>۳۶ برچسب Penn Treebank و معادل UD آن‌ها</h3>${c7table(["#", "برچسب", "معنا", "معادل تقریبی UD"], C7_PENN.map(([t, fa_, ud], i) => `<tr><td>${fa(i + 1)}</td><td>${c7en(t)}</td><td>${fa_}</td><td>${c7en(ud)}</td></tr>`))}
+      <p>Universal Dependencies ۱۷ برچسب عمومی تعریف می‌کند. PerDT، داده‌ی این پروژه، ۱۶ تای آن‌ها را دارد.</p>`;
+  },
+  local() {
+    const d = c7.data;
+    return `<h2>روش پایه و بافت محلی</h2><p>روش پایه برای هر واژه پرتکرارترین برچسبش را می‌دهد. در متن‌های انگلیسی حدود ۹۰٪ درست است.</p>
+      ${eq("Tag(W) = argmax<sub>c</sub> P(c | W)")}<p>ولی یک واژه می‌تواند در جمله‌های مختلف برچسب‌های مختلف داشته باشد:</p>
+      ${c7table(["جمله", "برچسب flies", "سرنخ بافت"], [["Flies like a flower", "N", "اول جمله و پیش از فعل like"], ["The flies are annoying", "N", "بعد از حرف تعریف"], ["She flies every day", "V", "بعد از ضمیر فاعلی"]].map(r => `<tr><td>${c7en(r[0])}</td><td>${c7en(r[1])}</td><td>${r[2]}</td></tr>`))}
+      <p>پس احتمال برچسب هر واژه را به همسایه‌هایش هم گره می‌زنیم. برای دیدن روش پایه روی همین جمله، ضرب و تقسیم‌ها در «اجرای گام‌به‌گام» ← «پرتکرارترین برچسب» است.</p>
+      ${c7table(["واژه", "روش پایه", "با بافت (Viterbi)"], d.words.map((x, t) => { const k = argmax(posterior(t).post); return `<tr class="${d.tags[k] !== d.predicted[t] ? "on" : ""}"><td><bdi>${esc(x)}</bdi></td><td>${chip(d.tags[k])}</td><td>${chip(d.predicted[t])}</td></tr>`; }))}`;
+  },
+  formulation() {
+    const d = c7.data, T = d.words.length, path = d.viterbi.path;
+    return `<h2>فرمول‌بندی بیزی و دو فرض استقلال</h2><p>دنباله‌ی برچسب ${c7en("C = C1…CT")} را می‌خواهیم که با دیدن واژه‌های ${c7en("W = w1…wT")} محتمل‌ترین باشد.</p>
+      <h3>گام ۱: هدف</h3>${eq("argmax<sub>C</sub> P(C | W)")}
+      <h3>گام ۲: قانون بیز</h3>${eq("argmax<sub>C</sub> P(C) × P(W | C) / P(W)")}
+      <h3>گام ۳: حذف مخرج</h3>${eq("argmax<sub>C</sub> P(C) × P(W | C)")}<p>${c7en("P(W)")} برای همه‌ی دنباله‌ها یکسان است و برنده را عوض نمی‌کند.</p>
+      <h3>فرض اول: مدل دوتایی</h3><p>هر برچسب فقط به برچسب قبلی وابسته است.</p>${eq("P(C) ≈ ∏ P(C<sub>i</sub> | C<sub>i−1</sub>)")}
+      <h3>فرض دوم: تولید واژگانی</h3><p>هر واژه فقط به برچسب خودش وابسته است.</p>${eq("P(W | C) ≈ ∏ P(w<sub>i</sub> | C<sub>i</sub>)")}
+      <h3>روی جمله‌ی فعلی، برای دنباله‌ی برنده</h3>
+      ${eq(`P(C) ≈ ${path.map((k, t) => c7sci(t ? d.transitions[path[t - 1]][k] : d.start[k])).join(" × ")}`)}
+      ${eq(`P(W|C) ≈ ${path.map((k, t) => c7sci(d.lexical[t][k])).join(" × ")}`)}
+      ${eq(`P(C) × P(W|C) = <b>${c7sci(d.viterbi.probability)}</b>`)}
+      <h3>برآورد MLE</h3>${eq("P(c<sub>i</sub> | c<sub>i−1</sub>) = count(c<sub>i−1</sub>, c<sub>i</sub>) / count(c<sub>i−1</sub>)")}${eq("P(w<sub>i</sub> | c<sub>i</sub>) = count(w<sub>i</sub>, c<sub>i</sub>) / count(c<sub>i</sub>)")}
+      <p>توجه: ${c7en("P(the | ART)")} با ${c7en("P(ART | the)")} فرق دارد. اولی می‌پرسد از همه‌ی حرف‌های تعریف چند تا the است؛ دومی می‌پرسد از همه‌ی the ها چند تا حرف تعریف است.</p>
+      ${eq(`P(the | ART) = 300 / 558 = ${c7sci(300 / 558)}`)}${eq(`P(ART | the) = 300 / 303 = ${c7sci(300 / 303)}`)}<p class="muted">عددها از شکل ۷٫۵ کتاب.</p>`;
+  },
+  booktables() {
+    const B = C7_BOOK, words = Object.keys(B.counts), sum = B.tags.map((_, i) => words.reduce((s, w) => s + B.counts[w][i], B.others[i]));
+    return `<h2>جدول‌های کتاب (پیکره‌ی ۳۰۰ جمله‌ای)</h2><p>چهار مقوله: ${c7en("N V ART P")}. این عددها مستقل از جمله‌ی شما هستند.</p>
+      <h3>شکل ۷٫۴: احتمال دوتایی</h3>${c7table(["مقوله‌ی i", "مقوله‌ی i+1", "تقسیم", "حاصل محاسبه", "چاپ‌شده"], B.pairs.map(([a, b, c, n, p]) => `<tr class="${a === "V" && b === "N" ? "on" : ""}"><td>${c7en(a)}</td><td>${c7en(b)}</td><td>${c7en(`${c} / ${n}`)}</td><td>${num(c / n)}</td><td>${c7en(p)}</td></tr>`))}
+      <p class="muted">گذارهایی که در جدول نیامده‌اند ۰٫۰۰۰۱ فرض می‌شوند.</p>
+      <h3>شکل ۷٫۵: شمارش واژه‌ها</h3>${c7table(["واژه", ...B.tags, "جمع"], [...words.map(w => [w, B.counts[w]]), ["دیگر", B.others], ["کل", sum]].map(([w, row]) => `<tr><td><bdi>${w}</bdi></td>${row.map(c => `<td>${c}</td>`).join("")}<td>${c7en(`${row.join("+")} = ${row.reduce((a, b) => a + b, 0)}`)}</td></tr>`))}
+      <h3>شکل ۷٫۶: احتمال تولید واژگانی</h3>${c7table(["احتمال", "تقسیم", "حاصل محاسبه", "چاپ‌شده"], Object.entries(B.printed).flatMap(([w, row]) => Object.entries(row).map(([tag, p]) => { const i = B.tags.indexOf(tag); return `<tr><td>${c7en(`P(${w} | ${tag})`)}</td><td>${c7en(`${B.counts[w][i]} / ${B.totals[i]}`)}</td><td>${num(B.counts[w][i] / B.totals[i])}</td><td>${c7en(p)}</td></tr>`; })))}
+      <h3>پیش از ارائه: سه ناسازگاری در عددهای اسلاید</h3>
+      <ul><li>برای ${c7en("V → N")} نوشته شده ${c7en("75/300 = .35")}، ولی ${c7en("75/300 = .25")} است. با ${c7en("105/300 = .35")} جمع سطر V هم ${c7en("105 + 194 = 299")} می‌شود.</li>
+      <li>${c7en("0.081 × 0.0000567 = 4.60×10⁻⁶")} است، نه ${c7en("4.37×10⁻⁶")}. شکل کتاب برای ${c7en("flower/N")} مقدار ${c7en("4.3×10⁻⁶")} دارد ولی ضرب با عددهای گردشده ${c7en("4.6×10⁻⁶")} می‌دهد.</li>
+      <li>${c7en("like/N")} در شکل ${c7en("1.3×10⁻⁵")} است؛ ضرب ${c7en("0.00725 × 0.13 × 0.012")} برابر ${c7en("1.13×10⁻⁵")} می‌شود.</li></ul>
+      <p>هیچ‌کدام برچسب برنده را عوض نمی‌کند. آزمایشگاه همان عددهای چاپ‌شده را به کار می‌برد و حاصل‌ضرب‌ها را دوباره حساب می‌کند.</p>`;
+  },
+  complexity() {
+    const d = c7.data, N = d.tags.length, T = d.words.length, V = d.viterbi;
+    let example = "";
+    if (T > 1) {
+      const t = 1, i = V.path[1], values = V.score[0].map((v, j) => v * d.transitions[j][i]), order = c7ranked(values);
+      example = `<h3>زیرساختار بهینه روی همین جمله</h3><p>به ${chip(d.tags[i])} برای «<bdi>${esc(d.words[t])}</bdi>» از چند راه می‌شود رسید. ادامه‌ی جمله برای همه‌ی آن‌ها یکسان است، پس فقط بزرگ‌ترین را نگه می‌داریم.</p>
+        ${c7table(["راه", "مقدار تا این‌جا", "سرنوشت"], order.slice(0, 2).map(([v, j], k) => `<tr class="${k ? "" : "on"}"><td>${c7en(`${d.tags[j]} → ${d.tags[i]}`)}</td><td>${num(v * d.lexical[t][i])}</td><td>${k ? "حذف می‌شود" : "نگه داشته می‌شود"}</td></tr>`))}`;
+    }
+    return `<h2>چرا Viterbi؟</h2><p>امتحان همه‌ی دنباله‌ها نمایی رشد می‌کند.</p>
+      ${c7table(["حالت", "امتحان همه", "Viterbi (ضرب گذار)"], [[4, 4], [4, 20], [N, T]].map(([n, t]) => `<tr><td>${c7en(`N=${n}, T=${t}`)}</td><td>${c7en(`${n}^${t} = ${(n ** t).toLocaleString("en-US", {maximumSignificantDigits: 3, notation: n ** t > 1e9 ? "scientific" : "standard"})}`)}</td><td>${c7en(`(${t}−1) × ${n}² = ${(t - 1) * n * n}`)}</td></tr>`))}
+      <p>پیچیدگی Viterbi از مرتبه‌ی ${c7en("O(T × N²)")} است.</p>${example}`;
+  },
+  quality() {
+    const m = data.chapter7_accuracy, acc = m?.accuracy;
+    return `<h2>دقت، مدل سه‌تایی و معنای خروجی</h2><h3>تک‌تایی، دوتایی، سه‌تایی</h3>
+      ${c7table(["مدل", "بافت", "ترکیب‌ها با ۴ برچسب"], [["Unigram", "هیچ", "4"], ["Bigram", "یک برچسب قبل", "4 × 4 = 16"], ["Trigram", "دو برچسب قبل", "4 × 4 × 4 = 64"]].map(r => `<tr><td>${c7en(r[0])}</td><td>${r[1]}</td><td>${c7en(r[2])}</td></tr>`))}
+      <p>بافت بیشتر دقت را بالا می‌برد ولی داده‌ی بیشتری می‌خواهد؛ بسیاری از سه‌تایی‌ها هرگز دیده نمی‌شوند. کتاب برای انگلیسی حدود ۹۰٪ برای روش پایه و ۹۵٪ برای سه‌تایی می‌گوید، یعنی خطا از ۱۰٪ به ۵٪ می‌رسد.</p>
+      ${acc ? `<h3>اندازه‌گیری روی PerDT فارسی (بخش test، ${fa(m.tokens)} توکن)</h3>${c7table(["مدل", "دقت", "خطا"], [["پرتکرارترین برچسب", acc.most_frequent_tag], ["HMM دوتایی", acc.bigram_hmm], ["HMM سه‌تایی (ضریب ثابت)", acc.trigram_hmm]].map(([n, v]) => `<tr><td>${n}</td><td><b>${pct(v)}</b></td><td>${pct(1 - v)}</td></tr>`))}<p class="muted">${pct(m.unambiguous_share)} توکن‌های test در train فقط یک برچسب داشته‌اند و ${pct(m.unseen_share)} در train دیده نشده‌اند.</p>` : ""}
+      <h3>بهینه بودن یعنی درست بودن؟</h3><p>Viterbi محتمل‌ترین دنباله را «طبق مدل» می‌دهد، نه لزوماً دنباله‌ی درست. اگر مدل چیزی را نداند، جواب بهینه هم غلط است.</p>
+      <h3>پنج عامل مؤثر بر نتیجه</h3><ul><li>کیفیت پیکره‌ی آموزش و شباهتش به متن تازه</li><li>روش برآورد پارامترها</li><li>ریزی مجموعه‌ی برچسب</li><li>فرض‌های استقلال</li><li>کمبود داده (sparsity)</li></ul>
+      <h3>برچسب‌گذاری تا معنا</h3><p>برچسب‌گذاری فقط مقوله‌ی دستوری را می‌گوید. اینکه جمله چه معنایی دارد کار تفسیر معنایی است که بعد از آن می‌آید. مثلاً دانستن اینکه «شیر» اسم است نمی‌گوید حیوان است یا نوشیدنی.</p>`;
+  },
+  neural() {
+    return `<h2>جمع‌بندی و فراتر از کتاب</h2><ol><li>برچسب‌گذاری یعنی انتخاب دنباله‌ی محتمل مقوله‌ها.</li><li>قانون بیز مسئله را به احتمال گذار و احتمال تولید واژه تقسیم می‌کند.</li><li>دو فرض استقلال آن‌ها را از روی پیکره قابل شمارش می‌کند.</li><li>Viterbi بهترین دنباله را در ${c7en("O(T × N²)")} پیدا می‌کند.</li><li>مدل‌های امروزی همین مسئله را با ویژگی‌ها و شبکه‌ها حل می‌کنند.</li></ol>
+      <h3>رویکردهای بعدی</h3>${c7table(["مدل", "ایده", "در این پروژه"], [["CRF", "امتیاز کل دنباله با ویژگی‌های دلخواه", "هست"], ["BiLSTM-CRF", "بافت دوطرفه با شبکه‌ی بازگشتی", "نیست"], ["مدل‌های سطح نویسه", "ساخت واژه برای واژه‌های ناشناخته", "نیست (CRF از پیشوند و پسوند استفاده می‌کند)"], ["Transformer / ParsBERT", "بازنمایی وابسته به کل جمله", "هست"]].map(r => `<tr><td>${c7en(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`))}
+      <p>Viterbi هنوز زنده است: لایه‌ی CRF برای پیدا کردن بهترین دنباله همین الگوریتم را اجرا می‌کند.</p>`;
+  },
+  steps() { return c7PlayerView(); }
+});
+c7Mode("fa");
+$("#c7-mode").onclick = e => { const b = e.target.closest("[data-mode]"); if (b) { c7Mode(b.dataset.mode); runC7(); } };
+$("#c7-samples").onclick = e => { const b = e.target.closest("[data-sample]"); if (b) { $("#c7-text").value = b.dataset.sample; $("#c7-clitics").checked = false; runC7(); } };
 $("#c7-run").onclick = runC7;
 $("#c7-steps").onclick = e => { const b = e.target.closest("[data-c7]"); if (b) c7Go(b.dataset.c7); };
 $("#c7-words").onclick = e => { const b = e.target.closest("[data-word]"); if (b) { c7.word = Number(b.dataset.word); c7.state = null; renderC7(); } };
-$("#c7-prev").onclick = () => c7Go(C7_ORDER[C7_ORDER.indexOf(c7.section) - 1]);
-$("#c7-next").onclick = () => c7Go(C7_ORDER[C7_ORDER.indexOf(c7.section) + 1]);
+$("#c7-prev").onclick = () => c7Go(c7Order()[c7Order().indexOf(c7.section) - 1]);
+$("#c7-next").onclick = () => c7Go(c7Order()[c7Order().indexOf(c7.section) + 1]);
 const c7Pick = e => {
+  const algo = e.target.closest("[data-algo]"), act = e.target.closest("button[data-p]");
+  if (act) return c7Act(act.dataset.p);
+  if (algo) { c7p.algo = algo.dataset.algo; c7Halt(); renderC7(); return; }
   const state = e.target.closest("[data-state]"), node = e.target.closest("[data-node]"), cell = e.target.closest("[data-cell]");
   if (state) c7.state = Number(state.dataset.state);
   else if (node) [c7.word, c7.state] = node.dataset.node.split(",").map(Number);
@@ -1925,7 +2279,9 @@ const c7Pick = e => {
 };
 $("#c7-body").onclick = c7Pick;
 $("#c7-body").onkeydown = e => { if (e.key === "Enter" && e.target.matches("[data-state],[data-cell]")) c7Pick(e); };
-$("#c7-body").onchange = e => { if (e.target.dataset.chain != null) { c7.chain[e.target.dataset.chain] = e.target.value; const at = scrollY; renderC7(); scrollTo(0, at); } };
+$("#c7-body").oninput = e => { if (e.target.dataset.p === "seek") { c7Halt(); c7Seek(Number(e.target.value)); } };
+$("#c7-body").onchange = e => { if (e.target.dataset.p === "speed") { c7p.speed = Number(e.target.value); if (c7p.timer) { c7Halt(); c7Act("play"); } } else if (e.target.dataset.p === "detail") { c7p.detail = e.target.value; c7Halt(); renderC7(); } };
+$("#c7-body").addEventListener("change", e => { if (e.target.dataset.chain != null) { c7.chain[e.target.dataset.chain] = e.target.value; const at = scrollY; renderC7(); scrollTo(0, at); } });
 $("#c7-download").onclick = () => {
   const link = document.createElement("a");
   link.href = URL.createObjectURL(new Blob(["\ufeff" + c7Text()], {type: "text/plain;charset=utf-8"}));

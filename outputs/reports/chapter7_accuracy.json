@@ -1,0 +1,16 @@
+{
+  "split": "test",
+  "tokens": 24133,
+  "accuracy": {
+    "most_frequent_tag": 0.9367256453818423,
+    "bigram_hmm": 0.9527617784776032,
+    "trigram_hmm": 0.9547921932623379
+  },
+  "unambiguous_share": 0.4344258898603572,
+  "unseen_share": 0.030580532880288402,
+  "trigram_weights": [
+    0.1,
+    0.3,
+    0.6
+  ]
+}

@@ -54,7 +54,10 @@ Cinema mode animates every stage of the analysis with the real numbers computed 
 
 ## Algorithm lab (Allen, chapter 7)
 
-Type a sentence of up to 20 tokens and follow every product and sum:
+Type a sentence of up to 20 tokens and follow every product and sum.
+
+- **Step-by-step player:** one multiplication, addition or comparison per screen, with the current pseudocode line, the SEQSCORE/BACKPTR tables filling up, autoplay and a full-screen presentation mode. Covers Viterbi, forward, backward, sequence probability, brute force and the most-frequent-tag baseline.
+- **Textbook example:** *Flies like a flower* with the counts and probabilities of the chapter's figures, computed in the browser.
 
 | Book section | What runs |
 |---|---|
@@ -63,7 +66,7 @@ Type a sentence of up to 20 tokens and follow every product and sum:
 | 7.4 | Context-independent lexical probabilities, forward and backward algorithms |
 | 7.5 to 7.7 | PCFG inside probabilities, best-first parsing, a simplified context-dependent variant |
 
-All counts come from the train split. The trigram weights are fixed for teaching and the trigram model has not been evaluated. Rule probabilities are estimated from the project's own parses, not a gold treebank. The full trace can be downloaded as a text file.
+For Persian, all counts come from the train split. The trigram weights are fixed for teaching, not tuned. Measured on PerDT test (24,133 tokens): most frequent tag 93.67%, bigram HMM 95.28%, trigram HMM 95.48% (`scripts/chapter7_accuracy.py`). Rule probabilities are estimated from the project's own parses, not a gold treebank. The full trace can be downloaded as a text file.
 
 ## How it works
 
