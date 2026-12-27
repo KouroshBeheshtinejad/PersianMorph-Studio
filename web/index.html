@@ -121,11 +121,6 @@ footer{color:var(--mist);font-size:12px;border-top:1px solid var(--line);padding
 body{background:var(--lapis) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23536cc8' stroke-opacity='.13'%3E%3Cpath d='M60 8l15 37 37 15-37 15-15 37-15-37L8 60l37-15z'/%3E%3Cpath d='M23 23h74v74H23zM60 8L8 60l52 52 52-52z'/%3E%3C/svg%3E")}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding-block:14px}
 .hero h1{font-size:clamp(28px,4.2vw,50px);line-height:1.45}
-.demo{min-height:230px;display:flex;flex-wrap:wrap;gap:10px;align-content:center;justify-content:center}
-.demo span{background:var(--deep);border:1px solid var(--line);border-radius:14px;padding:8px 16px;font-size:22px;text-align:center;animation:demo 7s infinite both;animation-delay:calc(var(--i)*.22s)}
-.demo i{display:block;font:700 11px/1.8 var(--font);font-style:normal;border-radius:5px;color:#0b1232;animation:demotag 7s infinite both;animation-delay:calc(var(--i)*.22s)}
-@keyframes demo{0%{opacity:0;transform:translateY(30px) scale(.8)}12%,86%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-16px)}}
-@keyframes demotag{0%,30%{opacity:0;transform:scaleX(0)}42%,100%{opacity:1;transform:none}}
 .composer{background:var(--tile);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 24px 60px #040a2a80}
 .history{display:flex;gap:8px;flex-wrap:wrap}
 .history button{font-size:12px;border-radius:99px;max-width:260px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -340,22 +335,12 @@ main{padding-block:24px 60px}
 .home-hero h1{font-size:clamp(28px,4.4vw,52px);line-height:1.5}
 .ask{display:flex;gap:10px;background:var(--deep);border:1px solid var(--line);border-radius:16px;padding:8px}
 .ask input{flex:1;min-width:0;background:none;border:0;padding:6px 12px;font-size:19px}
-.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.doors button{background:var(--tile);border:0;text-align:start;padding:22px;display:grid;gap:4px;align-content:start}
-.doors button:hover{background:var(--deep)}
-.doors b{font-size:18px;color:var(--c)}
-.doors span{font-size:13px;color:var(--mist)}
-.route{list-style:none;margin:0;padding:0;counter-reset:r;display:grid;gap:0}
-.route li{counter-increment:r;display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding-block:10px;border-bottom:1px dashed var(--line)}
-.route li::before{content:counter(r,persian);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--saffron);color:var(--saffron);font-weight:800;flex:none}
-.route li span{flex:1;min-width:200px}
 details.options summary{cursor:pointer;color:var(--turq);font-size:14px}
 details.options .row{margin-top:10px}
 .mark{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 7px;font-size:11px;margin-inline-end:4px;white-space:nowrap}
 .mark.latin{border-color:var(--saffron);color:var(--saffron)}
 #cm-report a{color:var(--turq)}
-@media(max-width:860px){.home-hero{grid-template-columns:minmax(0,1fr)}.doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.doors{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.home-hero{grid-template-columns:minmax(0,1fr)}}
 /* data-structure dock */
 #ds{position:fixed;left:12px;top:12px;bottom:12px;width:268px;z-index:70;display:flex;flex-direction:column;background:#070e2bf2;border:1px solid var(--line);border-radius:16px;overflow:hidden;animation:dsdock .4s cubic-bezier(.2,.8,.2,1)}
 #ds[hidden]{display:none}
@@ -404,9 +389,114 @@ details.options .row{margin-top:10px}
   body.has-dock.ds-shut{padding-bottom:60px}
   #c7-player.large{padding-bottom:38vh!important}
 }
+/* ── 2026 layer: glass chrome, aurora, live bento, view transitions ── */
+:root{--top:0px;--glow:#35d0c01c}
+#aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#aurora i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);opacity:.3;animation:drift var(--t) ease-in-out infinite alternate}
+#aurora i:nth-child(1){--c:#35d0c0;--t:23s;top:-30vmax;right:-18vmax}
+#aurora i:nth-child(2){--c:#6b4cff;--t:31s;top:20vh;left:-30vmax}
+#aurora i:nth-child(3){--c:#ffbe3d;--t:37s;bottom:-44vmax;right:14vw;opacity:.16}
+@keyframes drift{to{transform:translate(9vmax,7vmax) scale(1.15)}}
+.topbar{z-index:40;background:#0a1336c9;backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border-bottom:1px solid #ffffff14}
+.topbar header{background:none;border:0}
+@media(min-width:900px){.topbar{position:sticky;top:0}}
+#mainnav{position:relative;background:#ffffff0a;border:1px solid #ffffff14;border-radius:99px;padding:4px}
+#mainnav button{position:relative;z-index:1;border:0;border-radius:99px;padding:5px 16px;transition:color .3s}
+#mainnav button[aria-current=page]{color:#04201d}
+#navpill{position:absolute;top:0;left:0;height:0;width:0;border-radius:99px;background:linear-gradient(100deg,var(--turq),#8ff0e4);transition:transform .55s cubic-bezier(.34,1.4,.4,1),width .45s cubic-bezier(.34,1.4,.4,1);box-shadow:0 4px 22px #35d0c066}
+#subnav button[aria-current=page]{background:#35d0c022;color:var(--turq)}
+.kbar{display:flex;gap:10px;align-items:center;background:#ffffff0a;border:1px solid #ffffff14;border-radius:99px;padding:4px 14px;font-size:13px;color:var(--mist)}
+.kbar kbd{font:700 11px/1.7 var(--font);border:1px solid var(--line);border-radius:6px;padding:0 6px;direction:ltr}
+.c7-steps,#toc{top:calc(var(--top) + 12px)}
+#toc{max-height:calc(100vh - var(--top) - 24px)}
+@media(min-width:900px){[id],.stage,.box{scroll-margin-top:calc(var(--top) + 10px)}}
+@media(min-width:900px) and (max-width:1600px){body.has-dock:not(.ds-shut) .kbar kbd,body.has-dock:not(.ds-shut) .status,body.has-dock:not(.ds-shut) .brand small{display:none}body.has-dock:not(.ds-shut) #mainnav button{padding:4px 11px}}
+@supports (animation-timeline:scroll()){
+  .topbar::after{content:"";position:absolute;bottom:-1px;inset-inline:0;height:2px;background:linear-gradient(270deg,var(--turq),var(--saffron));transform-origin:right;animation:reading linear;animation-timeline:scroll()}
+  @keyframes reading{from{transform:scaleX(0)}}
+}
+/* surfaces */
+.box,.composer{background-color:#16256099;border-color:#ffffff17;box-shadow:inset 0 1px 0 #ffffff12,0 18px 50px #040a2a55}
+.box,.composer,.bento>button{background-image:radial-gradient(440px circle at var(--mx,-500px) var(--my,-500px),var(--glow),transparent 62%)}
+.btn{border-radius:99px;transition:transform .25s cubic-bezier(.34,1.8,.5,1),border-color .2s,box-shadow .25s}
+.btn:active:not(:disabled){transform:scale(.93)}
+.btn.go{box-shadow:0 8px 28px #ffbe3d45}
+.btn.go:hover:not(:disabled){box-shadow:0 10px 38px #ffbe3d75;transform:translateY(-1px)}
+.btn.go.movie{box-shadow:0 8px 28px #35d0c045}
+select,input[type=search],textarea{transition:border-color .2s,box-shadow .2s}
+textarea:focus,input:focus-visible{border-color:var(--turq);box-shadow:0 0 0 4px #35d0c02b;outline:none}
+.tok{transition:transform .25s cubic-bezier(.34,1.8,.5,1),border-color .2s}
+button.tok:hover{transform:translateY(-4px)}
+::view-transition-old(root){animation:vtout .22s ease both}
+::view-transition-new(root){animation:vtin .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vtout{to{opacity:0;transform:scale(.985)}}
+@keyframes vtin{from{opacity:0;transform:translateY(22px);filter:blur(6px)}}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px;border:2px solid var(--deep)}
+/* hero */
+.home-hero{padding-block:36px 22px}
+.home-hero h1{font-size:clamp(32px,5vw,62px);line-height:1.4;font-weight:900}
+.home-hero h1 span{display:inline-block;animation:weigh 1.1s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--i)*90ms)}
+.home-hero h1 span.lit{background:linear-gradient(100deg,var(--turq),var(--saffron),var(--turq));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:weigh 1.1s cubic-bezier(.2,.9,.2,1) both calc(var(--i)*90ms),shine 6s linear infinite}
+@keyframes weigh{from{opacity:0;font-weight:100;transform:translateY(.5em);filter:blur(8px)}}
+@keyframes shine{to{background-position:220% 0}}
+.ask{border-radius:99px;padding:8px 8px 8px 8px;background:#0a1336d0;box-shadow:0 20px 60px #040a2a90}
+.ask:focus-within{border-color:var(--turq);box-shadow:0 0 0 4px #35d0c02b,0 20px 60px #040a2a90}
+.ask input:focus-visible{box-shadow:none}
+.lattice{width:100%;max-width:520px;margin-inline:auto;display:block;font-family:var(--font);overflow:visible;direction:ltr}
+.lattice text{text-anchor:middle}
+.lattice .edge{fill:none;stroke:#7d92e8;stroke-width:1;opacity:.2}
+.lattice .path{fill:none;stroke:var(--saffron);stroke-width:3.5;stroke-linecap:round;filter:drop-shadow(0 0 8px var(--saffron))}
+.lattice-note{text-align:center;font-size:12px;color:var(--mist);margin:8px 0 0}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(200px,auto);gap:14px}
+.bento>button{position:relative;grid-column:span 2;display:flex;flex-direction:column;gap:4px;text-align:start;background-color:#16256099;border:1px solid #ffffff17;border-radius:24px;padding:22px;overflow:hidden;transition:transform .45s cubic-bezier(.34,1.5,.4,1),border-color .3s}
+.bento>button:hover{transform:translateY(-6px);border-color:var(--c)}
+.bento>button.wide{grid-column:span 4}
+.bento>button.half{grid-column:span 3}
+.bento b{font-size:19px;color:var(--c)}
+.bento>button>span{font-size:13px;color:var(--mist)}
+.viz{margin-top:auto;padding-top:14px;min-height:82px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;pointer-events:none}
+.v-flow{flex-wrap:nowrap;gap:0;justify-content:space-between;width:100%}
+.v-flow i{font-style:normal;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:5px 12px;background:var(--deep);white-space:nowrap;animation:lit 4s infinite;animation-delay:calc(var(--i)*.55s)}
+.v-flow u{flex:1;height:2px;min-width:6px;background:linear-gradient(270deg,transparent,var(--turq),transparent) no-repeat;background-size:40% 100%;animation:travel 1.4s linear infinite;background-color:var(--line)}
+@keyframes travel{from{background-position:170% 0}to{background-position:-70% 0}}
+@keyframes lit{6%,16%{border-color:var(--turq);box-shadow:0 0 18px #35d0c066;transform:translateY(-5px)}30%{transform:none}}
+.v-stack{display:grid;gap:4px;width:130px;align-content:end;height:104px}
+.v-stack i{font:800 11px/1 var(--font);font-style:normal;text-align:center;padding:6px;border-radius:7px;background:var(--c2);color:#0b1232;direction:ltr}
+.v-stack i:nth-child(1){animation:pushpop 4s .9s infinite}.v-stack i:nth-child(2){animation:pushpop 4s .45s infinite}.v-stack i:nth-child(3){animation:pushpop 4s infinite}
+@keyframes pushpop{0%{opacity:0;transform:translateY(-40px) scale(1.15)}12%,70%{opacity:1;transform:none}84%,100%{opacity:0;transform:translateX(-60px) rotate(-10deg)}}
+.v-bars{display:grid;gap:6px;width:100%}
+.v-bars i{display:grid;grid-template-columns:70px 1fr 52px;gap:8px;align-items:center;font-style:normal;font-size:12px}
+.v-bars u{height:9px;border-radius:9px;background:linear-gradient(270deg,var(--c),transparent);width:var(--w);animation:grow 1.4s cubic-bezier(.2,.8,.2,1) both;transform-origin:right;text-decoration:none}
+.v-num{font-size:54px;font-weight:900;line-height:1;background:linear-gradient(100deg,#8fd3ff,var(--turq));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;direction:ltr}
+.v-words i{font-style:normal;display:grid;justify-items:center;gap:3px;border:1px solid var(--line);border-radius:10px;padding:4px 10px;background:var(--deep);animation:hop 5s infinite;animation-delay:calc(var(--i)*.2s)}
+@keyframes hop{4%{transform:translateY(-6px);border-color:var(--saffron)}10%{transform:none}}
+.v-marquee{direction:ltr;overflow:hidden;flex-wrap:nowrap;width:100%;mask-image:linear-gradient(90deg,transparent,#000 15% 85%,transparent)}
+.v-marquee div{display:flex;gap:8px;flex:none;animation:marquee 16s linear infinite}
+.v-marquee i{font-style:normal;font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:8px;padding:3px 11px;background:var(--deep);white-space:nowrap}
+@keyframes marquee{to{transform:translateX(calc(-50% - 4px))}}
+@media(max-width:560px){#mainnav{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}#mainnav button{flex:none;font-size:12px;padding:5px 9px}}
+@media(max-width:860px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bento>button,.bento>button.half{grid-column:span 1}.bento>button.wide{grid-column:span 2}}
+@media(max-width:560px){.bento{grid-template-columns:minmax(0,1fr)}.bento>button,.bento>button.wide,.bento>button.half{grid-column:span 1}.ask{border-radius:20px}}
+@supports (animation-timeline:view()){
+  .bento>button{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
+  @keyframes rise{from{opacity:.45;scale:.95}}
+}
+/* command palette */
+#palette{width:min(620px,100% - 24px);margin:12vh auto auto;padding:0;border:1px solid #ffffff22;border-radius:22px;background:#0d1740f2;color:var(--paper);box-shadow:0 40px 120px #000a;overflow:hidden}
+#palette[open]{animation:palette .35s cubic-bezier(.34,1.5,.4,1)}
+#palette::backdrop{background:#030722aa;backdrop-filter:blur(6px)}
+@keyframes palette{from{opacity:0;transform:translateY(-20px) scale(.95)}}
+#palette input{width:100%;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 22px;font-size:17px;box-shadow:none}
+#palette ul{list-style:none;margin:0;padding:8px;max-height:52vh;overflow:auto}
+#palette li{display:flex;justify-content:space-between;gap:12px;padding:8px 14px;border-radius:12px;cursor:pointer}
+#palette li small{color:var(--mist);white-space:nowrap}
+#palette li[aria-selected=true]{background:#35d0c026;box-shadow:inset 0 0 0 1px #35d0c066}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
 </head>
 <body>
+<div class="topbar">
 <header><div class="wrap">
   <div class="brand">
     <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#35d0c0" d="M20 1l5.6 8.4L35 5l-4.4 9.4L39 20l-8.4 5.600 4.4 9.4-9.4-4.400L20 39l-5.600-8.400L5 35l4.400-9.400L1 20l8.4-5.600L5 5l9.4 4.400z"/><circle cx="20" cy="20" r="7" fill="#ffbe3d"/></svg>
@@ -419,6 +509,7 @@ details.options .row{margin-top:10px}
     <button data-group="data">داده و ارزیابی</button>
     <button data-group="about">درباره</button>
   </nav>
+  <button class="kbar" id="kbar" type="button">جست‌وجو <kbd>Ctrl K</kbd></button>
   <div class="status" id="status">حالت آفلاین</div>
 </div><nav id="subnav" aria-label="صفحه‌های این بخش" hidden>
   <button data-page="home">خانه</button>
@@ -434,6 +525,7 @@ details.options .row{margin-top:10px}
   <button data-page="method">روش‌شناسی</button>
   <button data-page="docs">مستندات</button>
 </nav>
+</div>
 </header>
 
 <main class="wrap">
@@ -447,24 +539,15 @@ details.options .row{margin-top:10px}
     </div>
     <div class="demo" id="demo" aria-hidden="true"></div>
   </div>
-  <h2>چه کاری می‌خواهید بکنید؟</h2>
-  <div class="doors">
-    <button data-go="lab" style="--c:var(--turq)"><b>برچسب‌گذاری یک جمله</b><span>مسیر کامل مدل با انیمیشن، درخت نحوی و خروجی قابل دانلود.</span></button>
-    <button data-go="ch7" style="--c:var(--saffron)"><b>فهمیدن الگوریتم‌ها</b><span>HMM و Viterbi گام‌به‌گام، همراه حافظه‌ای که الگوریتم استفاده می‌کند.</span></button>
-    <button data-go="arena" style="--c:#c3a6ff"><b>مقایسه‌ی مدل‌ها</b><span>یک جمله، چند روش، و جاهایی که با هم اختلاف دارند.</span></button>
-    <button data-go="cm" style="--c:var(--anar)"><b>متن فارسی و انگلیسی</b><span>مدل‌ها با «این فیچر رو آپدیت کردم» چه می‌کنند.</span></button>
-    <button data-go="eval" style="--c:#8fd3ff"><b>دیدن نتیجه‌ها</b><span>دقت مدل‌ها، ماتریس خطا و نمونه‌های اشتباه.</span></button>
-    <button data-go="docs" style="--c:var(--paper)"><b>خواندن مستندات</b><span>داده، روش، محدودیت‌ها و قانون‌های دستور زبان.</span></button>
-  </div>
-  <div class="box">
-    <h2>مسیر پیشنهادی برای ارائه</h2>
-    <ol class="route">
-      <li><span>مسئله: یک واژه، چند نقش. یک جمله را تحلیل کنید.</span><button class="btn" data-go="lab">تحلیل جمله</button></li>
-      <li><span>مثال کتاب «Flies like a flower» را گام‌به‌گام اجرا کنید.</span><button class="btn" data-go="ch7" data-book="1">آزمایشگاه الگوریتم</button></li>
-      <li><span>پشته و agenda را در تجزیه‌ی جمله نشان دهید (اول یک جمله تحلیل کرده باشید).</span><button class="btn" data-go="book">دستور و تجزیه</button></li>
-      <li><span>نتیجه‌ی اندازه‌گیری‌شده و خطاها.</span><button class="btn" data-go="eval">ارزیابی</button></li>
-      <li><span>موضوع تازه: فارسی آمیخته با انگلیسی.</span><button class="btn" data-go="cm">متن آمیخته</button></li>
-    </ol>
+  <h2 class="sr">بخش‌ها</h2>
+  <div class="bento">
+    <button class="wide" data-go="lab" style="--c:var(--turq)"><b>برچسب‌گذاری یک جمله</b><span>مسیر کامل مدل با انیمیشن، درخت نحوی و خروجی قابل دانلود.</span><div class="viz v-flow" aria-hidden="true"><i style="--i:0">متن</i><u></u><i style="--i:1">توکن</i><u></u><i style="--i:2">ویژگی</i><u></u><i style="--i:3">Viterbi</i><u></u><i style="--i:4">برچسب</i></div></button>
+    <button data-go="ch7" style="--c:var(--saffron)"><b>الگوریتم‌ها، گام‌به‌گام</b><span>هر ضرب و جمع، همراه حافظه‌ای که الگوریتم استفاده می‌کند.</span><div class="viz" aria-hidden="true"><div class="v-stack"><i style="--c2:#ffbe3d">VP</i><i style="--c2:#35d0c0">NP</i><i style="--c2:#c3a6ff">S</i></div></div></button>
+    <button data-go="arena" style="--c:#c3a6ff"><b>مقایسه‌ی مدل‌ها</b><span>دقت روی test و جاهایی که مدل‌ها اختلاف دارند.</span><div class="viz v-bars" id="viz-models" aria-hidden="true"></div></button>
+    <button data-go="cm" style="--c:var(--anar)"><b>فارسی و انگلیسی کنار هم</b><span>مدل‌ها با متن آمیخته چه می‌کنند.</span><div class="viz v-words" id="viz-cm" aria-hidden="true"></div></button>
+    <button data-go="eval" style="--c:#8fd3ff"><b>ارزیابی و خطاها</b><span>بالاترین دقت اندازه‌گیری‌شده روی ۲۴٬۱۳۳ واژه‌ی test.</span><div class="viz" aria-hidden="true"><span class="v-num" id="viz-best"></span></div></button>
+    <button class="half" data-go="book" style="--c:#8ff0a4"><b>دستور و تجزیه</b><span>فصل‌های ۱ تا ۷ کتاب روی جمله‌ی خودتان.</span><div class="viz v-marquee" aria-hidden="true"><div><i>S</i><i>NP</i><i>VP</i><i>PP</i><i>NOM</i><i>OBJ</i><i>COMP</i><i>SBAR</i><i>RA</i><i>VERB</i><i>NOUN</i><i>ADP</i><i>S</i><i>NP</i><i>VP</i><i>PP</i><i>NOM</i><i>OBJ</i><i>COMP</i><i>SBAR</i><i>RA</i><i>VERB</i><i>NOUN</i><i>ADP</i></div></div></button>
+    <button class="half" data-go="docs" style="--c:var(--paper)"><b>مستندات</b><span>داده، روش، محدودیت‌ها و قانون‌های دستور زبان.</span><div class="viz v-words" aria-hidden="true"><i style="--i:0">UD</i><i style="--i:1">PerDT</i><i style="--i:2">۱۶ برچسب</i></div></button>
   </div>
 </section>
 
@@ -1254,12 +1337,7 @@ VIEW.tree = () => {
   return `<p class="${s.complete ? "" : "muted"}">${s.complete ? "کل جمله به‌صورت یک S تجزیه شد." : "دستور زبان کوچک نتوانست کل جمله را یک S کند؛ این‌ها بزرگ‌ترین تکه‌های ساخته‌شده‌اند."} ستاره یعنی سازه بیش از یک راه ساخت دارد.</p><div class="scroll"><svg class="g" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${svg}</svg></div>`;
 };
 
-/* ───────── product touches: hero loop, history, shareable link ───────── */
-{
-  const d = demos[0];
-  const sample = d ? d.tokens.map(t => [t.surface, t.predicted_upos]) : (examples.find(e => e.tokens.length > 4 && e.tokens.length < 10)?.tokens || []).map(t => [t.form, t.upos]);
-  $("#demo").innerHTML = sample.map(([w, t], i) => `<span style="--i:${i}">${esc(w)}<i style="background:${color(t)};--i:${i}">${esc(t)}</i></span>`).join("");
-}
+/* ───────── product touches: history, shareable link ───────── */
 function history_() { try { return JSON.parse(localStorage.getItem("pm-history")) || []; } catch { return []; } }
 function paintHistory() { $("#history").innerHTML = history_().map((t, i) => `<button class="btn" data-old="${i}">${esc(t)}</button>`).join(""); }
 function remember(text) { try { localStorage.setItem("pm-history", JSON.stringify([text, ...history_().filter(t => t !== text)].slice(0, 5))); } catch {} paintHistory(); }
@@ -1971,7 +2049,7 @@ if (data.clitics) {
 
 /* ───────── chapter 7 algorithm lab ───────── */
 const C7_SECTIONS = [
-  ["اجرا برای حضار", [["steps", "اجرای گام‌به‌گام"]]],
+  ["اجرای زنده", [["steps", "اجرای گام‌به‌گام"]]],
   ["مقدمه", [["intro", "تعریف و مجموعه‌ی برچسب"], ["local", "روش پایه و بافت محلی"]]],
   ["۷.۱ و ۷.۲ مبانی", [["bayes", "احتمال شرطی و قانون بیز"], ["estimate", "برآورد احتمال (MLE و ELE)"]]],
   ["۷.۳ برچسب‌گذاری", [["problem", "صورت مسئله"], ["formulation", "بیز و فرض‌های استقلال"], ["booktables", "جدول‌های کتاب"], ["bigram", "مدل دوتایی (Bigram)"], ["markov", "زنجیره‌ی مارکوف"], ["hmm", "مدل پنهان مارکوف (HMM)"], ["complexity", "چرا Viterbi؟"], ["viterbi", "الگوریتم Viterbi"], ["trigram", "مدل سه‌تایی و هموارسازی"]]],
@@ -2271,7 +2349,7 @@ function c7Mode(mode) {
   $("#c7-text").value = samples[0] || "ما کتاب‌های خوب را در کتابخانه خواندیم.";
 }
 function c7Go(section) { c7.section = section; c7.state = null; renderC7(); }
-/* ── textbook example: every number is the one printed in the chapter 7 slides ── */
+/* ── textbook example: every number is the one printed in the chapter 7 figures ── */
 const C7_BOOK = {
   tags: ["N", "V", "ART", "P"], totals: [833, 300, 558, 307],
   start: [.29, .0001, .71, .0001],
@@ -2440,7 +2518,7 @@ function c7Paint() {
       <button class="btn" data-p="cell">خانه‌ی بعد</button><button class="btn" data-p="word">واژه‌ی بعد</button><button class="btn" data-p="last">آخر</button>
       <select data-p="speed" aria-label="سرعت پخش">${[[2500, "آهسته"], [900, "معمولی"], [250, "تند"]].map(([v, t]) => `<option value="${v}" ${v === c7p.speed ? "selected" : ""}>${t}</option>`).join("")}</select>
       <select data-p="detail" aria-label="ریزی گام‌ها"><option value="op" ${c7p.detail === "op" ? "selected" : ""}>تک‌تک عمل‌ها</option><option value="cell" ${c7p.detail === "cell" ? "selected" : ""}>خانه به خانه</option></select>
-      <button class="btn" data-p="large">${c7p.large ? "خروج از نمایش بزرگ" : "نمایش برای حضار"}</button>
+      <button class="btn" data-p="large">${c7p.large ? "خروج از تمام‌صفحه" : "تمام‌صفحه"}</button>
     </div>
     <input type="range" data-p="seek" min="0" max="${last}" value="${c7p.step}" aria-label="گام">
     <p class="muted">گام ${fa(c7p.step + 1)} از ${fa(last + 1)} · الگوریتم ${a.name}${s.word != null ? ` · واژه‌ی «<bdi>${esc(d.words[s.word])}</bdi>»` : ""}</p>
@@ -2479,7 +2557,7 @@ addEventListener("keydown", e => {
   e.preventDefault();
 });
 
-/* ── the topics of the course slides on section 7.3 ── */
+/* ── the topics of section 7.3 ── */
 const C7_PENN = [["CC", "حرف ربط همپایه", "CCONJ"], ["CD", "عدد اصلی", "NUM"], ["DT", "وابسته‌ی پیشین", "DET"], ["EX", "there وجودی", "PRON"], ["FW", "واژه‌ی بیگانه", "X"], ["IN", "حرف اضافه یا ربط وابسته", "ADP / SCONJ"], ["JJ", "صفت", "ADJ"], ["JJR", "صفت برتر", "ADJ"], ["JJS", "صفت برترین", "ADJ"], ["LS", "نشانه‌ی فهرست", "X"], ["MD", "فعل وجهی", "AUX"], ["NN", "اسم مفرد یا جمع‌ناپذیر", "NOUN"], ["NNS", "اسم جمع", "NOUN"], ["NNP", "اسم خاص مفرد", "PROPN"], ["NNPS", "اسم خاص جمع", "PROPN"], ["PDT", "پیش‌وابسته", "DET"], ["POS", "پایانه‌ی ملکی", "PART"], ["PRP", "ضمیر شخصی", "PRON"], ["PRP$", "ضمیر ملکی", "PRON"], ["RB", "قید", "ADV"], ["RBR", "قید برتر", "ADV"], ["RBS", "قید برترین", "ADV"], ["RP", "جزء فعلی", "ADP"], ["SYM", "نماد", "SYM"], ["TO", "to", "PART / ADP"], ["UH", "صوت", "INTJ"], ["VB", "فعل، صورت پایه", "VERB"], ["VBD", "فعل گذشته", "VERB"], ["VBG", "وجه وصفی حال یا اسم مصدر", "VERB"], ["VBN", "وجه وصفی گذشته", "VERB"], ["VBP", "فعل حال، غیر سوم‌شخص", "VERB"], ["VBZ", "فعل حال، سوم‌شخص مفرد", "VERB"], ["WDT", "وابسته‌ی پرسشی", "DET"], ["WP", "ضمیر پرسشی", "PRON"], ["WP$", "ضمیر پرسشی ملکی", "PRON"], ["WRB", "قید پرسشی", "ADV"]];
 const c7en = s => `<span class="n">${s}</span>`;
 Object.assign(C7_VIEWS, {
@@ -2521,7 +2599,7 @@ Object.assign(C7_VIEWS, {
       <p class="muted">گذارهایی که در جدول نیامده‌اند ۰٫۰۰۰۱ فرض می‌شوند.</p>
       <h3>شکل ۷٫۵: شمارش واژه‌ها</h3>${c7table(["واژه", ...B.tags, "جمع"], [...words.map(w => [w, B.counts[w]]), ["دیگر", B.others], ["کل", sum]].map(([w, row]) => `<tr><td><bdi>${w}</bdi></td>${row.map(c => `<td>${c}</td>`).join("")}<td>${c7en(`${row.join("+")} = ${row.reduce((a, b) => a + b, 0)}`)}</td></tr>`))}
       <h3>شکل ۷٫۶: احتمال تولید واژگانی</h3>${c7table(["احتمال", "تقسیم", "حاصل محاسبه", "چاپ‌شده"], Object.entries(B.printed).flatMap(([w, row]) => Object.entries(row).map(([tag, p]) => { const i = B.tags.indexOf(tag); return `<tr><td>${c7en(`P(${w} | ${tag})`)}</td><td>${c7en(`${B.counts[w][i]} / ${B.totals[i]}`)}</td><td>${num(B.counts[w][i] / B.totals[i])}</td><td>${c7en(p)}</td></tr>`; })))}
-      <h3>پیش از ارائه: سه ناسازگاری در عددهای اسلاید</h3>
+      <h3>سه ناسازگاری در عددهای چاپ‌شده</h3>
       <ul><li>برای ${c7en("V → N")} نوشته شده ${c7en("75/300 = .35")}، ولی ${c7en("75/300 = .25")} است. با ${c7en("105/300 = .35")} جمع سطر V هم ${c7en("105 + 194 = 299")} می‌شود.</li>
       <li>${c7en("0.081 × 0.0000567 = 4.60×10⁻⁶")} است، نه ${c7en("4.37×10⁻⁶")}. شکل کتاب برای ${c7en("flower/N")} مقدار ${c7en("4.3×10⁻⁶")} دارد ولی ضرب با عددهای گردشده ${c7en("4.6×10⁻⁶")} می‌دهد.</li>
       <li>${c7en("like/N")} در شکل ${c7en("1.3×10⁻⁵")} است؛ ضرب ${c7en("0.00725 × 0.13 × 0.012")} برابر ${c7en("1.13×10⁻⁵")} می‌شود.</li></ul>
@@ -2604,9 +2682,7 @@ $$("#subnav button").forEach(b => b.addEventListener("click", () => { syncNav();
 $("#mainnav").onclick = e => { const b = e.target.closest("[data-group]"); if (b) goPage(GROUPS[b.dataset.group][0]); };
 $(".brand").onclick = () => goPage("home");
 $("#page-home").addEventListener("click", e => {
-  const b = e.target.closest("[data-go]"); if (!b) return;
-  goPage(b.dataset.go);
-  if (b.dataset.book) { c7Mode("book"); c7.section = "steps"; runC7(); }
+  const b = e.target.closest("[data-go]"); if (b) goPage(b.dataset.go);
 });
 function startFromHome() {
   const text = $("#home-text").value.trim();
@@ -2671,6 +2747,139 @@ $("#cm-text").value = cm.runs[0]?.text || "این فیچر رو آپدیت کر�
 $("#cm-run").onclick = runCm;
 $("#cm-report").innerHTML = cmReport();
 if (cm.runs.length) $("#cm-out").innerHTML = cmTable(cm.runs[0]);
+
+/* ───────── 2026 layer: chrome, motion and the command palette ───────── */
+{
+  const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const aurora = document.createElement("div");
+  aurora.id = "aurora"; aurora.setAttribute("aria-hidden", "true"); aurora.innerHTML = "<i></i><i></i><i></i>";
+  document.body.prepend(aurora);
+
+  const bar = $(".topbar"), nav = $("#mainnav"), pill = document.createElement("span");
+  pill.id = "navpill"; pill.setAttribute("aria-hidden", "true"); nav.prepend(pill);
+  const place = () => {
+    const on = nav.querySelector("[aria-current]"); if (!on) return;
+    pill.style.width = on.offsetWidth + "px"; pill.style.height = on.offsetHeight + "px";
+    pill.style.transform = `translate(${on.offsetLeft}px,${on.offsetTop}px)`;
+    document.documentElement.style.setProperty("--top", (getComputedStyle(bar).position === "sticky" ? bar.offsetHeight : 0) + "px");
+  };
+  new ResizeObserver(place).observe(bar);
+  new MutationObserver(place).observe(nav, {subtree: true, attributeFilter: ["aria-current"]});
+  place(); document.fonts.ready.then(place);
+
+  /* page changes made by a person cross-fade; programmatic clicks stay synchronous */
+  $$("#subnav button").forEach(button => {
+    const plain = button.onclick;
+    button.onclick = e => {
+      const change = () => { plain.call(button, e); syncNav(); };
+      if (e?.isTrusted && document.startViewTransition && !still()) document.startViewTransition(change); else change();
+    };
+  });
+  const through = (selector, attribute, target) => $(selector).addEventListener("click", e => {
+    const b = e.target.closest(`[${attribute}]`); if (!b || !e.isTrusted || !document.startViewTransition || still()) return;
+    e.stopImmediatePropagation();
+    document.startViewTransition(() => goPage(target(b)));
+  }, true);
+  through("#mainnav", "data-group", b => GROUPS[b.dataset.group][0]);
+  through("#page-home", "data-go", b => b.dataset.go);
+
+  /* a soft light follows the pointer over the surfaces */
+  addEventListener("pointermove", e => {
+    const box = e.target.closest?.(".box,.composer,.bento>button"); if (!box) return;
+    const r = box.getBoundingClientRect();
+    box.style.setProperty("--mx", e.clientX - r.left + "px"); box.style.setProperty("--my", e.clientY - r.top + "px");
+  }, {passive: true});
+
+  /* headline words arrive one by one */
+  const h1 = $("#page-home h1");
+  h1.innerHTML = h1.textContent.trim().split(" ").map((w, i) => `<span style="--i:${i}" class="${w === "فارسی" ? "lit" : ""}">${w}</span>`).join(" ");
+
+  /* hero: a real recorded Viterbi trace, drawn column by column (words run top to bottom) */
+  const run0 = demos.find(d => d.trace.model?.viterbi);
+  if (run0) {
+    const {scores, path} = run0.trace.model.viterbi, labels = run0.trace.model.labels, tokens = run0.tokens.slice(0, 10);
+    const rows = tokens.map((_, t) => {
+      const top = labels.map((_, j) => j).sort((a, b) => scores[t][b] - scores[t][a]).slice(0, 4);
+      if (!top.includes(path[t])) top[3] = path[t];
+      return top.sort((a, b) => a - b);
+    });
+    const W = 520, dy = 44, H = tokens.length * dy + 8, x = c => 66 + c * 92, y = t => 26 + t * dy;
+    const at = (t, j) => [x(rows[t].indexOf(j)), y(t)];
+    const curve = (a, b) => `M${a[0]},${a[1]} C${a[0]},${(a[1] + b[1]) / 2} ${b[0]},${(a[1] + b[1]) / 2} ${b[0]},${b[1]}`;
+    let svg = "";
+    rows.slice(1).forEach((row, k) => rows[k].forEach(p => row.forEach(j => { svg += `<path class="edge" data-row="${k + 1}" d="${curve(at(k, p), at(k + 1, j))}"/>`; })));
+    tokens.slice(1).forEach((_, k) => { svg += `<path class="path" data-step="${k + 1}" pathLength="1" d="${curve(at(k, path[k]), at(k + 1, path[k + 1]))}"/>`; });
+    rows.forEach((row, t) => {
+      row.forEach(j => svg += `<g class="node ${j === path[t] ? "win" : ""}" data-row="${t}"><rect x="${at(t, j)[0] - 31}" y="${y(t) - 13}" width="62" height="26" rx="13" fill="#0a1336" stroke="${color(labels[j])}"/><text x="${at(t, j)[0]}" y="${y(t) + 4}" font-size="10" font-weight="800" fill="${color(labels[j])}">${labels[j]}</text></g>`);
+      svg += `<text data-row="${t}" x="${W - 52}" y="${y(t) + 6}" font-size="17" fill="#f3f5fc" direction="rtl">${esc(tokens[t].surface.slice(0, 11))}</text>`;
+    });
+    const demo = $("#demo");
+    demo.innerHTML = `<svg class="lattice" viewBox="0 0 ${W} ${H}">${svg}</svg><p class="lattice-note">امتیازهای واقعی CRF و مسیر Viterbi روی همین جمله</p>`;
+    demo.removeAttribute("aria-hidden");
+    const lattice = demo.firstChild;
+    lattice.setAttribute("role", "img"); lattice.setAttribute("aria-label", "مسیر Viterbi: " + tokens.map((t, i) => `${t.surface} ${labels[path[i]]}`).join("، "));
+    let visible = true;
+    const play = () => {
+      if (!visible || still() || !lattice.getClientRects().length) return;
+      $$("[data-row]", lattice).forEach(el => el.animate([{opacity: 0, translate: "0 -10px"}, {}], {duration: 450, delay: el.dataset.row * 190, fill: "backwards", easing: "cubic-bezier(.2,.8,.2,1)"}));
+      $$(".path", lattice).forEach(el => el.animate([{strokeDasharray: 1, strokeDashoffset: 1, opacity: 0}, {strokeDasharray: 1, strokeDashoffset: 1, opacity: 1, offset: .01}, {strokeDasharray: 1, strokeDashoffset: 0, opacity: 1}], {duration: 300, delay: 2100 + el.dataset.step * 230, fill: "backwards"}));
+      $$(".win rect", lattice).forEach((el, t) => el.animate([{fill: "#0a1336"}, {fill: "#5a4210"}], {duration: 300, delay: 2200 + t * 230, fill: "forwards"}));
+    };
+    const loop = () => { lattice.getAnimations({subtree: true}).forEach(a => a.cancel()); play(); };
+    new IntersectionObserver(entries => { visible = entries[0].isIntersecting; }).observe(lattice);
+    play(); setInterval(loop, 9500);
+  }
+
+  /* bento tiles show real numbers */
+  const best = Math.max(0, ...models.map(m => m.metrics?.accuracy || 0));
+  $("#viz-models").innerHTML = models.filter(m => m.metrics).map(m => `<i><span>${LABEL[m.model_id].split(" (")[0]}</span><u style="--w:${m.metrics.accuracy * 100}%"></u><span class="ltr">${(m.metrics.accuracy * 100).toFixed(2)}%</span></i>`).join("");
+  const sample = cm.runs[0];
+  if (sample) $("#viz-cm").innerHTML = sample.tokens.slice(0, 6).map((t, i) => `<i style="--i:${i}">${esc(t.surface)}${chip(sample.models.crf?.available ? sample.models.crf.tags[i] : sample.models.hmm.tags[i])}</i>`).join("");
+  const number = $("#viz-best");
+  new IntersectionObserver((entries, watcher) => {
+    if (!entries[0].isIntersecting) return;
+    watcher.disconnect();
+    const start = performance.now(), step = now => { const k = still() ? 1 : Math.min(1, (now - start) / 1400); number.textContent = (best * 100 * (1 - (1 - k) ** 3)).toFixed(2) + "%"; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }).observe(number);
+
+  /* command palette: every page, algorithm and chapter is one search away */
+  const openPage = id => () => goPage(id);
+  const toLab = () => $("#c7-lab").scrollIntoView({behavior: still() ? "auto" : "smooth"});
+  const reveal = () => Promise.resolve(c7.data ? renderC7() : runC7()).then(toLab);
+  const commands = [
+    ...$$("#subnav button").map(b => [b.textContent, "صفحه", openPage(b.dataset.page), b.dataset.page]),
+    ...Object.entries(C7_ALGOS).map(([id, a]) => [a.name, "اجرای گام‌به‌گام", () => { goPage("ch7"); if (!c7.data) c7Mode("book"); c7p.algo = id; c7.section = "steps"; reveal(); }, id]),
+    ...C7_SECTIONS.flatMap(([, items]) => items).filter(([id]) => id !== "steps").map(([id, label]) => [label, "فصل ۷", () => { goPage("ch7"); c7.section = id; reveal(); }, id]),
+    ...CHAPTERS.map((title, i) => [title, `کتاب، فصل ${fa(i + 1)}`, () => { chapter = i + 1; goPage("book"); renderBook(); }, "chapter"]),
+    ["مثال کتاب: Flies like a flower", "اجرا", () => { goPage("ch7"); c7Mode("book"); c7.section = "steps"; Promise.resolve(runC7()).then(toLab); }, "book example"],
+    ["نمایش سینمایی جمله", "اجرا", () => { goPage("lab"); $("#movie").click(); }, "cinema movie"]
+  ];
+  const dialog = document.createElement("dialog");
+  dialog.id = "palette"; dialog.setAttribute("aria-label", "جست‌وجو و پرش");
+  dialog.innerHTML = '<input type="text" placeholder="نام صفحه، الگوریتم یا فصل را بنویسید" aria-label="جست‌وجو" autocomplete="off"><ul role="listbox"></ul>';
+  document.body.append(dialog);
+  const field = dialog.querySelector("input"), list = dialog.querySelector("ul");
+  let found = [], pick = 0;
+  const draw = () => {
+    list.innerHTML = found.map((c, i) => `<li role="option" data-i="${i}" aria-selected="${i === pick}"><span>${esc(c[0])}</span><small>${esc(c[1])}</small></li>`).join("") || "<li>چیزی پیدا نشد</li>";
+    list.querySelector("[aria-selected=true]")?.scrollIntoView({block: "nearest"});
+  };
+  const search = () => { const q = field.value.trim().toLowerCase(); found = commands.filter(c => `${c[0]} ${c[1]} ${c[3]}`.toLowerCase().includes(q)); pick = 0; draw(); };
+  const open = () => { if (dialog.open) return dialog.close(); field.value = ""; search(); dialog.showModal(); field.focus(); };
+  const use = i => { const c = found[i]; if (!c) return; dialog.close(); scrollTo(0, 0); c[2](); };
+  field.oninput = search;
+  field.onkeydown = e => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); pick = (pick + (e.key === "ArrowDown" ? 1 : found.length - 1)) % (found.length || 1); draw(); }
+    else if (e.key === "Enter") { e.preventDefault(); use(pick); }
+  };
+  list.onclick = e => { const li = e.target.closest("[data-i]"); if (li) use(Number(li.dataset.i)); };
+  dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+  /* keys typed in the palette must not drive the players underneath */
+  dialog.addEventListener("keydown", e => e.stopPropagation());
+  addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.code === "KeyK") { e.preventDefault(); open(); } });
+  $("#kbar").onclick = open;
+}
  renderF1(); renderErrors(); renderDocs(); render();
 if (location.protocol !== "file:") fetch("/health").then(r => { if (r.ok) { $("#status").textContent = "مدل محلی آماده است"; $("#status").classList.add("live"); } }).catch(() => {});
 })();

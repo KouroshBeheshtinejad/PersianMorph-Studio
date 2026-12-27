@@ -1,45 +1,54 @@
 <p align="center">
-  <img src="docs/assets/hero.svg" alt="PersianMorph Studio: a Persian sentence receiving its Part-of-Speech tags" width="100%">
+  <img src="docs/assets/hero.svg" alt="PersianMorph Studio: Viterbi decoding of a Persian sentence, drawn from the real CRF scores" width="100%">
 </p>
 
 <p align="center">
-  <img alt="Python 3.13" src="https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white">
-  <img alt="FastAPI" src="https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white">
-  <img alt="CRF accuracy 96.02%" src="https://img.shields.io/badge/CRF-96.02%25-35d0c0">
-  <img alt="ParsBERT accuracy 97.75%" src="https://img.shields.io/badge/ParsBERT-97.75%25-b79cff">
-  <img alt="Dataset UD Persian-PerDT" src="https://img.shields.io/badge/data-UD%20Persian--PerDT-ffbe3d">
+  <img alt="Python 3.13" src="https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge&logo=python&logoColor=white">
+  <img alt="FastAPI" src="https://img.shields.io/badge/API-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white">
+  <img alt="CRF accuracy 96.02%" src="https://img.shields.io/badge/CRF-96.02%25-35d0c0?style=for-the-badge">
+  <img alt="ParsBERT accuracy 97.75%" src="https://img.shields.io/badge/ParsBERT-97.75%25-b79cff?style=for-the-badge">
+  <img alt="Dataset UD Persian-PerDT" src="https://img.shields.io/badge/data-PerDT-ffbe3d?style=for-the-badge">
 </p>
 
-<p align="center">
-  A local-first Persian Part-of-Speech tagger that <b>shows its work</b>:<br>
-  characters → tokens → features → scores → Viterbi → tags → parse tree.
-</p>
+<h3 align="center">A local-first Persian Part-of-Speech tagger that shows its work</h3>
+<p align="center">characters → tokens → features → scores → Viterbi → tags → parse tree</p>
 
 <p align="center">
-  <a href="#see-it-think">Demo</a> ·
-  <a href="#how-it-works">How it works</a> ·
-  <a href="#results">Results</a> ·
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#documentation">Docs</a>
+  <a href="#a-look-inside"><b>Look inside</b></a> &nbsp;
+  <a href="#algorithm-lab-allen-chapter-7"><b>Algorithm lab</b></a> &nbsp;
+  <a href="#results"><b>Results</b></a> &nbsp;
+  <a href="#quick-start"><b>Quick start</b></a> &nbsp;
+  <a href="#documentation"><b>Docs</b></a>
 </p>
 
 <div dir="rtl" align="right">
 
-**به فارسی:** پروژه‌ی درس پردازش زبان طبیعی برای برچسب‌گذاری اجزای کلام فارسی. جمله را می‌نویسید و مراحل تحلیل را قدم‌به‌قدم و متحرک می‌بینید: سه مدل (خط پایه، CRF و ParsBERT) و آزمایشگاه مباحث فصل‌های ۱ تا ۷ کتاب James Allen. گزارش کامل فارسی در [docs/REPORT_FA.md](docs/REPORT_FA.md) است.
+**به فارسی:** یک پروژه‌ی پردازش زبان طبیعی برای برچسب‌گذاری اجزای کلام فارسی. جمله را می‌نویسید و مراحل تحلیل را قدم‌به‌قدم و متحرک می‌بینید: سه مدل (خط پایه، CRF و ParsBERT) و آزمایشگاه مباحث فصل‌های ۱ تا ۷ کتاب James Allen. گزارش کامل فارسی در [docs/REPORT_FA.md](docs/REPORT_FA.md) است.
 
 </div>
 
-## See it think
+## A look inside
 
-Cinema mode animates every stage of the analysis with the real numbers computed for your sentence.
+<p align="center"><img src="docs/assets/demo.webp" alt="Cinema mode walking through tokenization, features, Viterbi, probabilities and the parse tree" width="100%"></p>
+<p align="center"><sub><b>Cinema mode</b> animates every stage with the numbers computed for your sentence.</sub></p>
 
-<p align="center"><img src="docs/assets/demo.gif" alt="Cinema mode walking through tokenization, features, Viterbi, probabilities and the parse tree" width="800"></p>
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/home.webp" alt="Home page with a live Viterbi lattice and feature tiles"><br><b>Home.</b> A live lattice built from recorded model scores.</td>
+    <td width="50%"><img src="docs/assets/algorithms.webp" alt="Step-by-step Viterbi with its data structures beside it"><br><b>Algorithm lab.</b> One operation per step, memory shown beside it.</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/arena.webp" alt="Model arena comparing the tags of each model"><br><b>Model arena.</b> Where the models disagree.</td>
+    <td width="50%"><img src="docs/assets/codemix.webp" alt="Code-mixed Persian and English page"><br><b>Code-mixed.</b> Persian and English in one sentence.</td>
+  </tr>
+</table>
 
 | Feature | What you get |
 |---|---|
 | 🎬 **Cinema mode** | Animated, stage-by-stage walkthrough of one sentence |
 | 🧪 **Tagging lab** | Step player for features, emissions, transitions, Viterbi and marginals |
 | 📖 **Textbook lab** | Allen's *Natural Language Understanding*, ch. 1–7, on your own sentence |
+| ⌨️ **Command palette** | <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> jumps to any page, algorithm or chapter |
 | ⚠️ **Sentence warnings** | Flags incomplete sentences and subject–verb disagreement without touching the tags |
 | 📊 **Evaluation** | Per-label F1, clickable confusion matrix and real error examples |
 | 📴 **Offline page** | `dist/PersianMorph-Studio.html` opens with no server |
@@ -56,7 +65,7 @@ Cinema mode animates every stage of the analysis with the real numbers computed 
 
 Type a sentence of up to 20 tokens and follow every product and sum.
 
-- **Step-by-step player:** one multiplication, addition or comparison per screen, with the current pseudocode line, the SEQSCORE/BACKPTR tables filling up, autoplay and a full-screen presentation mode. Covers Viterbi, forward, backward, sequence probability, brute force and the most-frequent-tag baseline.
+- **Step-by-step player:** one multiplication, addition or comparison per screen, with the current pseudocode line, the SEQSCORE/BACKPTR tables filling up, autoplay and a full-screen mode. Covers Viterbi, forward, backward, sequence probability, brute force and the most-frequent-tag baseline.
 - **Textbook example:** *Flies like a flower* with the counts and probabilities of the chapter's figures, computed in the browser.
 
 | Book section | What runs |
@@ -84,6 +93,15 @@ These are **not accuracy figures**: PERCEPT's labels were produced by Gemini wit
 
 While an algorithm is stepped through, a side panel (a bottom sheet on phones) shows what it keeps in memory and animates each push and pop: symbol and backup stacks of top-down parsing, the RTN return stack, the chart parser's agenda, the shift-reduce stack, the best-first priority queue, and the registers of Viterbi, forward and backward.
 
+<p align="center"><img src="docs/assets/structures.webp" alt="Shift-reduce parsing with its stack and input queue animating" width="100%"></p>
+
+<details>
+<summary><b>Front end</b></summary>
+
+One HTML file with no framework, no build step and no runtime dependency, so the offline copy behaves like the served one: View Transitions between pages, CSS scroll-driven animation where the browser supports it, SVG path drawing, a command palette on the native `<dialog>`, and reduced-motion support.
+
+</details>
+
 ## How it works
 
 <p align="center"><img src="docs/assets/pipeline.svg" alt="Raw text is normalized, tokenized, tagged by one of three models; the textbook lab reads the tags" width="100%"></p>
@@ -106,7 +124,7 @@ Official test split: 24,133 words in 1,455 sentences. The test split is used onl
 
 These scores use the treebank's own tokenization. From raw text the CRF scores 93.59%, mainly because the live tokenizer does not split attached pronouns.
 
-<p align="center"><img src="docs/assets/evaluation.png" alt="Evaluation page with model cards and per-label F1" width="800"></p>
+<p align="center"><img src="docs/assets/evaluation.webp" alt="Evaluation page with model cards and per-label F1" width="800"></p>
 
 ## Quick start
 
@@ -162,6 +180,8 @@ Stop with `Ctrl+C`. The API binds only to `127.0.0.1`:
 - `GET /health`
 - `GET /api/models`
 - `POST /api/tag`
+- `POST /api/compare` (all models on one sentence)
+- `POST /api/codemix` (Persian–English text)
 - `POST /api/classic` (textbook analyses and sentence warnings)
 - `POST /api/chapter7` (full trace of the chapter 7 algorithms)
 
@@ -217,7 +237,7 @@ Current corpus totals: 29,107 sentences and 501,776 words across train/dev/test,
 - The interactive tokenizer is lightweight and may differ from expert corpus segmentation.
 - Normalization is conservative and does not perform morphological segmentation.
 - The imported Transformer weights are local artifacts, ignored by Git, and are not embedded into the standalone HTML.
-- CRF inference currently has no calibrated per-token probability score.
+- Per-token scores are model distributions (CRF marginals, ParsBERT softmax), not guarantees of correctness; the baseline has none.
 - The parsers' grammar and verb lexicon are small and hand written; long sentences may parse only partially.
 - Sentence warnings cover only a few cases and are not a grammar checker.
 
