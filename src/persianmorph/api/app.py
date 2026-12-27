@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import functools
 import importlib.util
 import json
 import time
@@ -11,7 +12,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 
-from persianmorph.classic import book, chart, morphology
+from persianmorph.classic import book, chapter7, chart, morphology
 from persianmorph.classic.hmm import HMMTagger
 from persianmorph.data.conllu import read_conllu, word_sequences
 from persianmorph.models.baseline import MajorityBaseline
@@ -291,6 +292,49 @@ def classic(request: ClassicRequest):
         "morphology": [morphology.analyze_word(word, model.emissions) for word in words],
         "syntax": chart.parse(words, request.tags),
         "book": book.analyze(words, request.tags, load_pcfg()),
+    }
+
+
+class Chapter7Request(BaseModel):
+    text: str = Field(min_length=1, max_length=2000)
+    split_clitics: bool = False
+
+
+def load_chapter7_tables() -> tuple[dict, dict]:
+    """Trigram and context-rule counts from train, counted on first use and cached next to the HMM."""
+    with _cache_lock:
+        if "chapter7" not in _model_cache:
+            train = ROOT / "data" / "raw" / "fa_perdt-ud-train.txt"
+            paths = (MODEL_DIR / "trigram.json", MODEL_DIR / "context_rules.json")
+            if not train.is_file() and not all(path.is_file() for path in paths):
+                raise HTTPException(
+                    status_code=409,
+                    detail={"code": "model_unavailable", "message": "Run scripts/download_data.py first."},
+                )
+            sentences = functools.cache(lambda: list(word_sequences(read_conllu(train))))
+            _model_cache["chapter7"] = (
+                chapter7.cached(paths[0], lambda: chapter7.count_trigrams([tags for _, tags in sentences()])),
+                chapter7.cached(paths[1], lambda: chapter7.count_context_rules(sentences())),
+            )
+        return _model_cache["chapter7"]
+
+
+@app.post("/api/chapter7")
+def chapter7_lab(request: Chapter7Request):
+    """Full trace of every chapter 7 algorithm for one sentence."""
+    tokens = (tokenize_with_clitics if request.split_clitics else tokenize)(request.text)
+    if not tokens or len(tokens) > chapter7.MAX_TOKENS:
+        raise HTTPException(
+            status_code=422,
+            detail={"code": "bad_length", "message": f"Enter between 1 and {chapter7.MAX_TOKENS} tokens."},
+        )
+    model = load_hmm()
+    trigrams, context = load_chapter7_tables()
+    result = chapter7.analyze(model, [token.normalized for token in tokens], trigrams, load_pcfg(), context)
+    return result | {
+        "text": request.text,
+        "split_clitics": request.split_clitics,
+        "surfaces": [token.surface for token in tokens],
     }
 
 

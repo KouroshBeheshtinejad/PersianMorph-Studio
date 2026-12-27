@@ -127,6 +127,20 @@ def build_arena() -> list:
         return []
 
 
+CHAPTER7_SENTENCES = ("ما کتاب‌های خوب را در کتابخانه خواندیم.", "علی کتاب خرید.")
+
+
+def build_chapter7() -> list:
+    """Record full chapter 7 traces so the algorithm lab works for its samples without a server."""
+    try:
+        from persianmorph.api.app import Chapter7Request, chapter7_lab
+
+        return [chapter7_lab(Chapter7Request(text=text)) for text in CHAPTER7_SENTENCES]
+    except Exception as error:  # the page still works with a running server
+        print(f"Offline chapter 7 lab skipped: {error}")
+        return []
+
+
 def validate_payload(payload: dict) -> None:
     if payload.get("schema_version") != 1:
         raise ValueError("Unsupported site-data schema")
@@ -154,6 +168,7 @@ def main() -> int:
     payload["demos"] = build_demos()
     payload["docs"] = build_docs()
     payload["arena"] = build_arena()
+    payload["chapter7"] = build_chapter7()
     payload["calibration"] = read_json(ROOT / "outputs" / "reports" / "crf_calibration.json", None)
     payload["clitics"] = read_json(ROOT / "outputs" / "reports" / "clitic_splitter.json", None)
     font = ROOT / "web" / "vazirmatn.woff2"

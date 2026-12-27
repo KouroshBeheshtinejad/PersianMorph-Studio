@@ -52,6 +52,19 @@ Cinema mode animates every stage of the analysis with the real numbers computed 
 - **Optional clitic splitting:** learned from PerDT train. On raw test text CRF accuracy goes from 93.64% to 95.84%.
 - **Calibration:** CRF expected calibration error on test is 0.0026.
 
+## Algorithm lab (Allen, chapter 7)
+
+Type a sentence of up to 20 tokens and follow every product and sum:
+
+| Book section | What runs |
+|---|---|
+| 7.1, 7.2 | Conditional probability, Bayes' rule, MLE and ELE estimates |
+| 7.3 | Bigram model, Markov chain with editable tags, HMM, Viterbi with back-pointers, interpolated trigram Viterbi |
+| 7.4 | Context-independent lexical probabilities, forward and backward algorithms |
+| 7.5 to 7.7 | PCFG inside probabilities, best-first parsing, a simplified context-dependent variant |
+
+All counts come from the train split. The trigram weights are fixed for teaching and the trigram model has not been evaluated. Rule probabilities are estimated from the project's own parses, not a gold treebank. The full trace can be downloaded as a text file.
+
 ## How it works
 
 <p align="center"><img src="docs/assets/pipeline.svg" alt="Raw text is normalized, tokenized, tagged by one of three models; the textbook lab reads the tags" width="100%"></p>
@@ -131,6 +144,7 @@ Stop with `Ctrl+C`. The API binds only to `127.0.0.1`:
 - `GET /api/models`
 - `POST /api/tag`
 - `POST /api/classic` (textbook analyses and sentence warnings)
+- `POST /api/chapter7` (full trace of the chapter 7 algorithms)
 
 For offline use, open `dist/PersianMorph-Studio.html` directly. Live tagging requires the local server; offline mode does not fabricate predictions.
 

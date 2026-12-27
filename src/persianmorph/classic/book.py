@@ -387,8 +387,11 @@ def estimate_pcfg(sentences, cache: Path | None = None, limit: int = 4000) -> li
     return table
 
 
-def best_first(categories: Sequence[str], table: list[list[float]], limit: int = 3000) -> dict:
-    """Always expand the most probable waiting constituent; stop at the first S covering everything."""
+def best_first(categories: Sequence[str], table: list[list[float]], limit: int = 3000, weight=None) -> dict:
+    """Always expand the most probable waiting constituent; stop at the first S covering everything.
+
+    ``weight(rule, start)`` may replace the fixed rule probability with one that depends on context.
+    """
     agenda: list = []
     done: dict[tuple[str, int, int], float] = {}
     arcs: dict[tuple[int, str], list] = {}
@@ -426,7 +429,7 @@ def best_first(categories: Sequence[str], table: list[list[float]], limit: int =
             break
         for index, (_, rhs) in enumerate(chart.GRAMMAR):
             if rhs[0] == label:
-                extend(index, 1, start, end, prob * table[index][1])
+                extend(index, 1, start, end, prob * (weight(index, start) if weight else table[index][1]))
         for waiting_rule, dot, arc_start, arc_prob in list(arcs.get((start, label), [])):
             extend(waiting_rule, dot + 1, arc_start, end, arc_prob * prob)
     return {"popped": popped, "probability": goal}
