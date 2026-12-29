@@ -342,7 +342,7 @@ details.options .row{margin-top:10px}
 #cm-report a{color:var(--turq)}
 @media(max-width:860px){.home-hero{grid-template-columns:minmax(0,1fr)}}
 /* data-structure dock */
-#ds{position:fixed;left:12px;top:12px;bottom:12px;width:268px;z-index:70;display:flex;flex-direction:column;background:#070e2bf2;border:1px solid var(--line);border-radius:16px;overflow:hidden;animation:dsdock .4s cubic-bezier(.2,.8,.2,1)}
+#ds{position:fixed;left:12px;top:12px;bottom:12px;width:var(--dsw,268px);z-index:70;display:flex;flex-direction:column;background:#070e2bf2;border:1px solid var(--line);border-radius:16px;overflow:hidden;animation:dsdock .4s cubic-bezier(.2,.8,.2,1)}
 #ds[hidden]{display:none}
 @keyframes dsdock{from{transform:translateX(-110%)}}
 #ds>header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--deep)}
@@ -357,7 +357,7 @@ details.options .row{margin-top:10px}
 .ds-body ol{list-style:none;margin:6px 0 0;padding:6px;display:grid;gap:4px;position:relative;border:1px solid var(--line);border-radius:10px;min-height:38px}
 .ds-stack ol{border-top-style:dashed;border-width:2px}
 .ds-queue ol,.ds-heap ol{border-inline-width:0;border-radius:0}
-.ds-body li{border:1px solid var(--line);background:var(--tile);border-radius:8px;padding:2px 8px;font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ds-body li{border:1px solid var(--line);background:var(--tile);border-radius:8px;padding:2px 8px;font-size:12px;overflow-wrap:anywhere}
 .ds-stack li:first-child:not(.ds-empty),.ds-heap li:first-child:not(.ds-empty){border-color:var(--turq)}
 .ds-stack li:first-child:not(.ds-empty)::after{content:"← بالا";float:left;font-size:10px;color:var(--turq)}
 .ds-heap li:first-child:not(.ds-empty)::after{content:"← بعدی";float:left;font-size:10px;color:var(--turq)}
@@ -374,18 +374,18 @@ details.options .row{margin-top:10px}
 .ds-chip{display:inline-block;border-radius:5px;background:var(--c,var(--turq));color:#0b1232;font:800 10px/1.7 var(--font);padding:0 6px;direction:ltr}
 #c7-body tr.at td{background:#35d0c033;box-shadow:inset 0 -2px var(--turq)}
 @media(min-width:1100px){
-  body.has-dock main,body.has-dock #subnav,body.has-dock header .wrap,body.has-dock footer{width:auto;max-width:1280px;margin-left:296px;margin-right:max(16px,calc((100% - 1592px)/2))}
+  body.has-dock main,body.has-dock #subnav,body.has-dock header .wrap,body.has-dock footer{width:auto;max-width:1280px;margin-left:calc(var(--dsw,268px) + 28px);margin-right:max(16px,calc((100% - 1324px - var(--dsw,268px))/2))}
   body.has-dock.ds-shut main,body.has-dock.ds-shut #subnav,body.has-dock.ds-shut header .wrap,body.has-dock.ds-shut footer{width:min(1280px,100% - 32px);margin-inline:auto}
   body.ds-shut #ds{bottom:auto;top:auto;bottom:12px;width:220px}
   body.ds-shut #ds .ds-body{display:none}
-  body.has-dock:not(.ds-shut) #c7-player.large{padding-left:296px}
+  body.has-dock:not(.ds-shut) #c7-player.large{padding-left:calc(var(--dsw,268px) + 28px)}
 }
 @media(max-width:1099px){
-  #ds{top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:34vh}
+  #ds{top:auto;left:8px;right:8px;bottom:8px;width:auto;height:var(--dsh,auto);max-height:var(--dsh,34vh)}
   @keyframes dsdock{from{transform:translateY(110%)}}
   .ds-body{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   body.ds-shut #ds .ds-body{display:none}
-  body.has-dock{padding-bottom:36vh}
+  body.has-dock{padding-bottom:calc(var(--dsh,34vh) + 2vh)}
   body.has-dock.ds-shut{padding-bottom:60px}
   #c7-player.large{padding-bottom:38vh!important}
 }
@@ -493,6 +493,67 @@ button.tok:hover{transform:translateY(-4px)}
 #palette li small{color:var(--mist);white-space:nowrap}
 #palette li[aria-selected=true]{background:#35d0c026;box-shadow:inset 0 0 0 1px #35d0c066}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* ── models page, resize handle, printing ── */
+.bento>button.full{grid-column:1/-1;min-height:0}
+.bento{grid-auto-rows:minmax(120px,auto)}
+.bento>button:not(.full){min-height:200px}
+.why ol{margin:8px 0;padding-inline-start:22px}
+.mp-nav{display:flex;flex-wrap:wrap;gap:8px}
+.mp-nav a{border:1px solid var(--line);border-radius:99px;padding:4px 14px;text-decoration:none;color:var(--paper);font-size:13px}
+.mp-nav a:hover{border-color:var(--turq);color:var(--turq)}
+.mp{line-height:2}
+.mp h3{color:var(--turq);margin:22px 0 6px}
+.mp .mp-eq{overflow-x:auto;background:#0a1336aa;border:1px solid var(--line);border-radius:14px;padding:14px 12px;margin:8px 0;text-align:center;font-size:18px}
+.mp math{direction:ltr}
+.mp .note{border-inline-start:3px solid var(--saffron);padding-inline-start:12px}
+.mp summary{cursor:pointer;padding:6px 0}
+.arch{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:22px 30px;justify-content:center;margin:12px 0}
+.arch li{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--deep);padding:10px 14px;text-align:center;min-width:130px;max-width:200px}
+.arch li b{display:block;color:var(--saffron)}
+.arch li span{font-size:12px;color:var(--mist);line-height:1.7;display:block}
+.arch li+li::before{content:"←";position:absolute;right:-24px;top:50%;translate:0 -50%;color:var(--turq);font-size:18px}
+.chain{width:100%;max-width:560px;display:block;margin:10px auto}
+.chain path{stroke:var(--line);stroke-width:2;fill:none}
+.chain circle{fill:var(--deep);stroke:var(--turq);stroke-width:2}
+.chain .factor{fill:var(--saffron)}.chain .factor.emit{fill:var(--turq)}
+.chain .word{fill:var(--tile);stroke:var(--line)}
+.chain text{fill:var(--paper);text-anchor:middle;font:600 14px var(--font)}
+.chain .small{font-size:12px;fill:var(--mist)}
+.layer{display:grid;justify-items:center;margin:10px 0}
+.layer div{border:1px solid var(--line);border-radius:10px;padding:5px 16px;background:var(--deep);min-width:min(340px,100%);text-align:center;font-size:14px}
+.layer .core{border-color:var(--turq);background:var(--tile)}
+.layer i{width:2px;height:16px;background:var(--turq)}
+.mp-words{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ds-grip{position:absolute;z-index:2;touch-action:none;background:transparent;border:0;padding:0}
+.ds-grip::after{content:"";position:absolute;inset:0;margin:auto;border-radius:9px;background:var(--turq);opacity:.45;transition:opacity .2s}
+.ds-grip:hover::after,.ds-grip:focus-visible::after,.ds-grip.on::after{opacity:1}
+@media(min-width:1100px){.ds-grip{top:0;bottom:0;right:0;width:12px;cursor:ew-resize}.ds-grip::after{width:4px;height:56px}}
+@media(max-width:1099.98px){.ds-grip{left:0;right:0;top:0;height:14px;cursor:ns-resize}.ds-grip::after{width:56px;height:4px}#ds>header{padding-top:16px}}
+body.ds-shut .ds-grip{display:none}
+#printout{display:none}
+@media print{
+  @page{size:A4;margin:13mm 12mm}
+  :root{color-scheme:light}
+  body.printing{background:#fff!important;color:#111!important;padding:0!important}
+  body.printing>*:not(#printout){display:none!important}
+  body.printing #printout{display:block;--paper:#111;--mist:#4a5070;--tile:#fff;--deep:#f4f6fb;--lapis:#fff;--line:#c5c9da;--turq:#08766a;--saffron:#8a5a00;--anar:#b4233c;font-size:11px;line-height:1.8;color:#111}
+  #printout h1{font-size:20px;margin:0 0 4px}#printout h2{font-size:15px;margin:14px 0 6px}#printout h3{font-size:12px;margin:8px 0 4px}
+  #printout table{border-collapse:collapse;width:auto;max-width:100%;margin:4px 0;font-size:10px;break-inside:avoid}
+  #printout th,#printout td{border:1px solid #c5c9da;padding:1px 7px;color:#111!important;background:#fff!important;text-align:center}
+  #printout th{background:#eef0f8!important}
+  #printout td.now,#printout td.won{background:#ffeab5!important;font-weight:800}
+  #printout .scroll{overflow:visible}
+  #printout.wide table{font-size:7.5px}#printout.wide th,#printout.wide td{padding:1px 2px}
+  #printout pre{direction:ltr;text-align:left;background:#f4f6fb;border:1px solid #c5c9da;border-radius:6px;padding:6px 10px;white-space:pre-wrap;font-size:10px}
+  #printout .pstep{break-inside:avoid;border:1px solid #c5c9da;border-radius:8px;padding:4px 10px;margin:5px 0}
+  #printout .pstep header{display:flex;justify-content:space-between;gap:12px;font-weight:800;color:#08766a}
+  #printout .pstep header code{font-weight:400;color:#4a5070;direction:ltr;font-size:9px}
+  #printout .pstep p{margin:0;color:#4a5070}
+  #printout .grids{display:flex;flex-wrap:wrap;gap:14px;break-inside:avoid}
+  #printout button,#printout input,#printout select,#printout .controls{display:none!important}
+  #printout .tok,#printout .tag,#printout .ds-chip{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printout .eq{background:#f4f6fb!important;color:#111!important;border:1px solid #c5c9da}
+}
 </style>
 </head>
 <body>
@@ -518,6 +579,7 @@ button.tok:hover{transform:translateY(-4px)}
   <button data-page="cm">متن آمیخته</button>
   <button data-page="ch7">برچسب‌گذاری آماری (فصل ۷)</button>
   <button data-page="book">دستور و تجزیه (کتاب)</button>
+    <button data-page="models">CRF و ParsBERT</button>
   <button data-page="data">پیکره</button>
   <button data-page="upos">نقش‌های دستوری</button>
   <button data-page="eval">ارزیابی مدل‌ها</button>
@@ -547,12 +609,24 @@ button.tok:hover{transform:translateY(-4px)}
     <button data-go="cm" style="--c:var(--anar)"><b>فارسی و انگلیسی کنار هم</b><span>مدل‌ها با متن آمیخته چه می‌کنند.</span><div class="viz v-words" id="viz-cm" aria-hidden="true"></div></button>
     <button data-go="eval" style="--c:#8fd3ff"><b>ارزیابی و خطاها</b><span>بالاترین دقت اندازه‌گیری‌شده روی ۲۴٬۱۳۳ واژه‌ی test.</span><div class="viz" aria-hidden="true"><span class="v-num" id="viz-best"></span></div></button>
     <button class="half" data-go="book" style="--c:#8ff0a4"><b>دستور و تجزیه</b><span>فصل‌های ۱ تا ۷ کتاب روی جمله‌ی خودتان.</span><div class="viz v-marquee" aria-hidden="true"><div><i>S</i><i>NP</i><i>VP</i><i>PP</i><i>NOM</i><i>OBJ</i><i>COMP</i><i>SBAR</i><i>RA</i><i>VERB</i><i>NOUN</i><i>ADP</i><i>S</i><i>NP</i><i>VP</i><i>PP</i><i>NOM</i><i>OBJ</i><i>COMP</i><i>SBAR</i><i>RA</i><i>VERB</i><i>NOUN</i><i>ADP</i></div></div></button>
+    <button class="full" data-go="models" style="--c:#c3a6ff"><b>CRF و ParsBERT از درون</b><span>معماری، فرمول‌ها و مثال عددی هر دو مدل.</span></button>
     <button class="half" data-go="docs" style="--c:var(--paper)"><b>مستندات</b><span>داده، روش، محدودیت‌ها و قانون‌های دستور زبان.</span><div class="viz v-words" aria-hidden="true"><i style="--i:0">UD</i><i style="--i:1">PerDT</i><i style="--i:2">۱۶ برچسب</i></div></button>
   </div>
 </section>
 
 <section class="page stack" id="page-cm">
-  <div><h1>متن آمیخته‌ی فارسی و انگلیسی</h1><p class="lead">مدل‌ها روی متن رسمی آموزش دیده‌اند. این‌جا می‌بینید با واژه‌های انگلیسی، چه به خط لاتین و چه فارسی، چه می‌کنند.</p></div>
+  <div><h1>متن آمیخته‌ی فارسی و انگلیسی</h1>
+  <div class="box why">
+    <h2>این صفحه چه چیزی را می‌آزماید؟</h2>
+    <p>مدل‌ها با متن رسمی و ویرایش‌شده آموزش دیده‌اند. متن واقعی کاربران چیز دیگری است: «فیچر رو آپدیت کردم»، «فایل PDF رو email کن». این صفحه <b>آزمون فشار</b> است: مدل بیرون از محیط آموزشش چه می‌کند؟</p>
+    <ol>
+      <li><b>ببینید:</b> کدام واژه‌ها خط لاتین دارند و کدام در train دیده نشده‌اند.</li>
+      <li><b>مقایسه کنید:</b> مدل‌ها کجا با هم اختلاف دارند و احتمال کدام برچسب پایین است.</li>
+      <li><b>نتیجه بگیرید:</b> دقت روی متن رسمی، تضمینی برای متن روزمره نیست.</li>
+    </ol>
+    <p class="muted">کاربرد واقعی: تحلیل نظر کاربران فروشگاه‌ها، جست‌وجو و پردازش پیام‌های شبکه‌های اجتماعی، که همه پر از واژه‌ی انگلیسی‌اند.</p>
+  </div>
+<p class="lead">مدل‌ها روی متن رسمی آموزش دیده‌اند. این‌جا می‌بینید با واژه‌های انگلیسی، چه به خط لاتین و چه فارسی، چه می‌کنند.</p></div>
   <div class="composer stack">
     <textarea id="cm-text" lang="fa" maxlength="2000" aria-label="جمله‌ی آمیخته"></textarea>
     <div class="row"><button class="btn go" id="cm-run">برچسب بزن</button><div class="row" id="cm-samples"></div></div>
@@ -600,6 +674,29 @@ button.tok:hover{transform:translateY(-4px)}
   </div>
 </section>
 
+<!-- models-page:start -->
+<section class="page stack" id="page-models">
+<h1>CRF و ParsBERT</h1>
+<p class="muted">دو مدل اصلی پروژه: ایده، معماری، فرمول و مثال.</p>
+<nav class="mp-nav"><a href="#mp-crf" data-mp="crf">CRF</a><a href="#mp-crf-math" data-mp="crf-math">فرمول‌های CRF</a><a href="#mp-crf-live" data-mp="crf-live">مثال CRF</a><a href="#mp-bert" data-mp="bert">ParsBERT</a><a href="#mp-bert-math" data-mp="bert-math">فرمول‌های ParsBERT</a><a href="#mp-bert-toy" data-mp="bert-toy">مثال ParsBERT</a><a href="#mp-compare" data-mp="compare">مقایسه</a></nav>
+<article class="box mp" id="mp-crf"><h2>CRF: ایده در سه جمله</h2>
+<p><bdi>Conditional Random Field</bdi> زنجیره‌ای به <b>کل دنباله‌ی برچسب</b> یک امتیاز می‌دهد. امتیاز از دو چیز ساخته می‌شود: سرنخ‌های هر واژه (emission) و سازگاری برچسب‌های کنار هم (transition). سپس دنباله‌ای را انتخاب می‌کند که امتیازش از همه بیشتر است.</p>
+<p>CRF <b>تفکیکی</b> است: مستقیم احتمال برچسب‌ها به شرط جمله را مدل می‌کند و لازم نیست بگوید واژه‌ها چطور تولید شده‌اند. پس می‌تواند از سرنخ‌های هم‌پوشان، مثل پسوند و واژه‌ی بعدی، با هم استفاده کند.</p><svg class="chain" viewBox="0 0 520 190" role="img" aria-label="گراف CRF زنجیره‌ای" direction="ltr"><path d="M94,50H172"/><rect class="factor" x="126" y="43" width="14" height="14"/><text class="small" x="133" y="33">T</text><path d="M70,74V134"/><rect class="factor emit" x="63" y="97" width="14" height="14"/><text class="small" x="88" y="109">E</text><circle cx="70" cy="50" r="24"/><text x="70" y="55">y₁</text><rect class="word" x="20" y="134" width="100" height="34" rx="10"/><text x="70" y="156">x₁ = او</text><path d="M220,50H298"/><rect class="factor" x="252" y="43" width="14" height="14"/><text class="small" x="259" y="33">T</text><path d="M196,74V134"/><rect class="factor emit" x="189" y="97" width="14" height="14"/><text class="small" x="214" y="109">E</text><circle cx="196" cy="50" r="24"/><text x="196" y="55">y₂</text><rect class="word" x="146" y="134" width="100" height="34" rx="10"/><text x="196" y="156">x₂ = کتاب</text><path d="M346,50H424"/><rect class="factor" x="378" y="43" width="14" height="14"/><text class="small" x="385" y="33">T</text><path d="M322,74V134"/><rect class="factor emit" x="315" y="97" width="14" height="14"/><text class="small" x="340" y="109">E</text><circle cx="322" cy="50" r="24"/><text x="322" y="55">y₃</text><rect class="word" x="272" y="134" width="100" height="34" rx="10"/><text x="322" y="156">x₃ = را</text><path d="M448,74V134"/><rect class="factor emit" x="441" y="97" width="14" height="14"/><text class="small" x="466" y="109">E</text><circle cx="448" cy="50" r="24"/><text x="448" y="55">y₄</text><rect class="word" x="398" y="134" width="100" height="34" rx="10"/><text x="448" y="156">x₄ = خرید</text></svg>
+<p class="muted">دایره‌ها برچسب‌های پنهان‌اند. مربع‌ها «عامل» هستند: T دو برچسب مجاور را و E برچسب را با ویژگی‌های واژه می‌سنجد.</p></article><article class="box mp" id="mp-crf-arch"><h2>CRF: معماری در این پروژه</h2><ol class="arch"><li><b>جمله</b><span>توکن‌ها، با حفظ نیم‌فاصله</span></li><li><b>ویژگی‌ها</b><span>برای هر واژه، حدود ۱۵ سرنخ</span></li><li><b>وزن‌ها θ</b><span>امتیاز هر برچسب = جمع وزن سرنخ‌ها</span></li><li><b>گذارها T</b><span>ماتریس ۱۶×۱۶</span></li><li><b>Viterbi</b><span>بهترین دنباله</span></li><li><b>برچسب‌ها</b><span>یک برچسب برای هر واژه</span></li></ol><h3>ویژگی‌های هر واژه</h3><div class="scroll"><table><thead><tr><th>گروه</th><th>نام در کد</th><th>چه کمکی می‌کند</th></tr></thead><tbody><tr><td>خود واژه</td><td><bdi>word.lower, word.length, word.isdigit</bdi></td><td>واژه‌های پرتکرار و عددها</td></tr><tr><td>پیشوند و پسوند</td><td><bdi>prefix.1–3, suffix.1–3</bdi></td><td>«می‌» نشانه‌ی فعل و «ها» نشانه‌ی اسم است</td></tr><tr><td>همسایه‌ها</td><td><bdi>-1:word, +1:word</bdi></td><td>پیش از «را» معمولاً مفعول می‌آید</td></tr><tr><td>جای واژه</td><td><bdi>position.start, position.end, BOS, EOS</bdi></td><td>فعل فارسی معمولاً آخر جمله است</td></tr><tr><td>سوگیری</td><td><bdi>bias</bdi></td><td>فراوانی کلی هر برچسب</td></tr></tbody></table></div></article><article class="box mp" id="mp-crf-math"><h2>CRF: فرمول‌ها</h2><h3>۱. امتیاز یک دنباله‌ی برچسب</h3><div class="mp-eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>s</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><msub><mi>E</mi><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>t</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><munderover><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>2</mn></mrow><mrow><mi>n</mi></mrow></munderover><mi>T</mi><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>t</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>E</mi><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mrow><mi>k</mi></mrow></munder><msub><mi>&#x003B8;</mi><mrow><mi>k</mi><mo>&#x0002C;</mo><mi>y</mi></mrow></msub><mspace width="0.167em" /><msub><mi>f</mi><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div><p><bdi dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>k</mi></msub></mrow></math></bdi> سرنخ شماره‌ی k است (مثلاً «پسوندِ ید») و <bdi dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B8;</mi><mrow><mi>k</mi><mo>&#x0002C;</mo><mi>y</mi></mrow></msub></mrow></math></bdi> وزنی که مدل برای برچسب y یاد گرفته.</p><h3>۲. تبدیل امتیاز به احتمال</h3><div class="mp-eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x02223;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>exp</mi><mspace width="0.167em" /><mi>s</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>Z</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mi>Z</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mrow><msup><mi>y</mi><mi>&#x02032;</mi></msup></mrow></munder><mi>exp</mi><mspace width="0.167em" /><mi>s</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><msup><mi>y</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00029;</mo></mrow></math></div><p><bdi dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Z</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></bdi> جمع روی <b>همه‌ی</b> دنباله‌هاست: با ۱۶ برچسب و ۱۰ واژه، <bdi dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>16</mn><mrow><mn>10</mn></mrow></msup></mrow></math></bdi> دنباله. آن را با الگوریتم پیشرو و بدون شمردن تک‌تک دنباله‌ها حساب می‌کنند.</p><h3>۳. پیشرو، پسرو و احتمال هر واژه</h3><div class="mp-eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B1;</mi><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mrow><mi>i</mi></mrow></munder><msub><mi>&#x003B1;</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>exp</mi><mo minsize="1.2em" maxsize="1.2em">(</mo><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msub><mi>E</mi><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo><mo minsize="1.2em" maxsize="1.2em">)</mo><mo>&#x0002C;</mo><mspace width="2em" /><mi>Z</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>j</mi></munder><msub><mi>&#x003B1;</mi><mi>n</mi></msub><mo stretchy="false">&#x00028;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div><div class="mp-eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B2;</mi><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mrow><mi>j</mi></mrow></munder><mi>exp</mi><mo minsize="1.2em" maxsize="1.2em">(</mo><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msub><mi>E</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo><mo minsize="1.2em" maxsize="1.2em">)</mo><mspace width="0.167em" /><msub><mi>&#x003B2;</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>&#x003B2;</mi><mi>n</mi></msub><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn></mrow></math></div><div class="mp-eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>j</mi><mo>&#x02223;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>&#x003B1;</mi><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><msub><mi>&#x003B2;</mi><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>Z</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div><h3>۴. رمزگشایی با Viterbi</h3><div class="mp-eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B4;</mi><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>max</mo><mi>i</mi></msub><mo minsize="1.2em" maxsize="1.2em">[</mo><msub><mi>&#x003B4;</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo><mo minsize="1.2em" maxsize="1.2em">]</mo><mo>&#x0002B;</mo><msub><mi>E</mi><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>&#x003B4;</mi><mn>1</mn></msub><mo stretchy="false">&#x00028;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>E</mi><mn>1</mn></msub><mo stretchy="false">&#x00028;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div><div class="mp-eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003C8;</mi><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi></mrow><mi>i</mi></msub><mo minsize="1.2em" maxsize="1.2em">[</mo><msub><mi>&#x003B4;</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo><mo minsize="1.2em" maxsize="1.2em">]</mo></mrow></math></div><p>در پایان از <bdi dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi></mrow><mi>j</mi></msub><msub><mi>&#x003B4;</mi><mi>n</mi></msub><mo stretchy="false">&#x00028;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo></mrow></math></bdi> شروع می‌کنیم و با <bdi dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C8;</mi></mrow></math></bdi> به عقب برمی‌گردیم. هزینه <bdi dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><msup><mi>L</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math></bdi> است.</p></article><article class="box mp" id="mp-crf-live"><h2>CRF: یک مثال با عددهای واقعی</h2>
+<p>جمله‌ای را که آخرین بار تحلیل کرده‌اید (اگر با CRF بوده) یا یک جمله‌ی ضبط‌شده را می‌بینید. روی هر واژه بزنید تا حسابش باز شود. همه‌ی عددها خروجی خود مدل‌اند.</p>
+<div id="mp-crf-demo"></div></article><article class="box mp" id="mp-crf-train"><h2>CRF: آموزش</h2><p>وزن‌ها طوری انتخاب می‌شوند که دنباله‌ی درستِ جمله‌های train محتمل شود. دو جریمه جلوی بزرگ‌شدن وزن‌ها را می‌گیرند:</p><div class="mp-eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x1D4A5;</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003B8;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><munderover><mo>&#x02211;</mo><mrow><mi>m</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>M</mi></mrow></munderover><mi>log</mi><msub><mi>P</mi><mi>&#x003B8;</mi></msub><mo minsize="1.2em" maxsize="1.2em">(</mo><msup><mi>y</mi><mrow><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo></mrow></msup><mo>&#x02223;</mo><msup><mi>x</mi><mrow><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo></mrow></msup><mo minsize="1.2em" maxsize="1.2em">)</mo><mo>&#x0002B;</mo><msub><mi>c</mi><mn>1</mn></msub><mo>&#x02016;</mo><mi>&#x003B8;</mi><msub><mo>&#x02016;</mo><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>c</mi><mn>2</mn></msub><mo>&#x02016;</mo><mi>&#x003B8;</mi><msubsup><mo>&#x02016;</mo><mn>2</mn><mn>2</mn></msubsup></mrow></math></div><p>گرادیان معنای ساده‌ای دارد: تعدادی که مدل <b>انتظار دارد</b> یک سرنخ را ببیند منهای تعدادی که در داده <b>دیده شده</b>.</p><div class="mp-eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mo>&#x02202;</mo><mspace width="0.167em" /><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mi>log</mi><mi>P</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mo>&#x02202;</mo><msub><mi>&#x003B8;</mi><mi>k</mi></msub></mrow></mfrac><mo>&#x0003D;</mo><msub><mi>&#x1D53C;</mi><mrow><mi>y</mi><mi>&#x0007E;</mi><msub><mi>P</mi><mi>&#x003B8;</mi></msub></mrow></msub><mo minsize="1.2em" maxsize="1.2em">[</mo><msub><mi>F</mi><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo minsize="1.2em" maxsize="1.2em">]</mo><mo>&#x02212;</mo><msub><mi>F</mi><mi>k</mi></msub><mo minsize="1.2em" maxsize="1.2em">(</mo><mi>x</mi><mo>&#x0002C;</mo><msup><mi>y</mi><mrow><mtext>gold</mtext></mrow></msup><mo minsize="1.2em" maxsize="1.2em">)</mo><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>F</mi><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>t</mi></munder><msub><mi>f</mi><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>t</mi><mo>&#x0002C;</mo><msub><mi>y</mi><mi>t</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div><div class="scroll"><table><thead><tr><th>تنظیم</th><th>مقدار</th></tr></thead><tbody><tr><td>بهینه‌ساز</td><td><bdi>L-BFGS</bdi></td></tr><tr><td><bdi>c1, c2</bdi></td><td>۰٫۱ و ۰٫۱</td></tr><tr><td>تعداد تکرار</td><td>۵۰</td></tr><tr><td>داده‌ی آموزش</td><td>۲۶٬۱۹۶ جمله، ۴۵۲٬۴۹۶ واژه</td></tr><tr><td>زمان آموزش ثبت‌شده</td><td>حدود ۱۴۱ ثانیه روی CPU</td></tr><tr><td>برچسب‌ها</td><td>۱۶ برچسب UPOS</td></tr></tbody></table></div></article><article class="box mp" id="mp-bert"><h2>ParsBERT: ایده در سه جمله</h2>
+<p><bdi>ParsBERT</bdi> یک شبکه‌ی <bdi>Transformer</bdi> از خانواده‌ی BERT است که پیش‌تر روی حجم زیادی متن فارسی آموزش دیده است. برای هر واژه برداری می‌سازد که به <b>کل جمله</b> وابسته است. ما روی آن یک لایه‌ی دسته‌بندی ۱۶تایی گذاشتیم و کل شبکه را روی PerDT تنظیم دقیق (fine-tune) کردیم.</p>
+<p>فرق اصلی با CRF: سرنخ‌ها را کسی دستی تعریف نمی‌کند؛ شبکه خودش آن‌ها را یاد می‌گیرد. مدل پایه <bdi>HooshvareLab/bert-fa-base-uncased</bdi> است.</p></article><article class="box mp" id="mp-bert-arch"><h2>ParsBERT: معماری</h2><ol class="arch"><li><b>واژه‌ها</b><span>همان توکن‌های پروژه</span></li><li><b>WordPiece</b><span>زیرواژه‌ها و [CLS]، [SEP]</span></li><li><b>Embedding</b><span>واژه + جایگاه + بخش، ۷۶۸ بعد</span></li><li><b>۱۲ لایه‌ی Encoder</b><span>توجه و شبکه‌ی پیش‌خور</span></li><li><b>لایه‌ی خطی</b><span>۷۶۸ ← ۱۶</span></li><li><b>Softmax</b><span>برچسب از زیرواژه‌ی اول</span></li></ol><h3>داخل یک لایه‌ی Encoder</h3>
+<div class="layer" dir="ltr"><div>H (ورودی لایه)</div><i></i><div class="core">Multi-Head Self-Attention · 12 heads × 64</div><i></i><div>Add &amp; LayerNorm</div><i></i><div class="core">Feed-Forward · 768 → 3072 → 768, GELU</div><i></i><div>Add &amp; LayerNorm</div><i></i><div>H′ (خروجی لایه)</div></div><div class="scroll"><table><thead><tr><th>مشخصه</th><th>مقدار</th></tr></thead><tbody><tr><td>لایه</td><td>۱۲</td></tr><tr><td>اندازه‌ی بردار</td><td>۷۶۸</td></tr><tr><td>سرهای توجه</td><td>۱۲</td></tr><tr><td>لایه‌ی میانی</td><td>۳۰۷۲</td></tr><tr><td>اندازه‌ی واژگان</td><td>حدود ۱۰۰ هزار زیرواژه</td></tr><tr><td>تعداد پارامتر</td><td>حدود ۱۶۲ میلیون</td></tr><tr><td>بیشینه‌ی طول</td><td>۲۵۶ زیرواژه</td></tr></tbody></table></div></article><article class="box mp" id="mp-bert-math"><h2>ParsBERT: فرمول‌ها</h2><h3>۱. بردار ورودی</h3><div class="mp-eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>h</mi><mi>i</mi><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">y</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi></mrow><mo minsize="1.2em" maxsize="1.2em">(</mo><msub><mi>e</mi><mrow><mtext>token</mtext></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msub><mi>e</mi><mrow><mtext>position</mtext></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msub><mi>e</mi><mrow><mtext>segment</mtext></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo><mo minsize="1.2em" maxsize="1.2em">)</mo></mrow></math></div><h3>۲. توجه به خود (Self-Attention)</h3><div class="mp-eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>Q</mi><mo>&#x0003D;</mo><mi>H</mi><msup><mi>W</mi><mrow><mi>Q</mi></mrow></msup><mo>&#x0002C;</mo><mspace width="2em" /><mi>K</mi><mo>&#x0003D;</mo><mi>H</mi><msup><mi>W</mi><mrow><mi>K</mi></mrow></msup><mo>&#x0002C;</mo><mspace width="2em" /><mi>V</mi><mo>&#x0003D;</mo><mi>H</mi><msup><mi>W</mi><mrow><mi>V</mi></mrow></msup></mrow></math></div><div class="mp-eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>Q</mi><mo>&#x0002C;</mo><mi>K</mi><mo>&#x0002C;</mo><mi>V</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi></mrow><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>Q</mi><msup><mi>K</mi><mrow><mo>&#x022A4;</mo></mrow></msup></mrow><mrow><msqrt><mrow><msub><mi>d</mi><mi>k</mi></msub></mrow></msqrt></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mi>V</mi><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>d</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mn>64</mn></mrow></math></div><p>هر زیرواژه با Query خودش می‌پرسد «به کدام‌ها نگاه کنم؟»، با Keyها مقایسه می‌کند و میانگین وزن‌دار Valueها را می‌گیرد.</p><h3>۳. چند سر و بقیه‌ی لایه</h3><div class="mp-eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">A</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>H</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mtext>head</mtext><mn>1</mn></msub><mo>&#x0002C;</mo><mo>&#x02026;</mo><mo>&#x0002C;</mo><msub><mtext>head</mtext><mrow><mn>12</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><msup><mi>W</mi><mrow><mi>O</mi></mrow></msup></mrow></math></div><div class="mp-eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>Z</mi><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">y</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi></mrow><mo minsize="1.2em" maxsize="1.2em">(</mo><mi>H</mi><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">A</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>H</mi><mo stretchy="false">&#x00029;</mo><mo minsize="1.2em" maxsize="1.2em">)</mo><mo>&#x0002C;</mo><mspace width="2em" /><msup><mi>H</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">y</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi></mrow><mo minsize="1.2em" maxsize="1.2em">(</mo><mi>Z</mi><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>Z</mi><mo stretchy="false">&#x00029;</mo><mo minsize="1.2em" maxsize="1.2em">)</mo></mrow></math></div><div class="mp-eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>W</mi><mn>2</mn></msub><mspace width="0.167em" /><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">U</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>W</mi><mn>1</mn></msub><mi>z</mi><mo>&#x0002B;</mo><msub><mi>b</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msub><mi>b</mi><mn>2</mn></msub></mrow></math></div><h3>۴. برچسب هر واژه</h3><div class="mp-eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>z</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>W</mi><mi>c</mi></msub><mspace width="0.167em" /><msubsup><mi>h</mi><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>12</mn><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo>&#x0002B;</mo><msub><mi>b</mi><mi>c</mi></msub><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>p</mi><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>e</mi><mrow><msub><mi>z</mi><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></msup></mrow><mrow><msubsup><mo>&#x02211;</mo><mrow><msup><mi>y</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mn>16</mn></mrow></msubsup><msup><mi>e</mi><mrow><msub><mi>z</mi><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><msup><mi>y</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00029;</mo></mrow></msup></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi></mrow><mi>y</mi></msub><msub><mi>p</mi><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div><p><bdi dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></bdi> جای <b>اولین زیرواژه</b>ی واژه‌ی t است. <bdi dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>W</mi><mi>c</mi></msub></mrow></math></bdi> ماتریس ۱۶×۷۶۸ است.</p></article><article class="box mp" id="mp-bert-toy"><h2>ParsBERT: دو مثال عددی کوچک</h2>
+<p class="note">عددهای این دو مثال <b>ساختگی و کوچک</b>‌اند تا بشود حساب را با دست دنبال کرد. خروجی مدل نیستند.</p>
+<h3>توجه با بردارهای دوبعدی</h3>
+<p>یک Query و سه زیرواژه داریم:</p><div class="mp-eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>q</mi><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">]</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>k</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">]</mo><mo>&#x0002C;</mo><mspace width="0.278em" /><msub><mi>k</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo><mo>&#x0002C;</mo><mspace width="0.278em" /><msub><mi>k</mi><mn>3</mn></msub><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>v</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mn>2</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">]</mo><mo>&#x0002C;</mo><mspace width="0.278em" /><msub><mi>v</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">]</mo><mo>&#x0002C;</mo><mspace width="0.278em" /><msub><mi>v</mi><mn>3</mn></msub><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></div><p>ضرب داخلی و تقسیم بر ریشه‌ی ۲:</p><div class="mp-eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mo stretchy="false">[</mo><mspace width="0.167em" /><mi>q</mi><mspace width="negativethinmathspace" /><mo>&#x000B7;</mo><mspace width="negativethinmathspace" /><msub><mi>k</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mspace width="0.278em" /><mi>q</mi><mspace width="negativethinmathspace" /><mo>&#x000B7;</mo><mspace width="negativethinmathspace" /><msub><mi>k</mi><mn>2</mn></msub><mo>&#x0002C;</mo><mspace width="0.278em" /><mi>q</mi><mspace width="negativethinmathspace" /><mo>&#x000B7;</mo><mspace width="negativethinmathspace" /><msub><mi>k</mi><mn>3</mn></msub><mspace width="0.167em" /><mo stretchy="false">]</mo></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mn>0.707</mn><mo>&#x0002C;</mo><mspace width="0.278em" /><mn>0</mn><mo>&#x0002C;</mo><mspace width="0.278em" /><mn>0.707</mn><mo stretchy="false">]</mo></mrow></math></div><p>softmax:</p><div class="mp-eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mo stretchy="false">[</mo><msup><mi>e</mi><mrow><mn>0.707</mn></mrow></msup><mo>&#x0002C;</mo><mspace width="0.167em" /><msup><mi>e</mi><mrow><mn>0</mn></mrow></msup><mo>&#x0002C;</mo><mspace width="0.167em" /><msup><mi>e</mi><mrow><mn>0.707</mn></mrow></msup><mo stretchy="false">]</mo></mrow><mrow><mn>2.028</mn><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002B;</mo><mn>2.028</mn></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">[</mo><mn>2.028</mn><mo>&#x0002C;</mo><mspace width="0.278em" /><mn>1</mn><mo>&#x0002C;</mo><mspace width="0.278em" /><mn>2.028</mn><mo stretchy="false">]</mo></mrow><mrow><mn>5.056</mn></mrow></mfrac><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mn>0.401</mn><mo>&#x0002C;</mo><mspace width="0.278em" /><mn>0.198</mn><mo>&#x0002C;</mo><mspace width="0.278em" /><mn>0.401</mn><mo stretchy="false">]</mo></mrow></math></div><p>خروجی، میانگین وزن‌دار Valueها:</p><div class="mp-eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>0.401</mn><mspace width="0.167em" /><mo stretchy="false">[</mo><mn>2</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">]</mo><mo>&#x0002B;</mo><mn>0.198</mn><mspace width="0.167em" /><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">]</mo><mo>&#x0002B;</mo><mn>0.401</mn><mspace width="0.167em" /><mo stretchy="false">[</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mn>1.203</mn><mo>&#x0002C;</mo><mspace width="0.278em" /><mn>0.797</mn><mo stretchy="false">]</mo></mrow></math></div><h3>از امتیاز تا احتمال و خطا</h3><p>فرض کنید امتیاز سه برچسب NOUN، VERB و ADJ برای «خرید» این باشد:</p><div class="mp-eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>z</mi><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mn>1.2</mn><mo>&#x0002C;</mo><mspace width="0.278em" /><mn>3.1</mn><mo>&#x0002C;</mo><mspace width="0.278em" /><mn>0.2</mn><mo stretchy="false">]</mo><mspace width="0.278em" /><mo>&#x021D2;</mo><mspace width="0.278em" /><msup><mi>e</mi><mrow><mi>z</mi></mrow></msup><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mn>3.320</mn><mo>&#x0002C;</mo><mspace width="0.278em" /><mn>22.198</mn><mo>&#x0002C;</mo><mspace width="0.278em" /><mn>1.221</mn><mo stretchy="false">]</mo><mo>&#x0002C;</mo><mspace width="1em" /><mstyle displaystyle="false" scriptlevel="0"><mo>&#x02211;</mo><mo>&#x0003D;</mo><mn>26.739</mn></mstyle></mrow></math></div><div class="mp-eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>p</mi><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mn>0.124</mn><mo>&#x0002C;</mo><mspace width="0.278em" /><mn>0.830</mn><mo>&#x0002C;</mo><mspace width="0.278em" /><mn>0.046</mn><mo stretchy="false">]</mo><mo>&#x0002C;</mo><mspace width="2em" /><mtext>loss</mtext><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>ln</mi><mi>p</mi><mo stretchy="false">&#x00028;</mo><mtext>VERB</mtext><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>ln</mi><mn>0.830</mn><mo>&#x0003D;</mo><mn>0.186</mn></mrow></math></div><p>اگر مدل به برچسب درست احتمال نزدیک ۱ بدهد، خطا نزدیک صفر است.</p></article><article class="box mp" id="mp-bert-live"><h2>ParsBERT: روی جمله‌ی شما</h2><div id="mp-bert-demo"></div></article><article class="box mp" id="mp-bert-train"><h2>ParsBERT: تنظیم دقیق</h2><p>تابع خطا میانگین آنتروپی متقاطع روی زیرواژه‌های اول است. بقیه‌ی زیرواژه‌ها برچسب <bdi>-100</bdi> دارند و حساب نمی‌شوند.</p><div class="mp-eq" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x02112;</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mo stretchy="false">&#x0007C;</mo><mi>S</mi><mo stretchy="false">&#x0007C;</mo></mrow></mfrac><munder><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x02208;</mo><mi>S</mi></mrow></munder><mi>log</mi><msub><mi>p</mi><mi>t</mi></msub><mo minsize="1.2em" maxsize="1.2em">(</mo><msubsup><mi>y</mi><mi>t</mi><mrow><mtext>gold</mtext></mrow></msubsup><mo minsize="1.2em" maxsize="1.2em">)</mo></mrow></math></div><div class="scroll"><table><thead><tr><th>تنظیم</th><th>مقدار</th></tr></thead><tbody><tr><td>بهینه‌ساز</td><td><bdi>AdamW</bdi>، weight decay برابر ۰٫۰۱</td></tr><tr><td>نرخ یادگیری</td><td><bdi>2×10⁻⁵</bdi></td></tr><tr><td>دور آموزش</td><td>۳</td></tr><tr><td>برش گرادیان</td><td>۱٫۰</td></tr><tr><td>سخت‌افزار</td><td>Tesla T4 در Colab</td></tr><tr><td>زمان آموزش</td><td>۲٬۰۵۸ ثانیه (حدود ۳۴ دقیقه)</td></tr><tr><td>بهترین Macro-F1 روی dev</td><td>۰٫۸۹۷۷</td></tr></tbody></table></div></article><article class="box mp" id="mp-compare"><h2>CRF در برابر ParsBERT</h2><div class="scroll"><table><thead><tr><th></th><th>CRF</th><th>ParsBERT</th></tr></thead><tbody><tr><td>سرنخ‌ها</td><td>دستی و قابل خواندن</td><td>یادگرفته‌شده</td></tr><tr><td>دامنه‌ی نگاه هر واژه</td><td>یک واژه قبل و بعد، به‌علاوه‌ی گذار برچسب</td><td>کل جمله</td></tr><tr><td>وابستگی برچسب‌ها</td><td>صریح، با ماتریس T و Viterbi</td><td>ضمنی؛ هر واژه جدا انتخاب می‌شود</td></tr><tr><td>سخت‌افزار</td><td>CPU معمولی</td><td>حافظه و پردازش بیشتر</td></tr><tr><td>توضیح‌پذیری</td><td>زیاد: وزن هر سرنخ دیده می‌شود</td><td>کم</td></tr><tr><td>Accuracy روی test</td><td>۹۶٫۰۲٪</td><td><b>۹۷٫۷۵٪</b></td></tr><tr><td>Macro-F1</td><td>۸۹٫۰۱٪</td><td><b>۹۰٫۶۵٪</b></td></tr><tr><td>جمله‌ی کاملاً درست</td><td>۵۸٫۷۶٪</td><td><b>۷۳٫۸۱٪</b></td></tr></tbody></table></div><h3>پرسش‌های رایج</h3>
+<details><summary>چرا روی ParsBERT لایه‌ی CRF نگذاشتید؟</summary><p>ممکن است کمک کند، ولی در این پروژه آموزش داده و اندازه‌گیری نشده است.</p></details>
+<details><summary>چرا CRF با وجود دقت کمتر مانده؟</summary><p>سبک و سریع است و دلیل هر تصمیمش را می‌شود نشان داد.</p></details>
+<details><summary>احتمال‌ها قابل اعتمادند؟</summary><p>برای CRF روی test خطای کالیبراسیون ۰٫۰۰۲۶ اندازه گرفته شده. برای ParsBERT اندازه‌گیری نشده، پس softmax آن را درصدِ درستی نخوانید.</p></details>
+<details><summary>فرق CRF با HMM چیست؟</summary><p>HMM مولد است و احتمال واژه و برچسب با هم را مدل می‌کند. CRF تفکیکی است و مستقیم احتمال برچسب به شرط جمله را می‌دهد؛ برای همین هر تعداد سرنخ هم‌پوشان می‌پذیرد.</p></details></article>
+</section>
+<!-- models-page:end -->
 <section class="page stack" id="page-book">
   <div><h1>آزمایشگاه کتاب</h1><p class="lead">مباحث فصل‌های ۱ تا ۷ کتاب Natural Language Understanding (James Allen) روی جمله‌ی خودتان. دستورهای زبان کوچک و دست‌نویس‌اند.</p></div>
   <div id="chapters"></div>
@@ -639,7 +736,7 @@ button.tok:hover{transform:translateY(-4px)}
     <div class="stack">
       <div class="flow c7-words" id="c7-words"></div>
       <div class="box stack" id="c7-body"></div>
-      <div class="row" style="justify-content:space-between"><button class="btn" id="c7-prev">الگوریتم قبل</button><button class="btn" id="c7-download">دانلود همه‌ی محاسبات</button><button class="btn" id="c7-next">الگوریتم بعد</button></div>
+      <div class="row" style="justify-content:space-between"><button class="btn" id="c7-prev">الگوریتم قبل</button><button class="btn" id="c7-download">دریافت PDF محاسبات</button><button class="btn" id="c7-next">الگوریتم بعد</button></div>
     </div>
   </div>
 </section>
@@ -812,7 +909,7 @@ const dsTag = (label, extra = "") => `<bdi class="ds-chip" style="--c:${nodeColo
 const dsInput = (words, from) => ({id: "input", name: "ورودی باقی‌مانده", kind: "queue", empty: "همه‌ی ورودی خوانده شد", size: words.length - from,
   items: words.slice(from, from + 6).map((w, i) => dsItem(from + i, `<bdi>${esc(w)}</bdi>`, i === 0))});
 function dsBest(popped, k, words) {
-  const piece = (label, start, end, p) => `${dsTag(label)} <span class="n">${p.toExponential(1)}</span> <bdi>${esc(words.slice(start, end).join(" ").slice(0, 22))}</bdi>`;
+  const piece = (label, start, end, p) => `${dsTag(label)} <span class="n">${p.toExponential(1)}</span> <bdi>${esc(words.slice(start, end).join(" "))}</bdi>`;
   const x = popped[k];
   return {title: "Best-first", note: "محتمل‌ترین سازه اول برداشته می‌شود", panels: [
     {id: "now", name: "برداشته شد", kind: "cells", items: [dsItem(`${x.label}-${x.start}-${x.end}`, piece(x.label, x.start, x.end, x.prob), true)]},
@@ -822,7 +919,7 @@ function dsBest(popped, k, words) {
 function dsChart(chart, k, words) {
   const e = chart.events[k], done = [], arcs = [];
   chart.events.slice(0, k + 1).forEach(x => { if (x.type === "constituent") done.push(x.id); else arcs.push(x); });
-  const piece = id => { const c = chart.constituents[id]; return dsTag(c.label, ` <span class="n">${c.start}–${c.end}</span> <bdi>${esc(words.slice(c.start, c.end).join(" ").slice(0, 26))}</bdi>`); };
+  const piece = id => { const c = chart.constituents[id]; return dsTag(c.label, ` <span class="n">${c.start}–${c.end}</span> <bdi>${esc(words.slice(c.start, c.end).join(" "))}</bdi>`); };
   return {title: "Chart Parser", note: "agenda، chart و کمان‌های فعال", panels: [
     {id: "now", name: "در حال پردازش", kind: "cells", items: e.type === "constituent" ? [dsItem(e.id, piece(e.id), true)] : [], empty: "کمان تازه‌ای ساخته شد"},
     {id: "agenda", name: "Agenda", kind: "stack", hint: "سازه‌های کاملی که هنوز وارد chart نشده‌اند", items: (e.agenda || []).map(id => dsItem(id, piece(id)))},
@@ -2265,24 +2362,6 @@ function trellisSvg() {
   });
   return out + "</svg>";
 }
-function c7Text() {
-  const d = c7.data, V = d.viterbi, F = d.forward_backward, out = [`sentence: ${d.words.join(" ")}`, ""];
-  const e = v => v.toExponential(6);
-  out.push("== lexical probabilities P(word | tag) ==");
-  d.words.forEach((word, t) => d.tags.forEach((tag, i) => out.push(`P(${word} | ${tag}) = ${e(d.lexical[t][i])}`)));
-  out.push("", "== Viterbi ==");
-  d.words.forEach((word, t) => d.tags.forEach((tag, i) => {
-    if (!t) return out.push(`SEQSCORE(${tag},1) = ${e(d.start[i])} * ${e(d.lexical[0][i])} = ${e(V.score[0][i])}`);
-    d.tags.forEach((prev, j) => out.push(`  t=${t + 1} ${tag} <- ${prev}: ${e(V.score[t - 1][j])} * ${e(d.transitions[j][i])} = ${e(V.score[t - 1][j] * d.transitions[j][i])}`));
-    out.push(`SEQSCORE(${tag},${t + 1}) = max * ${e(d.lexical[t][i])} = ${e(V.score[t][i])}  BACKPTR=${d.tags[V.back[t][i]]}`);
-  }));
-  out.push(`best sequence: ${d.predicted.join(" ")}  p=${e(V.probability)}`, "", "== Forward and backward ==");
-  d.words.forEach((word, t) => d.tags.forEach((tag, i) => out.push(`t=${t + 1} ${tag}: alpha=${e(F.alpha[t][i])} beta=${e(F.beta[t][i])} gamma=${e(F.gamma[t][i])}`)));
-  out.push(`P(sentence) = ${e(F.probability)}`);
-  if (d.parsing) out.push("", "== Inside probabilities ==");
-  d.parsing?.inside.cells.forEach(c => out.push(`${c.label}[${c.start},${c.end}] inside=${e(c.inside)}`));
-  return out.join("\n");
-}
 function renderC7() {
   const d = c7.data;
   $("#c7-lab").hidden = !d;
@@ -2659,17 +2738,61 @@ $("#c7-body").onkeydown = e => { if (e.key === "Enter" && e.target.matches("[dat
 $("#c7-body").oninput = e => { if (e.target.dataset.p === "seek") { c7Halt(); c7Seek(Number(e.target.value)); } };
 $("#c7-body").onchange = e => { if (e.target.dataset.p === "speed") { c7p.speed = Number(e.target.value); if (c7p.timer) { c7Halt(); c7Act("play"); } } else if (e.target.dataset.p === "detail") { c7p.detail = e.target.value; c7Halt(); renderC7(); } };
 $("#c7-body").addEventListener("change", e => { if (e.target.dataset.chain != null) { c7.chain[e.target.dataset.chain] = e.target.value; const at = scrollY; renderC7(); scrollTo(0, at); } });
-$("#c7-download").onclick = () => {
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(new Blob(["\ufeff" + c7Text()], {type: "text/plain;charset=utf-8"}));
-  link.download = "chapter7-calculations.txt";
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-};
+/* ───────── printable trace of the algorithm (or section) on screen; the browser saves it as PDF ───────── */
+function c7Trace() {
+  const d = c7.data, a = C7_ALGOS[c7p.algo], keep = c7p.step, shown = c7p.steps;
+  /* with a large tag set, one step per arithmetic operation runs to hundreds of pages: print one step per cell */
+  const compact = c7p.detail === "op" && d.tags.length > 6;
+  if (compact) c7p.steps = c7Build(d, c7p.algo, false, c7.chain);
+  const wide = d.tags.length > 8 ? " wide" : "";
+  const rows = (title, head, body) => `<h3>${title}</h3>${c7table(head, body)}`;
+  const words = d.words.map(x => `<bdi>${esc(x)}</bdi>`);
+  const tables = c7p.algo === "baseline"
+    ? rows("شمارش هر واژه در train", ["", ...words], d.tags.map(tag => `<tr><th>${tag}</th>${d.words.map((_, t) => `<td>${d.word_counts[t][tag] || 0}</td>`).join("")}</tr>`))
+    : rows("احتمال شروع و گذار P(ستون | سطر)", ["", ...d.tags], [`<tr><th>شروع</th>${d.start.map(v => `<td>${f(v)}</td>`).join("")}</tr>`, ...d.transitions.map((r, i) => `<tr><th>${d.tags[i]}</th>${r.map(v => `<td>${f(v)}</td>`).join("")}</tr>`)])
+      + rows("احتمال تولید واژه P(واژه | برچسب)", ["", ...words], d.tags.map((tag, i) => `<tr><th>${tag}</th>${d.words.map((_, t) => `<td>${f(d.lexical[t][i])}</td>`).join("")}</tr>`));
+  let steps = "";
+  c7p.steps.forEach((s, k) => {
+    c7p.step = k;
+    const math = s.math().map(line => `<div dir="${/[\u0600-\u06ff]/.test(line.replace(/<bdi>.*?<\/bdi>/g, "")) ? "rtl" : "ltr"}">${line}</div>`).join("");
+    steps += `<div class="pstep"><header><span>گام ${fa(k + 1)}${s.word != null ? ` · واژه‌ی «<bdi>${esc(d.words[s.word])}</bdi>»` : ""}</span><code>${esc(a.code[s.line].trim())}</code></header>${math}<p>${esc(s.say())}</p></div>`;
+    /* show the tables each time a word's column is finished */
+    if (["viterbi", "forward", "backward"].includes(c7p.algo) && (k === c7p.steps.length - 1 || (s.fill && !c7p.steps.slice(k + 1).some(x => x.fill && x.fill[0] === s.fill[0]))))
+      steps += `<h3>جدول‌ها پس از گام ${fa(k + 1)}</h3>${c7Grid(k).replace(/class="[^"]*\b(now|src)\b[^"]*"/g, 'class=""')}`;
+  });
+  const last = c7p.steps.length - 1;
+  const answer = c7p.steps[last].math().map(line => `<div dir="auto">${line}</div>`).join("");
+  const count = c7p.steps.length, fine = c7p.detail === "op" && !compact;
+  c7p.step = keep;
+  c7p.steps = shown;
+  return {name: a.name, wide, html: `<p>${fa(count)} گام · ${fine ? "تک‌تک عمل‌ها" : "خانه به خانه"}${compact ? " (چون تعداد برچسب‌ها زیاد است، همه‌ی ضرب‌های هر خانه در یک گام آمده‌اند)" : ""}</p>
+    <h2>۱. داده‌های ورودی</h2>${tables}
+    <h2>۲. شبه‌کد</h2><pre>${esc(a.code.join("\n"))}</pre>
+    <h2>۳. اجرای گام‌به‌گام</h2>${steps}
+    <h2>۴. نتیجه</h2><div class="pstep">${answer}</div>`};
+}
+function c7Print() {
+  if (!c7.data) return;
+  c7Halt();
+  const label = C7_SECTIONS.flatMap(g => g[1]).find(x => x[0] === c7.section)[1];
+  const part = c7.section === "steps" ? c7Trace() : {name: label, html: $("#c7-body").innerHTML.replace(/ id="[^"]*"/g, "")};
+  $("#printout")?.remove();
+  const sheet = document.createElement("div");
+  sheet.id = "printout";
+  sheet.className = part.wide || "";
+  sheet.innerHTML = `<h1>${esc(part.name)}</h1><p><b>جمله:</b> <bdi>${esc(c7.data.surfaces.join(" "))}</bdi></p>${part.html}`;
+  document.body.append(sheet);
+  const title = document.title;
+  document.title = `PersianMorph - ${part.name}`;            // becomes the suggested file name
+  document.body.classList.add("printing");
+  addEventListener("afterprint", () => { document.body.classList.remove("printing"); sheet.remove(); document.title = title; }, {once: true});
+  window.print();
+}
+$("#c7-download").onclick = c7Print;
 
 renderUpos(); renderExamples();
 /* ───────── five places instead of ten tabs ───────── */
-const GROUPS = {home: ["home"], tag: ["lab", "arena", "cm"], algo: ["ch7", "book"], data: ["data", "upos", "eval", "errors"], about: ["method", "docs"]};
+const GROUPS = {home: ["home"], tag: ["lab", "arena", "cm"], algo: ["ch7", "book", "models"], data: ["data", "upos", "eval", "errors"], about: ["method", "docs"]};
 const goPage = id => $(`#subnav [data-page="${id}"]`).click();
 function syncNav() {
   const page = $(".page.active").id.slice(5), group = Object.keys(GROUPS).find(g => GROUPS[g].includes(page));
@@ -2747,6 +2870,80 @@ $("#cm-text").value = cm.runs[0]?.text || "این فیچر رو آپدیت کر�
 $("#cm-run").onclick = runCm;
 $("#cm-report").innerHTML = cmReport();
 if (cm.runs.length) $("#cm-out").innerHTML = cmTable(cm.runs[0]);
+
+/* ───────── resizable data-structure dock ───────── */
+{
+  const dock = $("#ds"), grip = document.createElement("button");
+  grip.type = "button"; grip.className = "ds-grip"; grip.setAttribute("aria-label", "تغییر اندازه‌ی پنل: بکشید یا کلیدهای جهت");
+  grip.title = "برای تغییر اندازه بکشید؛ دو بار کلیک: اندازه‌ی اولیه";
+  dock.append(grip);
+  const side = () => matchMedia("(min-width:1100px)").matches;
+  const set = (name, value) => {
+    document.documentElement.style.setProperty(name, value + "px");
+    try { localStorage.setItem("pm" + name, value); } catch {}
+    dispatchEvent(new Event("resize"));
+  };
+  const clamp = (v, low, high) => Math.round(Math.max(low, Math.min(high, v)));
+  const size = point => side() ? set("--dsw", clamp(point.clientX - 6, 220, Math.min(760, innerWidth * .62)))
+    : set("--dsh", clamp(innerHeight - point.clientY, 120, innerHeight * .8));
+  for (const name of ["--dsw", "--dsh"]) {
+    try { const v = Number(localStorage.getItem("pm" + name)); if (v) document.documentElement.style.setProperty(name, v + "px"); } catch {}
+  }
+  grip.onpointerdown = e => { e.preventDefault(); grip.setPointerCapture(e.pointerId); grip.classList.add("on"); };
+  grip.onpointermove = e => { if (grip.hasPointerCapture(e.pointerId)) size(e); };
+  grip.onlostpointercapture = () => grip.classList.remove("on");
+  grip.ondblclick = () => {
+    for (const name of ["--dsw", "--dsh"]) { document.documentElement.style.removeProperty(name); try { localStorage.removeItem("pm" + name); } catch {} }
+  };
+  grip.onkeydown = e => {
+    const step = {ArrowRight: 30, ArrowUp: 30, ArrowLeft: -30, ArrowDown: -30}[e.key]; if (!step) return;
+    e.preventDefault(); e.stopPropagation();
+    const r = dock.getBoundingClientRect();
+    size({clientX: r.right + step, clientY: r.top - step});
+  };
+}
+
+/* ───────── CRF and ParsBERT page: the same formulas with the numbers of a real run ───────── */
+{
+  let chosen = 0;
+  const current = id => run?.model_id === id ? run : (data.demos || []).find(d => d.model_id === id);
+  const buttons = (r, at) => `<div class="mp-words">${r.tokens.map((t, i) => `<button class="tok ${i === at ? "sel" : ""}" data-mpword="${i}" aria-pressed="${i === at}"><bdi>${esc(t.surface)}</bdi><br>${chip(t.predicted_upos)}</button>`).join("")}</div>`;
+  const nf = v => `<bdi class="n">${fix(v, 2)}</bdi>`;
+  function crf() {
+    const box = $("#mp-crf-demo"), r = current("crf");
+    if (!r?.trace?.model?.viterbi) { box.innerHTML = '<p class="muted">برای دیدن مثال، در «تحلیل جمله» یک جمله را با CRF اجرا کنید.</p>'; return; }
+    const M = r.trace.model, t = Math.min(chosen, r.tokens.length - 1), V = M.viterbi, y = V.path[t], label = M.labels[y];
+    const order = M.labels.map((_, j) => j).sort((a, b) => M.emissions[t][b] - M.emissions[t][a]).slice(0, 4);
+    const from = t ? V.backpointers[t][y] : -1;
+    const marginal = M.marginal_distributions[t] || {};
+    box.innerHTML = `${buttons(r, t)}
+      <h3>۱. سرنخ‌های «<bdi>${esc(r.tokens[t].surface)}</bdi>» برای برچسب ${chip(label)}</h3>
+      ${c7table(["سرنخ فعال", "وزن θ"], (M.contributions[t][label] || []).map(([name_, w]) => `<tr><td><bdi dir="ltr">${esc(name_)}</bdi></td><td>${nf(w)}</td></tr>`))}
+      <p class="muted">بزرگ‌ترین وزن‌ها نشان داده شده‌اند. جمع همه‌ی وزن‌های فعال می‌شود <bdi>E = ${fix(M.emissions[t][y], 2)}</bdi>.</p>
+      <h3>۲. امتیاز چهار برچسب برتر این واژه</h3>
+      ${c7table(["برچسب", "E (امتیاز واژه)", "δ (بهترین مسیر تا این‌جا)", "احتمال حاشیه‌ای"], order.map(j => `<tr class="${j === y ? "on" : ""}"><td>${chip(M.labels[j])}</td><td>${nf(M.emissions[t][j])}</td><td>${nf(V.scores[t][j])}</td><td>${pct(marginal[M.labels[j]] ?? 0)}</td></tr>`))}
+      <h3>۳. گام Viterbi برای برچسب انتخاب‌شده</h3>
+      <div class="mp-eq" dir="ltr">${t
+        ? `δ<sub>${t + 1}</sub>(${label}) = δ<sub>${t}</sub>(${M.labels[from]}) + T(${M.labels[from]}, ${label}) + E<sub>${t + 1}</sub>(${label})<br>= ${fix(V.scores[t - 1][from], 2)} + (${fix(M.transitions[from][y], 2)}) + ${fix(M.emissions[t][y], 2)} = <b>${fix(V.scores[t][y], 2)}</b>`
+        : `δ<sub>1</sub>(${label}) = E<sub>1</sub>(${label}) = <b>${fix(V.scores[0][y], 2)}</b>`}</div>
+      <p class="muted">${t === r.tokens.length - 1 ? "این واژه‌ی آخر است؛ بزرگ‌ترین δ این ستون برنده است و مسیر از همین‌جا به عقب خوانده می‌شود." : "برچسب این واژه روی بهترین مسیرِ کل جمله است، نه لزوماً بزرگ‌ترین δ همین ستون."}</p>`;
+  }
+  function bert() {
+    const box = $("#mp-bert-demo"), r = current("transformer"), M = r?.trace?.model;
+    if (!M?.word_to_subword_alignment) { box.innerHTML = '<p class="muted">برای دیدن زیرواژه‌ها و احتمال‌های واقعی، در «تحلیل جمله» مدل ParsBERT را انتخاب و اجرا کنید (مدل باید روی سیستم نصب باشد).</p>'; return; }
+    box.innerHTML = c7table(["واژه", "زیرواژه‌ها (اولی تعیین‌کننده است)", "سه احتمال برتر"], M.word_to_subword_alignment.map((a, i) =>
+      `<tr><td><bdi>${esc(a.word)}</bdi></td><td>${a.subword_tokens.map((p, k) => `<span class="tok" style="${k ? "opacity:.6" : ""}"><bdi>${esc(p)}</bdi></span>`).join(" ")}</td><td>${Object.entries(M.per_word_distributions[i]).sort((x, z) => z[1] - x[1]).slice(0, 3).map(([tag, p]) => `${chip(tag)} ${pct(p)}`).join("<br>")}</td></tr>`));
+  }
+  const paint = () => { crf(); bert(); };
+  $("#mp-crf-demo").onclick = e => { const b = e.target.closest("[data-mpword]"); if (b) { chosen = Number(b.dataset.mpword); crf(); } };
+  $("#subnav [data-page=models]").addEventListener("click", paint);
+  $(".mp-nav").onclick = e => {
+    const a = e.target.closest("[data-mp]"); if (!a) return;
+    e.preventDefault();                       // the page hash is used for shared sentences
+    $("#mp-" + a.dataset.mp).scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+  };
+  paint();
+}
 
 /* ───────── 2026 layer: chrome, motion and the command palette ───────── */
 {

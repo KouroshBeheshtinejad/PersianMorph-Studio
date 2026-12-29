@@ -75,7 +75,11 @@ Type a sentence of up to 20 tokens and follow every product and sum.
 | 7.4 | Context-independent lexical probabilities, forward and backward algorithms |
 | 7.5 to 7.7 | PCFG inside probabilities, best-first parsing, a simplified context-dependent variant |
 
-For Persian, all counts come from the train split. The trigram weights are fixed for teaching, not tuned. Measured on PerDT test (24,133 tokens): most frequent tag 93.67%, bigram HMM 95.28%, trigram HMM 95.48% (`scripts/chapter7_accuracy.py`). Rule probabilities are estimated from the project's own parses, not a gold treebank. The full trace can be downloaded as a text file.
+For Persian, all counts come from the train split. The trigram weights are fixed for teaching, not tuned. Measured on PerDT test (24,133 tokens): most frequent tag 93.67%, bigram HMM 95.28%, trigram HMM 95.48% (`scripts/chapter7_accuracy.py`). Rule probabilities are estimated from the project's own parses, not a gold treebank. The trace of the algorithm on screen can be saved as a step-by-step PDF through the browser's print dialog.
+
+## CRF and ParsBERT explained
+
+The **CRF و ParsBERT** page shows both models: idea, architecture, formulas and worked examples. The CRF example uses the trained weights of the current sentence; the two small ParsBERT examples use made-up numbers and are labelled as such. The formulas are generated from LaTeX by `scripts/build_model_page.py`.
 
 ## Persian-English code-mixed text
 
